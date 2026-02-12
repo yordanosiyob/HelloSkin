@@ -1,4 +1,29 @@
 
+:root {
+    --font-primary: "Playfair Display", serif;
+    --fw-light: 400;
+    --fw-regular: 600;
+    --fw-bold: 800;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-weight: var(--fw-regular);
+}
+
+.fw-light-custom {
+    font-weight: var(--fw-light);
+}
+
+.fw-regular-custom {
+    font-weight: var(--fw-regular);
+}
+
+.fw-bold-custom {
+    font-weight: var(--fw-bold);
+}
+
+
     html {
   font-size: 14px;
 }
@@ -34,18 +59,37 @@ body {
 
 /*Hannas CSS*/
 
+
+.content-block {
+    max-width: 450px;
+}
+
+img {
+    border-radius: 0 !important;
+}
+
+.btn {
+    border-radius: 0 !important;
+    font-weight: var(--fw-bold);
+}
+
+.logo-img {
+    max-width: 300px;
+    height: auto;
+}
+
 .navbar-nav .nav-link {
     text-transform: uppercase;
 }
 
 .navbar-brand {
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-weight: 800;
+    letter-spacing: 10px;
 }
 
 .hero {
     height: 100vh;
-    background-image: url('/images/headerImage.jpeg');
+    background-image: url('/images/headerImage.jpg');
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -75,10 +119,20 @@ body {
 
 
 .btn-primary {
-    --bs-btn-bg: #6f42c1;
-    --bs-btn-border-color: #6f42c1;
+    --bs-btn-bg: #080808;
+    --bs-btn-border-color: #080808;
     --bs-btn-hover-bg: #59359c;
     --bs-btn-hover-border-color: #59359c;
     --bs-btn-active-bg: #4f2f8a;
     --bs-btn-active-border-color: #4f2f8a;
+}
+
+
+
+/*Mobil*/
+
+@media (max-width: 767px) {
+    .logo-img {
+        max-width: 200px;  
+    }
 }
