@@ -15,35 +15,102 @@
 <body>
 
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow">
             <div class="container-fluid">
-                <a class="navbar-brand ms-3 ms-md-0" asp-area="" asp-controller="Home" asp-action="Index"><img src="/images/logo1.png" alt="Logotype" class="logo-img"></a>
-                <button class="navbar-toggler me-3 me-md-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                <a class="navbar-brand ms-1 ms-md-0 py-3 ps-4 ps-md-0" asp-area="" asp-controller="Home" asp-action="Index"><img src="/images/logo1.png" alt="Logotype" class="logo-img"></a>
+                <button class="navbar-toggler me-1 me-md-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">                       
-                        <li class="nav-item ms-md-4">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item offset-md-10">
-                            <partial name="_LoginPartial.cshtml" />
+                <div class="collapse navbar-collapse">
+
+                    <!-- Vänster sida -->
+                    <ul class="navbar-nav ms-lg-4">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                Privacy
+                            </a>
                         </li>
                     </ul>
-                </div>                
+
+                    <!-- Höger sida -->
+                    <ul class="navbar-nav ms-lg-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-area="Identity"
+                               asp-page="/Account/Register">
+                                Registrera
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-area="Identity"
+                               asp-page="/Account/Login">
+                                Logga in
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
             </div>
         </nav>
     </header>
-    <main role="main" class="pb-3">
+    <main role="main">
         @RenderBody()
     </main>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - CustomUserManagement - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="footer-section">
+        <div class="row g-4">
+
+            <!-- Information -->
+            <div class="col-6 col-lg-3 offset-lg-1 footer-col">
+                <h6>Information</h6>
+                <ul>
+                    <li>Om Hello Skin</li>
+                    <li>Köpvillkor</li>
+                    <li>Kundtjänst</li>                    
+                    <li>FAQ - Vanliga frågor och svar</li>                    
+                </ul>
+            </div>
+
+            <!-- Följ oss -->
+            <div class="col-6 col-lg-2 footer-col">
+                <h6>Följ oss</h6>
+                <ul>
+                    <li>Instagram</li>
+                    <li>Facebook</li>
+                    <li>TikTok</li>
+                </ul>
+            </div>
+
+            <!-- Kategorier -->
+            <div class="col-6 col-lg-2 footer-col">
+                <h6>Populära kategorier</h6>
+                <ul>
+                    <li>NYHETER</li>
+                    <li>BÄSTSÄLJARE</li>
+                    <li>TONER</li>
+                    <li>SERUM</li>
+                </ul>
+            </div>
+
+            <!-- Nyhetsbrev -->
+            <div class="col-12 col-lg-3 footer-col">
+                <h6>Få vårt nyhetsbrev</h6>
+                <p>Fyll i din e-post nedan för att ta del av nyheter och erbjudanden.</p>
+
+                <form>
+                    <input type="email" placeholder="Din e-post" class="footer-input" />
+                    <button type="submit" class="footer-btn">PRENUMERERA</button>
+                </form>
+            </div>
+
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
