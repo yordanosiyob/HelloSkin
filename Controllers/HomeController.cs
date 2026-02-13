@@ -20,11 +20,7 @@ namespace CustomUserManagement.Controllers
         {
             return View();
         }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+      
 
         public IActionResult OmOss()
         {

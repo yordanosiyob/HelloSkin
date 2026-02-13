@@ -6,11 +6,13 @@
     <title>@ViewData["Title"] - CustomUserManagement</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />    
     <link rel="stylesheet" href="~/CustomUserManagement.styles.css" asp-append-version="true" />
+    @RenderSection("Styles", required: false)
 </head>
 <body>
 
@@ -27,12 +29,8 @@
                     <!-- Vänster sida -->
                     <ul class="navbar-nav ms-lg-4">
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                Privacy
-                            </a>
-                            <a class="nav-link text-dark"
+                            
+                            <a class="nav-link text-black"
                                asp-controller="Home"
                                asp-action="OmOss">
                                 Om oss
@@ -43,14 +41,14 @@
                     <!-- Höger sida -->
                     <ul class="navbar-nav ms-lg-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
+                            <a class="nav-link text-black"
                                asp-area="Identity"
                                asp-page="/Account/Register">
                                 Registrera
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
+                            <a class="nav-link text-black"
                                asp-area="Identity"
                                asp-page="/Account/Login">
                                 Logga in
@@ -67,14 +65,21 @@
         @RenderBody()
     </main>
 
+    <!--Footer-->
     <footer class="footer-section">
         <div class="row g-4">
 
             <!-- Information -->
             <div class="col-6 col-lg-3 offset-lg-1 footer-col">
-                <h6>Information</h6>
+                <h4>Information</h4>
                 <ul>
-                    <li>Om oss</li>
+                    <li class="nav-item">
+                        <a class="nav-link text-black"
+                           asp-controller="Home"
+                           asp-action="OmOss">
+                            Om oss
+                        </a>
+                    </li>
                     <li>Köpvillkor</li>
                     <li>Kundtjänst</li>                    
                     <li>FAQ - Vanliga frågor och svar</li>                    
@@ -83,28 +88,38 @@
 
             <!-- Följ oss -->
             <div class="col-6 col-lg-2 footer-col">
-                <h6>Följ oss</h6>
-                <ul>
-                    <li>Instagram</li>
-                    <li>Facebook</li>
-                    <li>TikTok</li>
+                <h4>Följ oss</h4>
+                <ul class="footer-social">
+                    <li>
+                        <i class="bi bi-instagram"></i>
+                        Instagram
+                    </li>
+                    <li>
+                        <i class="bi bi-facebook"></i>
+                        Facebook
+                    </li>
+                    <li>
+                        <i class="bi bi-tiktok"></i>
+                        TikTok
+                    </li>
                 </ul>
             </div>
 
+
             <!-- Kategorier -->
             <div class="col-6 col-lg-2 footer-col">
-                <h6>Populära kategorier</h6>
+                <h4>Populära kategorier</h4>
                 <ul>
-                    <li>NYHETER</li>
-                    <li>BÄSTSÄLJARE</li>
-                    <li>TONER</li>
-                    <li>SERUM</li>
+                    <li>Nyheter</li>
+                    <li>Bästsäljare</li>
+                    <li>Toner</li>
+                    <li>Serum</li>
                 </ul>
             </div>
 
             <!-- Nyhetsbrev -->
             <div class="col-12 col-lg-3 footer-col">
-                <h6>Få vårt nyhetsbrev</h6>
+                <h4>Få vårt nyhetsbrev</h4>
                 <p>Fyll i din e-post nedan för att ta del av nyheter och erbjudanden.</p>
 
                 <form>
@@ -113,6 +128,13 @@
                 </form>
             </div>
 
+        </div>
+        <div class="row">
+            <div class="row">
+                <div class="col d-flex justify-content-center mt-10">
+                    <img src="/images/logotype_large.png" class="img-fluid" alt="Beskrivning">
+                </div>
+            </div>
         </div>
     </footer>
 

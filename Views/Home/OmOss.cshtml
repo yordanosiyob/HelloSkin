@@ -2,15 +2,112 @@
     ViewData["Title"] = "Om oss";
 }
 
-<section class="container py-5">
-    <h1 class="fw-bold-custom mb-4">Om Hello Skin</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/omoss.css" />
+}
 
-    <p class="fw-light-custom">
-        Hello Skin grundades med visionen att göra hudvård enkelt och inspirerande.
-    </p>
+<header class="hero">
+    <div class="container">
+        
+    </div>
+</header>
+<main>
+    <div class="container py-5">
 
-    <p class="fw-light-custom">
-        Vi kombinerar kunskap, kvalitet och noggrant utvalda produkter
-        för att skapa resultat som håller.
-    </p>
-</section>
+        <!-- rubrik + brödtext -->
+        <section class="mb-5">
+            <h1 class="display-5 fw-bold">Om Hello Skin</h1>
+            <p class="lead mt-3">
+                Den svenska hudvårdsexperten tar fram ditt bästa jag. Sund och strålande hud stärker både självkänsla och välmående – oavsett vem du är eller hur du ser ut. Morgonmänniska eller nattuggla. Business, romantik eller glamour. Med perfekt makeup eller helt naturlig. Det är du som definierar ditt vackraste och mest unika jag. Hello Skin vill hjälpa dig att låta det komma fram och ta plats.
+            </p>
+        </section>
+
+        
+
+        <!-- Bild vänster, text höger -->
+        <section class="row align-items-center g-4 mb-5">
+            <div class="col-12 col-lg-6 order-lg-1 order-2">
+                <img src="~/images/kartong1.png"
+                     class="img-fluid"
+                     alt="Beskrivande alt-text">
+            </div>
+            <div class="col-12 col-lg-6 order-lg-2 order-1">
+                <h2 class="h3 fw-semibold">Lösningen är avancerad hudvård</h2>
+                <p class="mt-3">
+                    Det innebär att vi arbetar med höga koncentrationer av noggrant utvalda ingredienser med vetenskapligt dokumenterad effekt. Filosofin är enkel – men huden är komplex. 
+
+                   
+                </p>
+                <p class="mb-3">
+                    Att utveckla effektiv hudvård kräver exakt balanserade formuleringar, djup kunskap och aktiva ämnen av högsta kvalitet.
+                </p>
+
+                <p class="mb-0">
+                    Hello Skin ger huden det den verkligen behöver – utan genvägar eller kompromisser, oavsett tillfälliga trender. Vi utvecklar produkter som ger synliga och långsiktiga resultat för dig som ser hudvård som mer än en rutin.
+                </p>
+            </div>
+        </section>
+        <!-- Text vänster, bild höger -->
+        <section class="row align-items-center g-4 mb-5">
+            <div class="col-12 col-lg-6">
+                <h2 class="h3 fw-semibold">Skönhet som känns – inifrån och ut</h2>
+                <p class="mt-3">
+                    Hello Skin finns för att stärka och framhäva dig. Varje produkt är omsorgsfullt utvecklad för att skapa enkelhet och tydlighet i din hudvårdsrutin – och för att förhöja det vardagliga med genomtänkt kvalitet.
+                </p>
+                <p class="mb-0">
+                    Vi ser skönhet som en känsla: frisk, naturlig och helt unik för dig. Med fokus på effekt, tillgänglighet och noggrant utvalda ingredienser är varje detalj skapad med ett syfte – att hjälpa dig att känna dig trygg, strålande och självsäker, varje dag.
+                </p>
+            </div>
+            <div class="col-12 col-lg-6">
+                <img src="~/images/AdobeStock_306169389.jpeg"
+                     class="img-fluid"
+                     alt="Beskrivande alt-text">
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Lila bakgrund hela vägen + citat ovanpå -->
+    <section class="section-purple py-5">
+        <div class="container">
+            <figure class="mb-0 text-center">
+                <blockquote class="blockquote mb-3 fs-4">
+                    “Vårt löfte: Var ditt bästa jag. Med individens behov i centrum erbjuder Hello Skin hudvård och kunskap som ger synliga och långsiktiga resultat – för både din hud och ditt självförtroende.”
+                </blockquote>
+                
+            </figure>
+        </div>
+    </section>
+
+
+    <div class="container py-5">
+
+        <!-- Rubrik + centrerad brödtext, bild under till vänster + text till höger -->
+        <section>
+            <header class="text-center mb-4">
+                <h2 class="display-6 fw-bold">
+                    Tre vetenskapliga anledningar att välja Hello Skin
+                </h2>
+                <p class="mx-auto mt-3 mb-6" style="max-width: 100ch;">
+                    Hello Skins filosofi kring effektiv hudvård vilar på tre vetenskapligt förankrade grundpelare: AHA-syror, A-vitamin och mikroinkapsling. Två kraftfulla, välbeprövade ingredienser kombinerade med en avancerad teknologi som skyddar och bevarar de aktiva ämnenas styrka – hela vägen fram till din hud.
+                </p>
+            </header>
+
+            <div class="row align-items-center g-4">
+                <div class="col-12 col-lg-6">
+                    <img src="~/images/44.jpeg"
+                         class="img-fluid"
+                         alt="Beskrivande alt-text">
+                </div>
+                <div class="col-12 col-lg-6">                    
+                    <ul class="mb-0">
+                        <li class="mb-3">AHA-syror för fukt och cellförnyelse</li>
+                        <li class="mb-3">A-vitamin för klarare, slätare och fastare hud</li>
+                        <li>Mikroinkapsling för bästa effekt av aktiva ingredienser</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>

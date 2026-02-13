@@ -1,22 +1,37 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
 }
+@section Styles {
+    <link rel="stylesheet" href="~/css/startsida.css" />
+}
 
 <header class="hero">
-    <div class="container text-center">
-        <h1 class="display-3 fw-bold-custom">Välkommen</h1>
-        <p class="lead zain-light">Vilken hudvård är rätt för dig?</p>
-        <a href="#" class="btn btn-primary btn-lg mt-3 text-uppercase">Shoppa nu!</a>       
+    <div class="container">
+        <div class="hero-overlay">
+            <h1 class="display-3 fw-bold-custom">
+                Torr och känslig vinterhud?
+            </h1>
+
+            <p class="lead font-secondary">
+                Upptäck våra återfuktande ansiktskrämer och stärk din hudbarriär. Skapa en rutin att längta efter.
+            </p>
+
+            <a href="#" class="btn btn-primary btn-lg mt-3 text-uppercase">
+                Shoppa nu!
+            </a>
+        </div>
     </div>
 </header>
+
 <main>
     <section class="container py-5 text-center">
         <h2 class="fw-bold-custom mb-3">Nyheter</h2>
+
     </section>
     <section class="py-5">
         <!-- SEKTION 1 -->
         <section class="pt-5">
-            <div class="row align-items-center g-0">
+            <div class="row align-items-center g-0 bg-light">
 
                 <!-- Bild -->
                 <div class="col-md-6">
@@ -27,7 +42,7 @@
                 <div class="col-md-6 d-flex align-items-center justify-content-center px-5 py-5 py-md-0">
                     <div class="content-block text-start">
                         <h2 class="fw-bold-custom mb-3">Naturliga ingredienser</h2>
-                        <p class="mb-4 fw-light-custom">
+                        <p class="mb-4 font-secondary ">
                             Våra produkter är noggrant utvalda med fokus
                             på kvalitet och hållbarhet.
                         </p>
@@ -38,15 +53,16 @@
             </div>
         </section>
 
+
         <!-- SEKTION 2  -->
         <section>
-            <div class="row align-items-center g-0">
+            <div class="row align-items-center g-0 bg-light">
 
                 <!-- Text -->
                 <div class="col-md-6 order-md-1 order-2 d-flex align-items-center justify-content-center px-5 pt-5 pt-md-0">
                     <div class="content-block text-start">
                         <h2 class="fw-bold-custom mb-3">Hitta rätt hudvård</h2>
-                        <p class="mb-4 fw-light-custom">                            
+                        <p class="mb-4 font-secondary">
                             Vi guidar dig genom rätt produkter för din hudtyp.
                             Upptäck rutiner som verkligen fungerar.
                         </p>
@@ -56,10 +72,11 @@
 
                 <!-- Bild -->
                 <div class="col-md-6 order-md-2 order-1">
-                    <img src="/images/section1.jpeg" class="img-fluid w-100" alt="Ingredienser">
+                    <img src="/images/22.jpeg" class="img-fluid w-100" alt="Ingredienser">
                 </div>
 
             </div>
+        </section>
         </section>
         <section class="container mt-10 mb-10">
             <div class="pb-5 text-center">
@@ -75,7 +92,7 @@
                             <h3 class="fw-bold-custom mb-3 text-center fs-4">
                                 Aha-syror
                             </h3>
-                            <p class="mb-4 fw-light-custom text-center">
+                            <p class="mb-4 font-secondary text-center">
                                 AHA-syrornas viktigaste funktioner är att binda fukt,
                                 exfoliera och bidra till ökad cellförnyelse.
                             </p>
@@ -90,7 +107,7 @@
                             <h3 class="fw-bold-custom mb-3 text-center fs-4">
                                 Sund och vacker hud med fukt
                             </h3>
-                            <p class="mb-4 fw-light-custom text-center">
+                            <p class="mb-4 font-secondary text-center">
                                 ALLA hudtyper och hudtillstånd mår bra av fukt.
                                 Fukt i huden bidrar till lyster, spänst och en frisk hudbarriär.
                             </p>
@@ -105,7 +122,7 @@
                             <h3 class="fw-bold-custom mb-3 text-center fs-4">
                                 Dagkräm med SPF
                             </h3>
-                            <p class="mb-4 fw-light-custom text-center">
+                            <p class="mb-4 font-secondary text-center">
                                 Ett enkelt sätt att få in solskyddet i din dagliga
                                 hudvårdsrutin är genom en dagkräm med SPF.
                             </p>
@@ -129,7 +146,7 @@
                         Tre vetenskapliga anledningar att välja Hello Skin
                     </h2>
 
-                    <p class="lead zain-light">
+                    <p class="lead font-secondary">
                         Hello Skins recept på hudvård som verkligen fungerar bygger främst
                         på tre vetenskapliga ben: AHA-syror, A-vitamin och mikroinkapsling.
                         Två särskilt aktiva ingredienser och en unik teknologi som håller alla
