@@ -8,8 +8,6 @@
     /*Primary färg*/
     --bs-primary: #e7dcff;
     --bs-primary-rgb: 231, 220, 255;
-
-
 }
 
 body {
@@ -54,6 +52,50 @@ html {
 
 
 /*Hannas CSS*/
+
+
+/*Margin-bottom*/
+.mb-6 {
+    margin-bottom: 4rem; /* 64px */
+}
+
+.mb-7 {
+    margin-bottom: 5rem; /* 80px */
+}
+
+.mb-8 {
+    margin-bottom: 6rem; /* 96px */
+}
+
+.mb-9 {
+    margin-bottom: 7rem; /* 112px */
+}
+
+.mb-10 {
+    margin-bottom: 8rem; /* 128px */
+}
+
+/*Margin-top*/
+.mt-6 {
+    margin-top: 4rem; /* 64px */
+}
+
+.mt-7 {
+    margin-top: 5rem; /* 80px */
+}
+
+.mt-8 {
+    margin-top: 6rem; /* 96px */
+}
+
+.mt-9 {
+    margin-top: 7rem; /* 112px */
+}
+
+.mt-10 {
+    margin-top: 8rem; /* 128px */
+}
+
 
 .content-block {
     max-width: 450px;
@@ -147,6 +189,26 @@ img {
 
 .card-hover {
     transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.cover-image {
+    height: 100vh;
+    background-image: url('/images/AdobeStock_404107715.jpeg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    text-align: left;
+
+}
+
+.cover-content {
+    max-width: 700px; 
+    margin: 0 auto;
 }
 
 
