@@ -14,5 +14,11 @@ namespace CustomUserManagement.Controllers
         {
             _userManager = userManager;
         }
+
+        public async Task<IActionResult> Profile()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            return View(user);
+        }
     }
 }

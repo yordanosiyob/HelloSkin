@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Mitt Konto";
+}
+
+<div class="profile-wrapper">
+
+    <div class="sidebar">
+        <h3>Mitt Konto</h3>
+        <ul>
+            <li><a href="#">Mina uppgifter</a></li>
+            <li><a href="#">Favoriter</a></li>
+            <li><a href="#">Orderhistorik</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h2>Välkommen @Model.Email</h2>
+
+        <div class="card-section">
+            <h4>Kunduppgifter</h4>
+            <p>Email: @Model.Email</p>
+            <p>Telefon: @Model.PhoneNumber</p>
+        </div>
+
+        <div class="card-section">
+            <h4>Senaste köp</h4>
+            <p>Dina senaste beställningar visas här</p>
+        </div>
+    </div>
+</div>
