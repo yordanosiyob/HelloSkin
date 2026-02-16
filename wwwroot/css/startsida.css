@@ -1,0 +1,107 @@
+﻿/*Hannas CSS*/
+
+/*Herobild*/
+.hero {
+    height: 100vh;
+    background-image: url('/images/34.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    text-align: center;
+}
+
+.hero-overlay {
+    background: rgba(231, 220, 255, 0.7);    
+    padding: 40px;
+    max-width: 600px;
+    border-radius: 0;
+    margin: 0 auto;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+/*Kort med text - 3 i rad med färgad bakgrund*/
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+
+/*Stor bild längst ner med text på*/
+.cover-image {
+    height: 100vh;
+    background-image: url('/images/oliv.jpeg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    text-align: left;
+}
+
+.cover-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+
+
+
+/* Tablet */
+@media (max-width: 991.98px) {
+    .hero {
+        height: 70vh;
+    }
+}
+
+
+
+/*Mobil*/
+
+@media (max-width: 767px) {
+
+    .hero {
+        height: 50vh;
+        background-position: center top; 
+    }
+
+    .hero-overlay {
+        max-width: 90%; 
+        padding: 24px; 
+    }
+
+    .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        background-color: #dcd0ff;
+    }
+
+    .cover-image {
+        height: 70vh;
+        background-position: center top;
+    }
+
+    .cover-content {
+        max-width: 95%;
+        padding: 10px;
+    }
+}
