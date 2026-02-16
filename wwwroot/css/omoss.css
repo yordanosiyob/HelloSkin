@@ -1,7 +1,7 @@
 ﻿/*Herobild*/
 .hero {
     height: 100vh;
-    background-image: url('/images/produkter_.jpeg');
+    background-image: url('/images/produkter_.jpg');
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -26,4 +26,17 @@ li {
 .section-purple {
     background: #e7dcff;
   
+}
+
+.blockquote {
+    font-style:italic;
+}
+
+
+/*Mobil*/
+@media (max-width: 767px) {
+    .hero {
+        height: 50vh;
+        background-position: center top;
+    }
 }

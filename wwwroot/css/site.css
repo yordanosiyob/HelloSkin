@@ -154,6 +154,7 @@ img {
 
 
 /*Meny*/
+
 .navbar-nav {
     align-items: stretch;
 }
@@ -196,10 +197,12 @@ img {
     color: black;   
 }
 
-    .footer-section ul li, p {
+    .footer-section ul li,
+    .footer-section p {
         font-family: var(--font-secondary);
         font-weight: var(--fw-secondary-regular);
-    }  
+    }
+ 
 
 .footer-col {
     padding: 20px;
