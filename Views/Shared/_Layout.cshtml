@@ -63,6 +63,14 @@
                                 Om oss
                             </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-black"
+                               asp-controller="Products"
+                               asp-action="Index">
+                                Produkter
+                            </a>
+                        </li>
                     </ul>
 
                     <!-- Höger -->
@@ -88,7 +96,7 @@
         </nav>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" class="container py-4">
         @RenderBody()
     </main>
 
