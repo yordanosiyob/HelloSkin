@@ -1,30 +1,42 @@
+@model CustomUserManagement.Areas.Identity.Data.ApplicationUser
 @{
     ViewData["Title"] = "Mitt Konto";
 }
 
-<div class="profile-wrapper">
+<link rel="stylesheet" href="~/css/account.css">
 
-    <div class="sidebar">
-        <h3>Mitt Konto</h3>
-        <ul>
-            <li><a href="#">Mina uppgifter</a></li>
-            <li><a href="#">Favoriter</a></li>
-            <li><a href="#">Orderhistorik</a></li>
-        </ul>
-    </div>
+<div class="container account-wrapper">
 
-    <div class="content">
-        <h2>Välkommen @Model.Email</h2>
+    <h2 class="account-title">Mitt konto</h2>
 
-        <div class="card-section">
-            <h4>Kunduppgifter</h4>
-            <p>Email: @Model.Email</p>
-            <p>Telefon: @Model.PhoneNumber</p>
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="account-sidebar">
+                <h4>Översikt</h4>
+                    <ul>
+                        <li><a href="#">Mina uppgifter</a></li>
+                        <li><a href="#">Favoriter</a></li>
+                        <li><a href="#">Orderhistorik</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Inställningar</a></li>
+                    </ul>
+            </div>
         </div>
 
-        <div class="card-section">
-            <h4>Senaste köp</h4>
-            <p>Dina senaste beställningar visas här</p>
+        <div class="col-md-8 account-content">
+            <div class="account-sidebar">
+                <h4>Kunduppgifter</h4>
+                <div class="account-info">
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Telefon:</strong> @Model.PhoneNumber</p>
+                    <p><strong>Adress:</strong> Adress</p>
+                    <p><strong>Ort:</strong> Ort</p>
+                    <p><strong>Födelsedatum:</strong> Födelsedatum</p>
+            </div>
+            <button class="btn btn-primary mt-4">Redigera uppgifter</button>
+        </div>
+
         </div>
     </div>
 </div>
