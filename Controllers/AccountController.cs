@@ -15,15 +15,34 @@ namespace CustomUserManagement.Controllers
             _userManager = userManager;
         }
 
+        [HttpGet]
         public async Task<IActionResult> Profile()
         {
             var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+                return RedirectToAction("Login", "Account");
             return View(user);
         }
 
-        public IActionResult Details()
+        [HttpPost]
+        public async Task<IActionResult> Profile(ApplicationUser model)
         {
-            return View();
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+                return RedirectToAction("Login", "Account");
+
+            user.FirstName = model.FirstName;
+            user.LastName = model.LastName;
+            user.PhoneNumber = model.PhoneNumber;
+
+            var user = await _userManager.UpdateAsync(user);
+            if (!result.Succeeded)
+            {
+                ModelState.AddModelError("", "Något gick fel vid uppdatering.");
+                return View(user);
+            }
+
+            return RedirectToAction("Profile");
         }
 
         public IActionResult Favorites()
