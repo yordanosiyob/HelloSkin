@@ -37,9 +37,26 @@
             <div class="account-sidebar">
                 <h4>Kunduppgifter</h4>
 
+                <form asp-action="Profile"method="post"> </form>
+
+                <div class="mb-3">
+                    <label>Förnamn</label>
+                    <input asp-for="Firstname" class="form-control" />
+                </div>
+                
+                <div class="mb-3">
+                    <label>Efternamn</label>
+                    <input asp-for="Lasttname" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Telefon</label>
+                    <input asp-for="Phonenumber" class="form-control" />
+                </div>
+
                 <div class="account-info">
                     <p>Email: @Model.Email</p>
-                    
+
                     <p>Telefon:</p>
                     <p>Adress:</p>
                     <p>Ort:</p>
