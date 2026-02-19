@@ -1,0 +1,51 @@
+﻿/*Herobild*/
+.hero {
+    height: 100vh;
+    background-image: url('/images/vatten2.jpeg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    text-align: center;
+}
+
+.hero-overlay {
+    background: rgba(231, 220, 255, 0.7);
+    padding: 40px;
+    max-width: 600px;
+    border-radius: 0;
+    margin: 0 auto;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+
+
+form p a {
+    font-weight: var(--fw-bold);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+form p a {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+form p a {
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+    form p a:hover {
+        text-decoration: underline;
+    }
