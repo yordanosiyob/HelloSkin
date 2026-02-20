@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using CustomUserManagement.Models;
+
 
 namespace CustomUserManagement.Areas.Identity.Data;
 
@@ -12,6 +14,7 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     {
     }
 
+    public DbSet<Product> Products { get; set; } = default!;
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
