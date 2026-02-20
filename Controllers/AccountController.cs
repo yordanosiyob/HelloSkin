@@ -34,35 +34,22 @@ namespace CustomUserManagement.Controllers
             user.FirstName = model.FirstName;
             user.LastName = model.LastName;
             user.PhoneNumber = model.PhoneNumber;
+            user.Address = model.Address;
+            user.City = model.City;
+            user.BirthDate = model.BirthDate;
 
-            var user = await _userManager.UpdateAsync(user);
+            var result = await _userManager.UpdateAsync(user);
             if (!result.Succeeded)
             {
-                ModelState.AddModelError("", "Något gick fel vid uppdatering.");
                 return View(user);
             }
 
             return RedirectToAction("Profile");
         }
 
-        public IActionResult Favorites()
-        {
-            return View();
+        public IActionResult Favorites() => View();
+        public IActionResult OrderHistory() => View();
+        public IActionResult Community() => View();
+        public IActionResult Settings() => View();
         }
-
-        public IActionResult OrderHistory()
-        {
-            return View();
-        }
-
-        public IActionResult Community()
-        {
-            return View();
-        }
-
-        public IActionResult Settings()
-        {
-            return View();
-        }
-    }
 }
