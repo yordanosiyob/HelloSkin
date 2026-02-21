@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CustomUserManagement.styles.css" asp-append-version="true" />
     @RenderSection("Styles", required: false)
+    <!-- LAYOUT: Views/Shared/_Layout.cshtml -->
+
 </head>
 
 <body>
@@ -96,7 +98,7 @@
         </nav>
     </header>
 
-    <main id="main-content" class="container py-4">
+    <main id="main-content">
         @RenderBody()
     </main>
 
