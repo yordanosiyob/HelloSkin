@@ -5,15 +5,16 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 
 namespace CustomUserManagement.Areas.Identity.Data
-{    
-  public class ApplicationUser : IdentityUser
+{
+    public class ApplicationUser : IdentityUser
     {
-    public string FirstName { get; set; }
-    public string LastName { get; set; }
-    public string Address { get; set; }
-    public string City { get; set; }
-    public string BirthDate { get; set; }     
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+
+        public string? Address { get; set; }   // valfri
+        public string? City { get; set; }      // valfri
+        public DateTime? BirthDate { get; set; } // valfri
     }
 }
+
 
