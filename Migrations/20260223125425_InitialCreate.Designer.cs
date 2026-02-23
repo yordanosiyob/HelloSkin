@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CustomUserManagement.Migrations
 {
     [DbContext(typeof(ApplicationContext))]
-    [Migration("20260223103630_UpdateBeforeIlait")]
-    partial class UpdateBeforeIlait
+    [Migration("20260223125425_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
