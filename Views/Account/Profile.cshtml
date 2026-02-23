@@ -7,7 +7,7 @@
 
 <div class="container account-wrapper">
     <div class="mb-4">
-        <h2 class="account-titel">Mina sidor</h2>
+        <h2 class="account-title">Mina sidor</h2>
             <h5>Hej <strong>@(string.IsNullOrEmpty(Model.FirstName) ? Model.Email : Model.FirstName)</strong></h5>
     </div>
     
@@ -44,7 +44,7 @@
 
                 <div class="mb-3">
                     <label>Email</label>
-                    <input asp-for="@Model.Email" class="form-control" disabled />
+                    <input asp-for="Email" class="form-control" disabled />
                 </div>
 
                  <div class="mb-3">

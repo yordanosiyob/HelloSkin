@@ -14,6 +14,10 @@ namespace CustomUserManagement.Areas.Identity.Data
         public string? Address { get; set; }   // valfri
         public string? City { get; set; }      // valfri
         public DateTime? BirthDate { get; set; } // valfri
+        public string CardNumber { get; set; }
+        public string ExpiryDate { get; set; }
+        public string CVC { get; set; }
+
     }
 }
 
