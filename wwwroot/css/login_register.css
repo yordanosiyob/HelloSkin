@@ -1,0 +1,79 @@
+﻿/*Herobild*/
+.hero_login {
+    height: 100vh;
+    background-image: url('/images/oliv.jpeg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    text-align: center;
+}
+
+.hero_register {
+    height: 100vh;
+    background-image: url('/images/oliv2.jpeg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    text-align: center;
+}
+
+.hero-overlay {
+    background: rgba(231, 220, 255, 0.7);
+    padding: 40px;
+    max-width: 600px;
+    border-radius: 0;
+    margin: 0 auto;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+form .form-control, form .form-label {
+    font-family: var(--font-secondary);
+    font-weight: var(--fw-secondary-light);
+}
+
+form p a {
+    font-family: var(--font-secondary);
+    font-weight: var(--fw-secondary-light);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    margin-bottom: 10px;
+    cursor: pointer;
+    color: black;
+    text-decoration: none;
+}
+
+    form p a:hover {
+        text-decoration: underline;
+    }
+
+
+
+@media (max-width: 767px) {
+    .hero_login {
+        height: 70vh;
+        padding: 0 20px;
+    }
+
+    .hero_register {
+        height: 50vh;
+        padding: 0 20px;
+    }
+}
