@@ -1,0 +1,45 @@
+﻿using CustomUserManagement.Areas.Admin.Models;
+using CustomUserManagement.Areas.Identity.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace CustomUserManagement.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    [Authorize(Roles = "Admin")] // Endast användare med rollen Admin kommer in
+    public class AdminController : Controller
+    {
+        private readonly UserManager<ApplicationUser> _userManager;
+
+        public AdminController(UserManager<ApplicationUser> userManager)
+        {
+            _userManager = userManager;
+        }
+
+        // Kundregister - Visar alla användare
+        public async Task<IActionResult> Users()
+        {
+            var users = await _userManager.Users.ToListAsync();
+            return View(users);
+        }
+        // Lägg till i din controller:
+        public async Task<IActionResult> Index()
+        {
+            var allUsers = await _userManager.Users.ToListAsync();
+
+            var model = new AdminDashboardViewModel
+            {
+                TotalUsers = allUsers.Count,
+                // Vi hämtar de 5 senaste användarna som exempel
+                RecentUsers = allUsers.OrderByDescending(u => u.Id).Take(5).ToList()
+            };
+
+            return View(model);
+        }
+
+
+
+    }
+}
