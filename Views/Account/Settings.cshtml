@@ -2,3 +2,42 @@
 @{
     ViewData["Title"] = "Inställningar";
 }
+
+<h2>Inställningar</h2>
+
+<form asp-action="Settings" method="post">
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName"/>
+    </div>
+
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName"/>
+    </div>
+
+    <div>
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber"/>
+    </div>
+
+    <div>
+        <label asp-for="Address"></label>
+        <input asp-for="Address"/>
+    </div>
+
+    <div>
+        <label asp-for="City"></label>
+        <input asp-for="City"/>
+    </div>
+
+    <div>
+        <label asp-for="BirthDate"></label>
+        <input asp-for="BirthDate"/>
+    </div>
+
+    <button type="submit">Spara</button>
+
+</form>
+
+
