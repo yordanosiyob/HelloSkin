@@ -1,0 +1,36 @@
+﻿@model IEnumerable<CustomUserManagement.Areas.Identity.Data.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Kundregister";
+}
+
+<div class="container mt-4">
+    <h2><i class="bi bi-people-fill"></i> Kundregister</h2>
+    <hr />
+
+    <table class="table table-hover table-striped border">
+        <thead class="table-dark">
+            <tr>
+                <th>Namn</th>
+                <th>E-post</th>
+                <th>Adress</th>
+                <th>Stad</th>
+                <th>Verktyg</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FirstName @user.LastName</td>
+                    <td>@user.Email</td>
+                    <td>@user.Address</td>
+                    <td>@user.City</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary">Info</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
