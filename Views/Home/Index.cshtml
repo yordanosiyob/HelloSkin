@@ -1,8 +1,11 @@
-﻿@{
+﻿@model CustomUserManagement.Models.ViewModels.HomeIndexViewModel
+
+@{
     ViewData["Title"] = "Home Page";
 }
 @section Styles {
     <link rel="stylesheet" href="~/css/startsida.css" />
+    <link rel="stylesheet" href="~/css/produkter.css" />
 }
 
 <header class="hero">
@@ -26,6 +29,12 @@
 <main>
     <section class="container py-5 text-center">
         <h2 class="fw-bold-custom mb-3">Nyheter</h2>
+        <div class="row g-4">
+            @foreach (var p in Model.LatestProducts)
+            {
+                <partial name="_ProductCard" model="p" />
+            }
+        </div>
 
     </section>
     <section class="py-5">
@@ -161,3 +170,30 @@
         </section>
 
 </main>
+
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".product-card").forEach(card => {
+
+                card.addEventListener("click", (e) => {
+                    // Klick på knappar/länkar ska inte navigera till Details
+                    if (e.target.closest("a, button")) return;
+
+                    const url = card.dataset.url;
+                    if (url) window.location.href = url;
+                });
+
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        const url = card.dataset.url;
+                        if (url) window.location.href = url;
+                    }
+                });
+
+            });
+        });
+    </script>
+}

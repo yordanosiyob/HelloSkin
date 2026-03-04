@@ -1,54 +1,101 @@
 ﻿@model CustomUserManagement.Models.Product
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/produkter.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+}
+
 @{
     ViewData["Title"] = "Details";
 }
 
-<h1>Details</h1>
+<div class="container mb-6">
 
-<div>
-    <h4>Product</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Stock)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Stock)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ImageUrl)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ImageUrl)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IsActive)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IsActive)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <div class="row mb-3 mt-10">
+        <div class="col">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                ← Tillbaka
+            </a>
+        </div>
+    </div>
+
+    <div class="row align-items-start g-4">
+
+        <!-- Bild vänster -->
+        <div class="col-md-4">
+            <div class="product-image bg-light rounded-0">
+                <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? Url.Content("~/images/placeholder.png") : Model.ImageUrl)"
+                     class="img-fluid rounded"
+                     alt="@Model.Name" />
+            </div>
+        </div>
+
+        <!-- Text höger -->
+        <div class="col-md-6 mb-10">
+
+            <h1 class="display-5 fw-bold mb-4">@Model.Name</h1>
+
+            <h3 class="font-secondary mb-4">
+                @Model.Price kr
+            </h3>
+
+            <p class="font-secondary mb-2">
+                @Model.Description
+            </p>
+
+            @* Vanliga användare ser köpknappen *@
+            @if (!User.IsInRole("Admin"))
+            {
+                if (Model.Stock > 0)
+                {
+                    <a class="btn btn-primary mt-4 mb-4 w-100"
+                       asp-controller="Cart"
+                       asp-action="AddToCart"
+                       asp-route-productId="@Model.Id">
+                        KÖP NU
+                    </a>
+                }
+                else
+                {
+                    <button type="button"
+                            class="btn btn-secondary mt-4 mb-4 w-100"
+                            disabled>
+                        Slut i lager
+                    </button>
+                }
+            }
+
+            @{
+                string stockText;
+                string stockClass;
+
+                if (Model.Stock <= 0)
+                {
+                    stockText = "Slut i lager";
+                    stockClass = "text-danger";
+                }
+                else if (Model.Stock <= 3)
+                {
+                    stockText = "Få kvar i lager";
+                    stockClass = "text-warning";
+                }
+                else
+                {
+                    stockText = "I lager";
+                    stockClass = "text-success";
+                }
+            }
+
+            <div class="medium @stockClass">@stockText</div>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <p class="text-muted">
+                    Aktiv: @Model.IsActive
+                </p>
+            }
+
+        </div>
+    </div>
+
 </div>

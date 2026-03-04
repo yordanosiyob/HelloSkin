@@ -269,6 +269,10 @@ img {
     }
 
 
+.dropdown-menu {
+    border-radius: 0;
+}
+
 
 
 /*Mobil*/

@@ -1,0 +1,127 @@
+﻿@model CustomUserManagement.Models.Product
+
+
+@section Styles {    
+    <link rel="stylesheet" href="~/css/produkter.css" />
+}
+
+<div class="col-12 col-md-6 col-lg-3">
+    <div class="card h-100 border-0 shadow-sm product-card"
+         data-url="@Url.Action("Details", "Products", new { id = Model.Id })"
+         role="link"
+         tabindex="0">
+
+        <div class="product-image bg-light">
+            <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/placeholder.png" : Model.ImageUrl)"
+                 class="w-100 h-100 object-fit-cover"
+                 alt="@Model.Name" />
+        </div>
+
+        <div class="card-body d-flex flex-column">
+
+            <div class="d-flex justify-content-between align-items-start gap-2">
+                <h2 class="h5 mb-1">@Model.Name</h2>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    if (Model.IsActive)
+                    {
+                        <span class="badge bg-success">Aktiv</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Ej aktiv</span>
+                    }
+                }
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p class="small mb-3 font-secondary">
+                    @(Model.Description.Length > 90
+                                    ? Model.Description.Substring(0, 90) + "..."
+                                    : Model.Description)
+            </p>
+                        }
+            else
+            {
+                <p class="text-muted small mb-3">Ingen beskrivning.</p>
+            }
+
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+                <div>
+                    <div class="font-secondary fw-bold-custom">
+                        @Model.Price.ToString("C")
+                    </div>
+
+                    @{
+                        string stockText;
+                        string stockClass;
+
+                        if (Model.Stock <= 0)
+                        {
+                            stockText = "Slut i lager";
+                            stockClass = "text-danger";
+                        }
+                        else if (Model.Stock <= 3)
+                        {
+                            stockText = "Få kvar i lager";
+                            stockClass = "text-warning";
+                        }
+                        else
+                        {
+                            stockText = "I lager";
+                            stockClass = "text-success";
+                        }
+                    }
+
+                    <div class="small @stockClass">@stockText</div>
+                </div>
+
+                <div class="btn-group" role="group">
+
+                    @* Vanliga användare ser köpknappen *@
+                    @if (!User.IsInRole("Admin"))
+                    {
+                        if (Model.Stock > 0)
+                        {
+                            <a class="btn btn-primary"
+                               asp-controller="Cart"
+                               asp-action="AddToCart"
+                               asp-route-productId="@Model.Id">
+                                KÖP NU
+                            </a>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    disabled>
+                                Slut i lager
+                            </button>
+                        }
+                    }
+
+                    @* Admin ser Edit/Delete *@
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="btn btn-change btn-sm"
+                           asp-controller="Products"
+                           asp-action="Edit"
+                           asp-route-id="@Model.Id">
+                            <i class="bi bi-pencil"></i> Ändra
+                        </a>
+
+                        <a class="btn btn-danger btn-sm"
+                           asp-controller="Products"
+                           asp-action="Delete"
+                           asp-route-id="@Model.Id">
+                            <i class="bi bi-trash"></i> Ta bort
+                        </a>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

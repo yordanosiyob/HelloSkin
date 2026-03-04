@@ -1,6 +1,4 @@
-﻿// ... dina usings (oförändrade) ...
-
-using CustomUserManagement.Areas.Identity.Data;
+﻿using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
