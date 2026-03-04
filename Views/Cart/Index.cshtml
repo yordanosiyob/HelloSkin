@@ -78,8 +78,8 @@
                             <span class="h5">Totalt:</span>
                             <span class="h5 fw-bold">@Model.Sum(x => x.Quantity * (x.Product?.Price ?? 0)).ToString("C")</span>
                         </div>
-                        <a class="btn btn-success w-100 mb-2" asp-controller="Order" asp-action="Create">
-                            Gå till kassan
+                        <a class="btn btn-success w-100 mb-2" asp-controller="Checkout" asp-action="Index">
+                            🛒 Gå till kassan
                         </a>
                         <a class="btn btn-outline-secondary w-100" asp-action="Clear">
                             Töm korg
