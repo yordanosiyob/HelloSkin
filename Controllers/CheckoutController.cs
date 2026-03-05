@@ -1,10 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Identity;  // FIX: UserManager
+using Microsoft.AspNetCore.Identity;
 using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Services;
 using CustomUserManagement.Models;
-using CustomUserManagement.ViewModels;
 
 namespace CustomUserManagement.Controllers
 {
@@ -12,37 +11,31 @@ namespace CustomUserManagement.Controllers
     {
         private readonly ICartService _cartService;
         private readonly ApplicationContext _context;
-        private readonly UserManager<ApplicationUser> _userManager;  // FIX: UserManager
+        private readonly UserManager<ApplicationUser> _userManager;
 
         public CheckoutController(
             ICartService cartService,
             ApplicationContext context,
-            UserManager<ApplicationUser> userManager)  // FIX: Constructor
+            UserManager<ApplicationUser> userManager)
         {
             _cartService = cartService;
             _context = context;
             _userManager = userManager;
         }
 
-        // =====================================================
-        // GET: /Checkout/Index - CHECKOUT SIDAN
-        // =====================================================
         [HttpGet]
         public async Task<IActionResult> Index()
         {
             var cartItems = await _cartService.GetCartItemsAsync();
-
             if (!cartItems.Any())
             {
                 TempData["warning"] = "Din varukorg är tom!";
                 return RedirectToAction("Index", "Cart");
             }
 
-            // FIX: Auto-fyll kundinfo för inloggade
-            CustomerInfo customerInfo = new CustomerInfo();
-
-            // Hämta inloggad användare (SAKERT)
+            CustomerInfo customerInfo = new();
             var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
             if (!string.IsNullOrEmpty(userId))
             {
                 var user = await _userManager.FindByIdAsync(userId);
@@ -50,17 +43,18 @@ namespace CustomUserManagement.Controllers
                 {
                     customerInfo = new CustomerInfo
                     {
-                        CustomerName = user.UserName ?? (user.FirstName + " " + user.LastName).Trim() ?? user.Email ?? "Kund",
+                        CustomerName = !string.IsNullOrEmpty(user.FirstName)
+                            ? $"{user.FirstName} {user.LastName}".Trim()
+                            : user.UserName ?? user.Email ?? "Kund",
                         Email = user.Email ?? "",
-                        Address = "",    
-                        City = "",       
-                        ZipCode = ""     
+                        Address = user.Address ?? "",
+                        City = user.City ?? "",
+                        ZipCode = user.ZipCode ?? ""  // Postnummer fixad nu
                     };
                 }
             }
 
             var total = cartItems.Where(x => x.Product != null).Sum(x => x.Product!.Price * x.Quantity);
-
             var vm = new CheckoutViewModel
             {
                 CustomerName = customerInfo.CustomerName,
@@ -71,13 +65,9 @@ namespace CustomUserManagement.Controllers
                 CartItems = cartItems,
                 TotalAmount = total
             };
-
             return View(vm);
         }
 
-        // =====================================================
-        // POST: /Checkout/Process - BEHANDLA KÖP
-        // =====================================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Process(CheckoutViewModel model)
@@ -99,6 +89,7 @@ namespace CustomUserManagement.Controllers
                 City = model.City,
                 ZipCode = model.ZipCode,
                 TotalAmount = totalAmount,
+                OrderDate = DateTime.Now,
                 OrderItems = cartItems.Select(x => new OrderItem
                 {
                     ProductId = x.ProductId,
@@ -116,11 +107,8 @@ namespace CustomUserManagement.Controllers
             return RedirectToAction("Confirmation", new { id = order.Id });
         }
 
-        // =====================================================
-        // GET: /Checkout/Confirmation/5 - BEKRÄFTELSEN
-        // =====================================================
         [HttpGet]
-        public async Task<IActionResult> Confirmation(int id)  // FIX: Returnerar alltid!
+        public async Task<IActionResult> Confirmation(int id)
         {
             var order = await _context.Orders
                 .Include(o => o.OrderItems)
@@ -128,10 +116,9 @@ namespace CustomUserManagement.Controllers
 
             if (order == null)
             {
-                return NotFound();  // FIX: Returnerar NotFound!
+                return NotFound();
             }
-
-            return View(order);  // FIX: Returnerar View!
+            return View(order);
         }
     }
 }

@@ -3,9 +3,8 @@
 // Används av CheckoutController och checkout-vyn
 // =====================================================
 using System.ComponentModel.DataAnnotations;  // För validering [Required]
-using CustomUserManagement.Models;           // För CartItem
 
-namespace CustomUserManagement.ViewModels
+namespace CustomUserManagement.Models
 {
     // ViewModel som binder formuläret OCH visar varukorgsinnehåll
     public class CheckoutViewModel
