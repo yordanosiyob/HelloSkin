@@ -1,0 +1,87 @@
+﻿@model CustomUserManagement.Models.OrderHistoryViewModel
+@{
+    ViewData["Title"] = "Orderhistorik";
+}
+
+<link rel="stylesheet" href="~/css/account.css">
+
+<div class="container account-wrapper">
+    <div class="mb-4">
+        <h2 class="account-titel">Orderhistorik</h2>
+        <h5>Hej <strong>@(string.IsNullOrEmpty(Model.User.FirstName) ? Model.User.Email : Model.User.FirstName)</strong></h5>
+    </div>
+
+    <div class="row">
+        <!-- SAMMA SIDOMENY som Profil - Endast Orderhistorik aktiv -->
+        <div class="col-md-4">
+            <div class="account-sidebar">
+                <h4>Översikt</h4>
+                <ul>
+                    <li><a asp-controller="Account" asp-action="Profile">Mina uppgifter</a></li>
+                    <li><a asp-controller="Account" asp-action="Favoriter">Favoriter</a></li>
+                    <li><a asp-controller="Account" asp-action="Orderhistorik" class="active">Orderhistorik</a></li>
+                    <li><a asp-controller="Account" asp-action="Community">Community</a></li>
+                    <li><a asp-area="Identity" asp-page="/Account/Manage/Index" class="text-decoration-none">Hantera konto</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SAMMA HUVUDINNEHÅLL layout som Profil -->
+        <div class="col-md-8">
+            <div class="account-content">
+                <h4>Dina ordrar</h4>
+
+                <!-- TOM-TILLSTÅND -->
+                @if (!Model.Orders.Any())
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-cart-check fs-1 text-muted mb-3"></i>
+                        <h5>Inga ordrar än</h5>
+                        <a asp-controller="Products" asp-action="Index" class="btn btn-primary">
+                            Gör ditt första köp
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <!-- ORDERS - Bootstrap Cards -->
+                    @foreach (var order in Model.Orders)
+                    {
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between">
+                                <strong>Order #@order.Id</strong>
+                                <span class="badge bg-success">@order.OrderDate.ToString("yyyy-MM-dd")</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <p><strong>Leverans:</strong> @order.CustomerName</p>
+                                        <p>@order.Address</p>
+                                        <p>@order.City @order.ZipCode</p> <!-- FIX: Endast en rad -->
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <h4>@order.TotalAmount kr</h4>
+                                    </div>
+                                </div>
+
+                                @if (order.OrderItems != null && order.OrderItems.Any())
+                                {
+                                    <hr />
+                                    <h6>Produkter:</h6>
+                                    <div class="row">
+                                        @foreach (var item in order.OrderItems)
+                                        {
+                                            <div class="col-6 col-md-4 mb-2">
+                                                <small>@item.ProductName (@item.Quantity st) @item.Price kr/st</small>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

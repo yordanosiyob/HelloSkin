@@ -51,8 +51,10 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> Remove(int productId)
         {
             await _cartService.RemoveFromCartAsync(productId);
-            return Json(new { success = true });
+            TempData["success"] = "Produkt borttagen från varukorgen!";
+            return RedirectToAction("Index");  // ← FIX: Gå tillbaka till varukorgen!
         }
+
 
         // GET: /Cart/Clear
         public async Task<IActionResult> Clear()

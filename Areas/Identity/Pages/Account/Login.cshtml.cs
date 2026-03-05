@@ -116,7 +116,7 @@ namespace CustomUserManagement.Areas.Identity.Pages.Account
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
-                    return LocalRedirect(returnUrl);
+                    return LocalRedirect("/Account/Profile"); //Redigrat av Haidar
                 }
                 if (result.RequiresTwoFactor)
                 {
