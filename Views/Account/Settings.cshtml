@@ -3,41 +3,69 @@
     ViewData["Title"] = "Inställningar";
 }
 
-<h2>Inställningar</h2>
+<link rel="stylesheet" href="~/css/account.css">
+
+<div class="container account-wrapper">
+
+    <h2 class="account-title">Inställningar</h2>
+
+    <div class="account-section">
+    <h4>Betalningsmetod</h4>
 
 <form asp-action="Settings" method="post">
-    <div>
+
+    <div class="mb-3">
         <label asp-for="FirstName"></label>
         <input asp-for="FirstName"/>
     </div>
 
-    <div>
+    <div class="mb-3">
         <label asp-for="LastName"></label>
         <input asp-for="LastName"/>
     </div>
 
-    <div>
+    <div class="mb-3">
         <label asp-for="PhoneNumber"></label>
         <input asp-for="PhoneNumber"/>
     </div>
 
-    <div>
+    <div class="mb-3">
         <label asp-for="Address"></label>
         <input asp-for="Address"/>
     </div>
 
-    <div>
+    <div class="mb-3">
         <label asp-for="City"></label>
         <input asp-for="City"/>
     </div>
 
-    <div>
+    <div class="mb-3">
         <label asp-for="BirthDate"></label>
         <input asp-for="BirthDate"/>
     </div>
 
-    <button type="submit">Spara</button>
+      <div class="mb-3">
+        <label asp-for="CardNumber"></label>
+        <input asp-for="CardNumber"/>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ExpiryDate"></label>
+        <input asp-for="ExpiryDate"/>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CVC"></label>
+        <input asp-for="CVC"/>
+    </div>
+
+
+    <button type="submit" class="btn-btn-primary">Uppdatera</button>
 
 </form>
+
+</div>
+</div>
+
 
 

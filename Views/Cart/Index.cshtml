@@ -1,0 +1,153 @@
+﻿@model List<CartItem>
+@{
+    ViewData["Title"] = "Din korg";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3">Din korg</h1>
+        <a asp-action="Index" asp-controller="Products" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> Fortsätt handla
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-cart-x fs-1 text-muted mb-3"></i>
+            <h3>Korgen är tom</h3>
+            <p class="text-muted">Lägg till produkter för att börja handla.</p>
+            <a asp-action="Index" asp-controller="Products" class="btn btn-primary btn-lg">
+                🛒 Handla produkter
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body p-0">
+                        @foreach (var item in Model)
+                        {
+                            <div class="row g-0 border-bottom p-4 align-items-center">
+                                <div class="col-md-2">
+                                    <img src="@(item.Product?.ImageUrl ?? "/images/placeholder.png")"
+                                         class="img-fluid rounded" style="height: 80px; object-fit: cover;">
+                                </div>
+                                <div class="col-md-4">
+                                    <h6 class="mb-1">@item.Product?.Name</h6>
+                                    <small class="text-muted">@(item.Product?.Description?.Substring(0, 100) ?? "")...</small>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <strong>@item.Product?.Price.ToString("C")</strong>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="input-group input-group-sm">
+                                        <button class="btn btn-outline-secondary">-</button>
+                                        <input type="number" class="form-control" value="@item.Quantity" min="1">
+                                        <button class="btn btn-outline-secondary">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <!-- ✅ NY: Popup-knapp istället för direkt form -->
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-sm w-100 remove-product-btn"
+                                            data-product-id="@item.ProductId"
+                                            data-product-name="@(item.Product?.Name ?? "produkt")">
+                                        <i class="bi bi-trash"></i> Ta bort
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm sticky-top">
+                    <div class="card-header bg-primary text-white">
+                        <h5>Kassa</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Antal produkter:</span>
+                            <span>@Model.Sum(x => x.Quantity)</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="h5">Totalt:</span>
+                            <span class="h5 fw-bold">@Model.Sum(x => x.Quantity * (x.Product?.Price ?? 0)).ToString("C")</span>
+                        </div>
+                        <a class="btn btn-success w-100 mb-2" asp-controller="Checkout" asp-action="Index">
+                            🛒 Gå till kassan
+                        </a>
+                        <a class="btn btn-outline-secondary w-100" asp-action="Clear">
+                            Töm korg
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- ✅ NY: POPUP-BEKRÄFTELSE MODAL -->
+<div class="modal fade" id="confirmRemoveModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Bekräfta borttagning</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Stäng"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-exclamation-triangle-fill fs-1 text-warning mb-3"></i>
+                <p class="mb-0">Vill du verkligen ta bort <strong id="productNameInModal"></strong> från din varukorg?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Avbryt
+                </button>
+                <!-- POST-formulär till Cart/Remove -->
+                <form id="removeForm" asp-controller="Cart" asp-action="Remove" method="post" style="display: inline;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" id="removeProductId" value="" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash-fill"></i> Ja, ta bort
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ NY: JAVASCRIPT för popup-funktionalitet -->
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Klicka på "Ta bort" → visa popup
+            document.querySelectorAll('.remove-product-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const productId = this.dataset.productId;
+                    const productName = this.dataset.productName;
+
+                    // Fyll i modal med produktinfo
+                    document.getElementById('productNameInModal').textContent = productName;
+                    document.getElementById('removeProductId').value = productId;
+
+                    // Visa Bootstrap modal
+                    const modalElement = document.getElementById('confirmRemoveModal');
+                    const modal = new bootstrap.Modal(modalElement);
+                    modal.show();
+                });
+            });
+
+            // Efter borttagning - ladda om sidan för att visa uppdaterad varukorg
+            document.getElementById('removeForm').addEventListener('submit', function() {
+                // Visa loading
+                const submitBtn = this.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Tar bort...';
+                submitBtn.disabled = true;
+            });
+        });
+    </script>
+}

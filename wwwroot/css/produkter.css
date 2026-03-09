@@ -1,0 +1,51 @@
+﻿/* Klickbart kort */
+.product-card {
+    transition: transform 140ms ease, box-shadow 140ms ease;
+    border-radius: 0;
+    cursor: pointer;
+}
+    /* Gör att bilden inte "läcker ut" vid zoom */
+    .product-card .ratio {
+        overflow: hidden;
+    }
+
+    /* Mjuk transition */
+    .product-card img {
+        transition: transform 200ms ease;
+    }
+
+    /* Zoom endast när man hovrar på hela kortet */
+    .product-card:hover img {
+        transform: scale(1.06);
+    }
+
+    /* Hover-effekt */
+    .product-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12) !important;
+    }
+
+    /* Fokus (tangentbord) */
+    .product-card:focus,
+    .product-card:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .25) !important;
+    }
+
+
+.product-image {
+    height: 500px;
+    overflow: hidden;
+}
+
+
+
+.btn-change {
+    background-color: black;
+    color: white;
+}
+
+
+
+
+   

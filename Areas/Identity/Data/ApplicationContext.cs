@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using CustomUserManagement.Models;
 
-
 namespace CustomUserManagement.Areas.Identity.Data;
 
 public class ApplicationContext : IdentityDbContext<ApplicationUser>
@@ -14,56 +13,57 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     {
     }
 
+    // ALLA DINA TABELLER - korrekt syntax!
     public DbSet<Product> Products { get; set; } = default!;
+    public DbSet<Order> Orders { get; set; } = default!;
+    public DbSet<OrderItem> OrderItems { get; set; } = default!;
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-        // Customize the ASP.NET Identity model and override the defaults if needed.
-        // For example, you can rename the ASP.NET Identity table names and more.
-        // Add your customizations after calling base.OnModelCreating(builder);
-
         RenameIdentityTables(builder);
+        ConfigureOrderTables(builder); // NY!
     }
 
-    protected private void RenameIdentityTables(ModelBuilder builder)
+    private void RenameIdentityTables(ModelBuilder builder)
     {
-        base.OnModelCreating(builder);
         builder.HasDefaultSchema("CstUserMngt");
-        
-        builder.Entity<ApplicationUser>(entity =>
+
+        // Identity-tabeller
+        builder.Entity<ApplicationUser>(entity => entity.ToTable("Users"));
+        builder.Entity<IdentityRole>(entity => entity.ToTable("Roles"));
+        builder.Entity<IdentityUserRole<string>>(entity => entity.ToTable("UserRoles"));
+        builder.Entity<IdentityUserClaim<string>>(entity => entity.ToTable("UserClaims"));
+        builder.Entity<IdentityUserLogin<string>>(entity => entity.ToTable("UserLogin"));
+        builder.Entity<IdentityRoleClaim<string>>(entity => entity.ToTable("RoleClaims"));
+        builder.Entity<IdentityUserToken<string>>(entity => entity.ToTable("UserTokens"));
+
+        // Product
+        builder.Entity<Product>(entity =>
         {
-            entity.ToTable(name: "Users");
+            entity.ToTable("Products");
+            entity.Property(e => e.Name).HasMaxLength(200); // Ändra "Name" till "ProductName" om det behövs
+            entity.Property(e => e.Price).HasColumnType("decimal(18,2)");
+        });
+    }
+
+    private void ConfigureOrderTables(ModelBuilder builder)
+    {
+        builder.Entity<Order>(entity =>
+        {
+            entity.ToTable("Orders");
+            entity.Property(e => e.CustomerName).HasMaxLength(100).IsRequired();
+            entity.Property(e => e.Address).HasMaxLength(200).IsRequired();
+            entity.Property(e => e.City).HasMaxLength(100).IsRequired();
+            entity.Property(e => e.ZipCode).HasMaxLength(10).IsRequired();
+            entity.Property(e => e.TotalAmount).HasColumnType("decimal(18,2)").IsRequired();
         });
 
-        builder.Entity<IdentityRole>(entity =>
+        builder.Entity<OrderItem>(entity =>
         {
-            entity.ToTable(name: "Roles");
+            entity.ToTable("OrderItems");
+            entity.Property(e => e.ProductName).HasMaxLength(200).IsRequired();
+            entity.Property(e => e.Price).HasColumnType("decimal(18,2)").IsRequired();
         });
-
-        builder.Entity<IdentityUserRole<string>>(entity =>
-        {
-            entity.ToTable(name: "UserRoles");
-        });
-
-        builder.Entity<IdentityUserClaim<string>>(entity =>
-        {
-            entity.ToTable(name: "UserClaims");
-        });
-
-        builder.Entity<IdentityUserLogin<string>>(entity =>
-        {
-            entity.ToTable(name: "UserLogin");
-        });
-
-        builder.Entity<IdentityRoleClaim<string>>(entity =>
-        {
-            entity.ToTable(name: "RoleClaims");
-        });
-
-        builder.Entity<IdentityUserToken<string>>(entity =>
-        {
-            entity.ToTable(name: "UserTokens");
-        });
-
     }
 }
