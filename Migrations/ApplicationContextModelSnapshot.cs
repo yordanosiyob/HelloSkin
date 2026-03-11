@@ -108,6 +108,42 @@ namespace CustomUserManagement.Migrations
                     b.ToTable("Users", "CstUserMngt");
                 });
 
+            modelBuilder.Entity("CustomUserManagement.Models.Article", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Articles", "CstUserMngt");
+                });
+
             modelBuilder.Entity("CustomUserManagement.Models.Comment", b =>
                 {
                     b.Property<int>("Id")
@@ -437,6 +473,17 @@ namespace CustomUserManagement.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("UserTokens", "CstUserMngt");
+                });
+
+            modelBuilder.Entity("CustomUserManagement.Models.Article", b =>
+                {
+                    b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("CustomUserManagement.Models.Comment", b =>
