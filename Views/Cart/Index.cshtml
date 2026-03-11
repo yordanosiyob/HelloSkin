@@ -1,12 +1,12 @@
 ﻿@model List<CartItem>
 @{
-    ViewData["Title"] = "Din korg";
+    ViewData["Title"] = "Varukorg";
 }
 
-<div class="container py-4">
+<div class="container py-5 my-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3">Din korg</h1>
-        <a asp-action="Index" asp-controller="Products" class="btn btn-outline-primary">
+        <h1 class="h3 mb-0">Varukorg</h1>
+        <a asp-action="Index" asp-controller="Products" class="btn btn-primary">
             <i class="bi bi-arrow-left"></i> Fortsätt handla
         </a>
     </div>
@@ -17,81 +17,132 @@
             <i class="bi bi-cart-x fs-1 text-muted mb-3"></i>
             <h3>Korgen är tom</h3>
             <p class="text-muted">Lägg till produkter för att börja handla.</p>
-            <a asp-action="Index" asp-controller="Products" class="btn btn-primary btn-lg">
-                🛒 Handla produkter
+            <a asp-action="Index" asp-controller="Products" class="btn btn-primary btn-lg mt-3 text-uppercase">
+                <i class="bi bi-bag"></i> Handla produkter
             </a>
         </div>
     }
     else
     {
-        <div class="row">
-            <div class="col-md-8">
-                <div class="card shadow-sm">
-                    <div class="card-body p-0">
-                        @foreach (var item in Model)
-                        {
-                            <div class="row g-0 border-bottom p-4 align-items-center">
-                                <div class="col-md-2">
-                                    <img src="@(item.Product?.ImageUrl ?? "/images/placeholder.png")"
-                                         class="img-fluid rounded" style="height: 80px; object-fit: cover;">
-                                </div>
-                                <div class="col-md-4">
-                                    <h6 class="mb-1">@item.Product?.Name</h6>
-                                    <small class="text-muted">@(item.Product?.Description?.Substring(0, 100) ?? "")...</small>
-                                </div>
-                                <div class="col-md-2 text-center">
-                                    <strong>@item.Product?.Price.ToString("C")</strong>
-                                </div>
-                                <div class="col-md-2">
-                                    <div class="input-group input-group-sm">
-                                        <button class="btn btn-outline-secondary">-</button>
-                                        <input type="number" class="form-control" value="@item.Quantity" min="1">
-                                        <button class="btn btn-outline-secondary">+</button>
-                                    </div>
-                                </div>
-                                <div class="col-md-2">
-                                    <!-- ✅ NY: Popup-knapp istället för direkt form -->
-                                    <button type="button"
-                                            class="btn btn-outline-danger btn-sm w-100 remove-product-btn"
-                                            data-product-id="@item.ProductId"
-                                            data-product-name="@(item.Product?.Name ?? "produkt")">
-                                        <i class="bi bi-trash"></i> Ta bort
-                                    </button>
-                                </div>
-                            </div>
-                        }
-                    </div>
-                </div>
-            </div>
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
 
-            <div class="col-md-4">
-                <div class="card shadow-sm sticky-top">
-                    <div class="card-header bg-primary text-white">
-                        <h5>Kassa</h5>
+                <div class="row g-0 px-4 py-3 border-bottom bg-light text-uppercase small text-muted fw-semibold d-none d-md-flex">
+                    <div class="col-md-6">Produkt</div>
+                    <div class="col-md-2">Antal</div>
+                    <div class="col-md-2">Åtgärd</div>
+                    <div class="col-md-2 text-end">Pris</div>
+                </div>
+
+                @foreach (var item in Model)
+                {
+                    var description = item.Product?.Description ?? "";
+                    var shortDescription = description.Length > 100
+                    ? description.Substring(0, 100) + "..."
+                    : description;
+
+                    var unitPrice = item.Product?.Price ?? 0;
+                    var rowTotal = unitPrice * item.Quantity;
+                    var decreasedQuantity = item.Quantity > 1 ? item.Quantity - 1 : 1;
+                    var increasedQuantity = item.Quantity + 1;
+
+                    <div class="row g-0 border-bottom px-4 py-4 py-lg-5 align-items-center">
+
+                        <div class="col-12 col-md-1 mb-3 mb-md-0">
+                            <img src="@(item.Product?.ImageUrl ?? "/images/placeholder.png")"
+                                 alt="@(item.Product?.Name ?? "Produktbild")"
+                                 class="img-fluid"
+                                 style="width: 100%; max-height: 120px; object-fit: cover;">
+                        </div>
+
+                        <div class="col-12 col-md-4 mb-3 mb-md-0 px-md-3">
+                            <h6 class="mb-1">@item.Product?.Name</h6>
+                            <small class="text-muted">@shortDescription</small>
+                        </div>
+
+                        <div class="col-8 col-md-1 offset-1 mb-3 mb-md-0">
+                            <div class="d-md-none text-muted small text-uppercase mb-1">Antal</div>
+
+                            <div class="d-flex align-items-center gap-1">
+
+                                <!-- Minus -->
+                                <form asp-controller="Cart" asp-action="Update" method="post" class="m-0">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <input type="hidden" name="quantity" value="@decreasedQuantity" />
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">-</button>
+                                </form>
+
+                                <!-- Input -->
+                                <form asp-controller="Cart" asp-action="Update" method="post" class="m-0 flex-grow-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <input type="number"
+                                           name="quantity"
+                                           class="form-control form-control-sm text-center"
+                                           value="@item.Quantity"
+                                           min="1"
+                                           onchange="this.form.submit()" />
+                                </form>
+
+                                <!-- Plus -->
+                                <form asp-controller="Cart" asp-action="Update" method="post" class="m-0">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <input type="hidden" name="quantity" value="@increasedQuantity" />
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">+</button>
+                                </form>
+
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-1 offset-1 mb-3 mb-md-0">
+                            <div class="d-md-none text-muted small text-uppercase mb-1">Åtgärd</div>
+                            <button type="button"
+                                    class="btn btn-outline-danger btn-sm w-100 remove-product-btn"
+                                    data-product-id="@item.ProductId"
+                                    data-product-name="@(item.Product?.Name ?? "produkt")">
+                                <i class="bi bi-trash"></i> Ta bort
+                            </button>
+                        </div>
+
+                        <div class="col-4 col-md-2 offset-1 text-end font-secondary">
+                            <div class="d-md-none text-muted small text-uppercase mb-1">Pris</div>
+                            <strong>@rowTotal.ToString("C")</strong>
+                        </div>
+
                     </div>
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between mb-3">
-                            <span>Antal produkter:</span>
-                            <span>@Model.Sum(x => x.Quantity)</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-4">
-                            <span class="h5">Totalt:</span>
-                            <span class="h5 fw-bold">@Model.Sum(x => x.Quantity * (x.Product?.Price ?? 0)).ToString("C")</span>
-                        </div>
-                        <a class="btn btn-success w-100 mb-2" asp-controller="Checkout" asp-action="Index">
-                            🛒 Gå till kassan
-                        </a>
-                        <a class="btn btn-outline-secondary w-100" asp-action="Clear">
-                            Töm korg
-                        </a>
+                }
+
+                <div class="row g-0 border-top px-4 py-4 py-lg-5 align-items-center bg-light">
+                    <div class="col-12 col-md-10 text-md-end mb-2 mb-md-0">
+                        <span class="text-muted text-uppercase small">Total</span>
+                    </div>
+                    <div class="col-12 col-md-2 text-md-end font-secondary">
+                        <h5 class="fw-bold mb-0">
+                            @Model.Sum(x => x.Quantity * (x.Product?.Price ?? 0)).ToString("C")
+                        </h5>
                     </div>
                 </div>
+
+                <div class="p-4">
+                    <a class="btn btn-primary btn-lg text-uppercase w-100 mb-3"
+                       asp-controller="Checkout"
+                       asp-action="Index">
+                        Gå till kassan
+                    </a>
+
+                    <a class="btn btn-outline-secondary w-100"
+                       asp-action="Clear">
+                        Töm korg
+                    </a>
+                </div>
+
             </div>
         </div>
     }
 </div>
 
-<!-- ✅ NY: POPUP-BEKRÄFTELSE MODAL -->
 <div class="modal fade" id="confirmRemoveModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -101,14 +152,16 @@
             </div>
             <div class="modal-body text-center">
                 <i class="bi bi-exclamation-triangle-fill fs-1 text-warning mb-3"></i>
-                <p class="mb-0">Vill du verkligen ta bort <strong id="productNameInModal"></strong> från din varukorg?</p>
+                <p class="mb-0">
+                    Vill du verkligen ta bort <strong id="productNameInModal"></strong> från din varukorg?
+                </p>
             </div>
             <div class="modal-footer justify-content-center">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="bi bi-x-circle"></i> Avbryt
                 </button>
-                <!-- POST-formulär till Cart/Remove -->
-                <form id="removeForm" asp-controller="Cart" asp-action="Remove" method="post" style="display: inline;">
+
+                <form id="removeForm" asp-controller="Cart" asp-action="Remove" method="post" class="d-inline">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="productId" id="removeProductId" value="" />
                     <button type="submit" class="btn btn-danger">
@@ -120,34 +173,31 @@
     </div>
 </div>
 
-<!-- ✅ NY: JAVASCRIPT för popup-funktionalitet -->
 @section Scripts {
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Klicka på "Ta bort" → visa popup
             document.querySelectorAll('.remove-product-btn').forEach(button => {
                 button.addEventListener('click', function () {
                     const productId = this.dataset.productId;
                     const productName = this.dataset.productName;
 
-                    // Fyll i modal med produktinfo
                     document.getElementById('productNameInModal').textContent = productName;
                     document.getElementById('removeProductId').value = productId;
 
-                    // Visa Bootstrap modal
                     const modalElement = document.getElementById('confirmRemoveModal');
                     const modal = new bootstrap.Modal(modalElement);
                     modal.show();
                 });
             });
 
-            // Efter borttagning - ladda om sidan för att visa uppdaterad varukorg
-            document.getElementById('removeForm').addEventListener('submit', function() {
-                // Visa loading
-                const submitBtn = this.querySelector('button[type="submit"]');
-                submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Tar bort...';
-                submitBtn.disabled = true;
-            });
+            const removeForm = document.getElementById('removeForm');
+            if (removeForm) {
+                removeForm.addEventListener('submit', function () {
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Tar bort...';
+                    submitBtn.disabled = true;
+                });
+            }
         });
     </script>
 }
