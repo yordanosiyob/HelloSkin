@@ -1,5 +1,6 @@
 ﻿using CustomUserManagement.Areas.Admin.Models;
 using CustomUserManagement.Areas.Identity.Data;
+using CustomUserManagement.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -12,10 +13,12 @@ namespace CustomUserManagement.Areas.Admin.Controllers
     public class AdminController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ApplicationContext _context;
 
-        public AdminController(UserManager<ApplicationUser> userManager)
+        public AdminController(UserManager<ApplicationUser> userManager, ApplicationContext context)
         {
             _userManager = userManager;
+            _context = context;
         }
 
         // Kundregister - Visar alla användare
@@ -39,6 +42,16 @@ namespace CustomUserManagement.Areas.Admin.Controllers
             return View(model);
         }
 
+        public async Task<IActionResult> Orders()
+        {
+            var orders = await _context.Orders
+            .Include(o => o.User)
+            .Include(o => o.OrderItems)
+            .OrderByDescending(o => o.OrderDate)
+            .ToListAsync();
+
+            return View(orders);
+        }
 
 
     }

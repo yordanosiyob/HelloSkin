@@ -19,7 +19,7 @@ namespace CustomUserManagement.Models
         public DateTime OrderDate { get; set; } = DateTime.Now;  // När ordern skapades
 
         public string UserId { get; set; } = string.Empty;
-        public string ApplicationUser User { get; set; } = null!;
+        public ApplicationUser User { get; set; } = null!;
 
         // Lista med alla produkter i denna order (1-n relation)
         public List<OrderItem> OrderItems { get; set; } = new(); // Orderdetaljer
