@@ -3,64 +3,32 @@
     ViewData["Title"] = "Slutför ditt köp";
 }
 
-<div class="container mt-5">
-    <h1 class="mb-4">🛒 Slutför ditt köp</h1>
+<div class="container mt-5 mb-5">
+    <h1 class="mb-4">Slutför ditt köp</h1>
 
     <div class="row">
-        <!-- VARUKORG -->
-        <div class="col-lg-8 mb-4">
-            <h3>Din varukorg</h3>
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>Produkt</th>
-                        <th class="text-end">Pris</th>
-                        <th class="text-end">Antal</th>
-                        <th class="text-end">Summa</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model.CartItems)
-                    {
-                        if (item.Product != null)
-                        {
-                            <tr>
-                                <td>@item.Product.Name</td>
-                                <td class="text-end">@item.Product.Price kr</td>
-                                <td class="text-end">@item.Quantity</td>
-                                <td class="text-end fw-bold">
-                                    @((item.Product.Price * item.Quantity).ToString("0.00")) kr
-                                </td>
-                            </tr>
-                        }
-                    }
-                </tbody>
-                <tfoot class="table-success">
-                    <tr>
-                        <th colspan="3" class="text-end">TOTAL:</th>
-                        <th class="text-end h3">@Model.TotalAmount.ToString("0.00") kr</th>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-
         <!-- FORMULÄR -->
-        <div class="col-lg-4">
-            <h3>Leveransuppgifter</h3>
+        <div class="col-lg-5 gap-5 mt-3">
+            <h2>Leveransuppgifter</h2>
             <form asp-action="Process" method="post">
                 @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-bold"></label>
+                    <input asp-for="Email" class="form-control" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
 
                 <div class="mb-3">
                     <label asp-for="CustomerName" class="form-label"></label>
                     <input asp-for="CustomerName" class="form-control" />
                     <span asp-validation-for="CustomerName" class="text-danger"></span>
                 </div>
-                
                 <div class="mb-3">
-                    <label asp-for="Email" class="form-label fw-bold">Email *</label>
-                    <input asp-for="Email" class="form-control" required />
-                    <span asp-validation-for="Email" class="text-danger"></span>
+                    <label asp-for="CustomerSurname" class="form-label"></label>
+                    <input asp-for="CustomerSurname" class="form-control" />
+                    <span asp-validation-for="CustomerSurname" class="text-danger"></span>
                 </div>
+
 
                 <div class="mb-3">
                     <label asp-for="Address" class="form-label"></label>
@@ -80,13 +48,54 @@
                     <span asp-validation-for="ZipCode" class="text-danger"></span>
                 </div>
 
-                <button type="submit" class="btn btn-success w-100 btn-lg mb-2">
+                <button type="submit" class="btn btn-primary bg-primary text-dark w-100 btn-lg mb-2">
                     Bekräfta köp @Model.TotalAmount kr
                 </button>
                 <a asp-controller="Cart" asp-action="Index" class="btn btn-secondary w-100">
                     Tillbaka
                 </a>
             </form>
+        </div>
+        <!-- VARUKORG -->
+        <div class="col-lg-6 mb-4 mt-3 offset-1">
+            <h2>Din varukorg</h2>
+
+            <table class="table cart-table">
+                <thead>
+                    <tr>
+                        <th>Produkt</th>
+                        <th class="text-end">Pris</th>
+                        <th class="text-end">Antal</th>
+                        <th class="text-end">Summa</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.CartItems)
+                    {
+                        if (item.Product != null)
+                        {
+                            <tr>
+                                <td>@item.Product.Name</td>
+                                <td class="text-end font-secondary">@item.Product.Price kr</td>
+                                <td class="text-end font-secondary">@item.Quantity</td>
+                                <td class="text-end fw-bold font-secondary">
+                                    @((item.Product.Price * item.Quantity).ToString("0.00")) kr
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+                <tfoot class="table-success">
+                    <tr>
+                        <th colspan="3" class="text-end bg-light">TOTAL:</th>
+                        <th class="text-end fw-bolder bg-light font-secondary">
+                            @Model.TotalAmount.ToString("0.00") kr
+                        </th>
+                    </tr>
+                </tfoot>
+            </table>
         </div>
     </div>
 </div>
