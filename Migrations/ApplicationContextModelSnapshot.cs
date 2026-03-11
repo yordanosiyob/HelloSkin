@@ -168,6 +168,36 @@ namespace CustomUserManagement.Migrations
                     b.ToTable("ForumComments", "CstUserMngt");
                 });
 
+            modelBuilder.Entity("CustomUserManagement.Models.ForumThread", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ForumThreads", "CstUserMngt");
+                });
+
             modelBuilder.Entity("CustomUserManagement.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -429,6 +459,17 @@ namespace CustomUserManagement.Migrations
                 });
 
             modelBuilder.Entity("CustomUserManagement.Models.ForumComment", b =>
+                {
+                    b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CustomUserManagement.Models.ForumThread", b =>
                 {
                     b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
                         .WithMany()
