@@ -1,6 +1,7 @@
 ﻿// =====================================================
 // MODELLER FÖR ORDERSYSTEM - SPARAR KÖP I DATABASEN
 // =====================================================
+using CustomUserManagement.Areas.Identity.Data;
 namespace CustomUserManagement.Models
 {
     // Huvudorder - en kund kan ha många order (1-n relation)
@@ -22,7 +23,7 @@ namespace CustomUserManagement.Models
 
         // Lista med alla produkter i denna order (1-n relation)
         public List<OrderItem> OrderItems { get; set; } = new(); // Orderdetaljer
-    }
+}
 
     // En rad i en order - kopplar produkt till order
     public class OrderItem
