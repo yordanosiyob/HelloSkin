@@ -186,14 +186,18 @@
                 });
 
                 card.addEventListener("keydown", (e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        const url = card.dataset.url;
-                        if (url) window.location.href = url;
-                    }
-                });
+            // FIX: If the focus is on a link or button, don't interfere!
+            if (e.target.closest("a, button")) return;
 
-            });
+            if (e.key === "Enter" || e.key === " ") {
+                // Only prevent default if we are actually redirecting the whole card
+                e.preventDefault();
+                const url = card.dataset.url;
+                if (url) window.location.href = url;
+            }
+             });
+
+           });
         });
     </script>
 }
