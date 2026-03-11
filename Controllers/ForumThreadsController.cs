@@ -42,6 +42,16 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> GetThreads()
         {
             var threads = await _context.ForumThreads
+                .Include(t => t.User)
+                .Select(t => new
+                {
+                    t.Id,
+                    t.Title,
+                    t.Content,
+                    t.CreatedAt,
+                    UserName = t.User!.UserName,
+                    CommentCount = _context.ForumComments.Count(c => c.ThreadId == t.Id)
+                })
                 .OrderByDescending(t => t.CreatedAt)
                 .ToListAsync();
 
