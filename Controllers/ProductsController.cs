@@ -26,23 +26,28 @@ namespace CustomUserManagement.Controllers
                 .OrderBy(p => p.Name)
                 .ToListAsync();
 
-            // 🆕 FAVORITER - endast för inloggade
+            // 🆕 FAVORITER - SÄTT STATUS PÅ VARJE PRODUKT
             if (User.Identity?.IsAuthenticated == true)
             {
                 var user = await _userManager.GetUserAsync(User);
                 if (user != null)
                 {
-                    // FIX: Kontrollera att Favorites DbSet finns i ApplicationContext!
                     var favoriteIds = await _context.Favorites
                         .Where(f => f.UserId == user.Id)
                         .Select(f => f.ProductId)
                         .ToListAsync();
-                    ViewBag.FavoritesIds = favoriteIds;
+
+                    // 🔥 FIX: Sätt IsFavorite på varje produkt!
+                    foreach (var product in products)
+                    {
+                        product.IsFavorite = favoriteIds.Contains(product.Id);
+                    }
                 }
             }
 
             return View(products);
         }
+
 
         // ✅ Enskild produkt MED FAVORITSTATUS
         public async Task<IActionResult> Details(int? id)

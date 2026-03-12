@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
+using System.ComponentModel.DataAnnotations.Schema;
 namespace CustomUserManagement.Models
 {
     public class Product
@@ -19,5 +19,8 @@ namespace CustomUserManagement.Models
         public string? ImageUrl { get; set; }
 
         public bool IsActive { get; set; } = true;
+
+        [NotMapped]
+        public bool IsFavorite { get; set; }
     }
 }
