@@ -1,24 +1,34 @@
 ﻿@model CustomUserManagement.Models.Product
 
-
-@section Styles {    
+@section Styles {
     <link rel="stylesheet" href="~/css/produkter.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 }
 
 <div class="col-12 col-md-6 col-lg-3">
-    <div class="card h-100 border-0 shadow-sm product-card"
+    <div class="card h-100 border-0 shadow-sm product-card position-relative"
          data-url="@Url.Action("Details", "Products", new { id = Model.Id })"
          role="link"
          tabindex="0">
 
-        <div class="product-image bg-light">
+        <div class="product-image bg-light position-relative" style="overflow: visible !important;">
             <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/placeholder.png" : Model.ImageUrl)"
                  class="w-100 h-100 object-fit-cover"
                  alt="@Model.Name" />
+
+            @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
+            {
+                <button class="fav-btn @(Model.IsFavorite ? "active" : "")"
+                        data-product-id="@Model.Id"
+                        style="position:absolute;top:15px;right:15px;z-index:10000;width:40px;height:40px;background:@(Model.IsFavorite ? "#dc3545" : "white");border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.2);">
+                    <i clas s="bi @(Model.IsFavorite ? "bi-heart-fill text-white" : "bi-heart")"></i>
+                </button>
+            }
         </div>
 
-        <div class="card-body d-flex flex-column">
 
+
+        <div class="card-body d-flex flex-column">
             <div class="d-flex justify-content-between align-items-start gap-2">
                 <h2 class="h5 mb-1">@Model.Name</h2>
 
@@ -79,8 +89,6 @@
                 </div>
 
                 <div class="btn-group" role="group">
-
-                    @* Vanliga användare ser köpknappen *@
                     @if (!User.IsInRole("Admin"))
                     {
                         if (Model.Stock > 0)
@@ -102,7 +110,6 @@
                         }
                     }
 
-                    @* Admin ser Edit/Delete *@
                     @if (User.IsInRole("Admin"))
                     {
                         <a class="btn btn-change btn-sm"
@@ -123,9 +130,101 @@
                             <i class="bi bi-trash"></i> Ta bort
                         </a>
                     }
-
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    .fav-btn:hover {
+        background: #dc3545;
+        color: white !important;
+    }
+
+        .fav-btn:hover i {
+            color: white !important;
+        }
+
+    .fav-btn.active {
+        background: #dc3545 !important;
+    }
+
+        .fav-btn.active i {
+            color: white !important;
+        }
+</style>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded',function(){
+        function initFavorites() {
+            document.querySelectorAll('.fav-btn').forEach(btn=>{
+                const id = btn.dataset.productId;
+                const i = btn.querySelector('i');
+
+                // Check initial status med error handling
+                fetch(`/Account/CheckFavorite?productId=${id}`, {cache: 'no-cache'})
+                .then(r => {
+                    if (!r.ok) throw new Error('Check failed');
+                    return r.json();
+                })
+                .then(d => {
+                    console.log('Favorite check for ' + id + ':', d.isFavorite); // Debug
+                    if (d.isFavorite) {
+                        btn.classList.add('active');
+                        i.className = 'bi bi-heart-fill';
+                    }
+                })
+                .catch(err => {
+                    console.log('Favorite check failed for ' + id + ':', err);
+                });
+
+                // Toggle
+                btn.onclick = e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isActive = btn.classList.contains('active');
+                    const currentIcon = i.className;
+
+                    fetch('/Account/ToggleFavorite', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({productId: parseInt(id)})
+                    })
+                    .then(r => {
+                        if (!r.ok) throw new Error('Toggle failed');
+                        return r.json();
+                    })
+                    .then(d => {
+                        console.log('Toggle result:', d); // Debug
+                        if (d.success) {
+                            if (d.isFavorite) {
+                                btn.classList.add('active');
+                                i.className = 'bi bi-heart-fill';
+                            } else {
+                                btn.classList.remove('active');
+                                i.className = 'bi bi-heart';
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.log('Toggle error:', err);
+                        // Återställ vid fel
+                        if (isActive) {
+                            btn.classList.add('active');
+                            i.className = 'bi bi-heart-fill';
+                        } else {
+                            btn.classList.remove('active');
+                            i.className = 'bi bi-heart';
+                        }
+                    });
+                };
+            });
+        }
+
+        initFavorites();
+    });
+</script>
+
+

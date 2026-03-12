@@ -108,6 +108,7 @@ namespace CustomUserManagement.Migrations
                     b.ToTable("Users", "CstUserMngt");
                 });
 
+            modelBuilder.Entity("CustomUserManagement.Models.Favorite", b =>
             modelBuilder.Entity("CustomUserManagement.Models.Article", b =>
                 {
                     b.Property<int>("Id")
@@ -168,6 +169,10 @@ namespace CustomUserManagement.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId", "ProductId")
+                        .IsUnique();
+
+                    b.ToTable("Favorites", "CstUserMngt");
                     b.HasIndex("ProductId");
 
                     b.HasIndex("UserId");
