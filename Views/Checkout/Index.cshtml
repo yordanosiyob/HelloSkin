@@ -10,39 +10,48 @@
         <!-- FORMULÄR -->
         <div class="col-lg-5 gap-5 mt-3">
             <h2>Leveransuppgifter</h2>
+            <a class="btn btn-primary text-white w-100 btn-lg mt-1"
+               asp-area="Identity"
+               asp-page="/Account/Login"
+               asp-route-returnUrl="@Context.Request.Path">
+                Logga in
+            </a>
+            <div class="w-100 mb-3 mt-3 font-secondary bg-light text-center fw-bold-custom">
+                <p>Eller fortsätt som gäst <br><i class="bi bi-chevron-down"></i></p>
+            </div>
             <form asp-action="Process" method="post">
                 @Html.AntiForgeryToken()
-                <div class="mb-3">
-                    <label asp-for="Email" class="form-label fw-bold"></label>
+                <div class="mb-3 font-secondary">
+                    <label asp-for="Email" class="form-label"></label>
                     <input asp-for="Email" class="form-control" required />
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-3 font-secondary">
                     <label asp-for="CustomerName" class="form-label"></label>
                     <input asp-for="CustomerName" class="form-control" />
                     <span asp-validation-for="CustomerName" class="text-danger"></span>
                 </div>
-                <div class="mb-3">
+                <div class="mb-3 font-secondary">
                     <label asp-for="CustomerSurname" class="form-label"></label>
                     <input asp-for="CustomerSurname" class="form-control" />
                     <span asp-validation-for="CustomerSurname" class="text-danger"></span>
                 </div>
 
 
-                <div class="mb-3">
+                <div class="mb-3 font-secondary">
                     <label asp-for="Address" class="form-label"></label>
                     <input asp-for="Address" class="form-control" />
                     <span asp-validation-for="Address" class="text-danger"></span>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-3 font-secondary">
                     <label asp-for="City" class="form-label"></label>
                     <input asp-for="City" class="form-control" />
                     <span asp-validation-for="City" class="text-danger"></span>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-3 font-secondary">
                     <label asp-for="ZipCode" class="form-label"></label>
                     <input asp-for="ZipCode" class="form-control" />
                     <span asp-validation-for="ZipCode" class="text-danger"></span>
