@@ -15,6 +15,7 @@ namespace CustomUserManagement.Controllers
         }
 
         // GET: /Cart/Index - Visa korgen
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             var cartItems = await _cartService.GetCartItemsAsync();
@@ -32,6 +33,7 @@ namespace CustomUserManagement.Controllers
 
         // POST: /Cart/AddToCart (AJAX-kompatibel)
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddToCart(int productId)
         {
             await _cartService.AddToCartAsync(productId, 1);
@@ -40,23 +42,28 @@ namespace CustomUserManagement.Controllers
 
         // POST: /Cart/Update
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Update(int productId, int quantity)
         {
+            if (quantity < 1)
+                quantity = 1;
+
             await _cartService.UpdateQuantityAsync(productId, quantity);
-            return Json(new { success = true });
+            return RedirectToAction("Index");
         }
 
-        // POST: /Cart/Remove/5
+        // POST: /Cart/Remove
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Remove(int productId)
         {
             await _cartService.RemoveFromCartAsync(productId);
             TempData["success"] = "Produkt borttagen från varukorgen!";
-            return RedirectToAction("Index");  // ← FIX: Gå tillbaka till varukorgen!
+            return RedirectToAction("Index");
         }
 
-
         // GET: /Cart/Clear
+        [HttpGet]
         public async Task<IActionResult> Clear()
         {
             await _cartService.ClearCartAsync();
@@ -64,7 +71,7 @@ namespace CustomUserManagement.Controllers
             return RedirectToAction("Index");
         }
 
-        // GET: Antal produkter i korgen (för navbar)
+        // GET: /Cart/GetCartCount
         [HttpGet]
         public async Task<int> GetCartCount()
         {
