@@ -1,0 +1,73 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using CustomUserManagement.Areas.Identity.Data;
+using CustomUserManagement.Models;
+using System.Security.Claims;
+
+namespace CustomUserManagement.Controllers
+{
+    [Authorize]
+    [Route("api/products/{productId}/comments")]
+    [ApiController]
+    public class CommentsController : ControllerBase
+    {
+        private readonly ApplicationContext _context;
+
+        public CommentsController(ApplicationContext context)
+        {
+            _context = context;
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateComment(int productId, [FromBody] CreateCommentDto dto)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var comment = new Comment
+            {
+                Content = dto.Content,
+                ProductId = productId,
+                UserId = userId!
+            };
+
+            _context.Comments.Add(comment);
+            await _context.SaveChangesAsync();
+
+            return Ok(comment);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetComments(int productId)
+        {
+            var comments = await _context.Comments
+                .Where(c => c.ProductId == productId)
+                .OrderByDescending(c => c.CreatedAt)
+                .ToListAsync();
+
+            return Ok(comments);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteComment(int id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var comment = await _context.Comments.FindAsync(id);
+
+            if (comment == null) return NotFound();
+            if (comment.UserId != userId) return Forbid();
+
+            _context.Comments.Remove(comment);
+            await _context.SaveChangesAsync();
+
+            return Ok("Kommentaren raderad");
+        }
+    }
+
+    public class CreateCommentDto
+    {
+        public string Content { get; set; } = string.Empty;
+    }
+}

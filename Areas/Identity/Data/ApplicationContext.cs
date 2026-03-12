@@ -17,6 +17,10 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     public DbSet<Product> Products { get; set; } = default!;
     public DbSet<Order> Orders { get; set; } = default!;
     public DbSet<OrderItem> OrderItems { get; set; } = default!;
+    public DbSet<Comment> Comments { get; set; } = default!;  
+    public DbSet<ForumComment> ForumComments { get; set; } = default!; 
+    public DbSet<ForumThread> ForumThreads { get; set; } = default!;
+    public DbSet<Article> Articles { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
