@@ -76,7 +76,7 @@
                         else if (Model.Stock <= 3)
                         {
                             stockText = "Få kvar i lager";
-                            stockClass = "text-warning";
+                            stockClass = "badge bg-warning text-dark";
                         }
                         else
                         {
@@ -115,14 +115,18 @@
                         <a class="btn btn-change btn-sm"
                            asp-controller="Products"
                            asp-action="Edit"
-                           asp-route-id="@Model.Id">
+                           asp-route-id="@Model.Id"
+                           onclick="event.stopPropagation();"
+                           onkeydown="if(event.key === 'Enter') event.stopPropagation();">
                             <i class="bi bi-pencil"></i> Ändra
                         </a>
 
                         <a class="btn btn-danger btn-sm"
                            asp-controller="Products"
                            asp-action="Delete"
-                           asp-route-id="@Model.Id">
+                           asp-route-id="@Model.Id"
+                           onclick="event.stopPropagation();"
+                           onkeydown="if(event.key === 'Enter') event.stopPropagation();">
                             <i class="bi bi-trash"></i> Ta bort
                         </a>
                     }

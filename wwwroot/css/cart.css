@@ -1,0 +1,75 @@
+﻿.cart-badge {
+    min-width: 25px;
+    height: 25px;
+    border-radius: 50px;
+    background-color: var(--bs-primary);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 700;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+}
+
+    .cart-badge.bump {
+        animation: cartBadgePop 0.28s ease;
+    }
+
+@keyframes cartBadgePop {
+    0% {
+        transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+
+.card {
+    border-radius: 0;
+}
+
+
+
+/*Chekcout cart*/
+.cart-table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+    /* endast body-rader */
+    .cart-table tbody tr {
+        background: #fff;
+    }
+
+    .cart-table tbody td {
+        padding: 12px 10px;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+    }
+
+       
+        .cart-table tbody td:first-child {
+            border-left: 1px solid #eee;
+           
+        }
+
+        .cart-table tbody td:last-child {
+            border-right: 1px solid #eee;
+            border-radius: 0 8px 8px 0;
+        }
+
+    /* footer påverkas inte */
+    .cart-table tfoot td,
+    .cart-table tfoot th {
+        border: none;
+    }
