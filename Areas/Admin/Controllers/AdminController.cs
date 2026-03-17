@@ -31,12 +31,18 @@ namespace CustomUserManagement.Areas.Admin.Controllers
         public async Task<IActionResult> Index()
         {
             var allUsers = await _userManager.Users.ToListAsync();
+            var orders = await _context.Orders.ToListAsync();
 
             var model = new AdminDashboardViewModel
             {
                 TotalUsers = allUsers.Count,
+                TotalOrders = orders.Count,
+                TotalRevenue = orders.Sum(o => o.TotalAmount),
                 // Vi hämtar de 5 senaste användarna som exempel
-                RecentUsers = allUsers.OrderByDescending(u => u.Id).Take(5).ToList()
+                RecentUsers = allUsers
+                    .OrderByDescending(u => u.Id)
+                    .Take(5)
+                    .ToList()
             };
 
             return View(model);
