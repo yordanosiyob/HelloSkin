@@ -36,8 +36,7 @@ namespace CustomUserManagement.Migrations
                 schema: "CstUserMngt",
                 table: "Orders",
                 type: "nvarchar(450)",
-                nullable: false,
-                defaultValue: "");
+                nullable: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Orders_UserId",
@@ -53,7 +52,7 @@ namespace CustomUserManagement.Migrations
                 principalSchema: "CstUserMngt",
                 principalTable: "Users",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.SetNull);
         }
 
         /// <inheritdoc />

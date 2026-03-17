@@ -5,7 +5,7 @@
 namespace CustomUserManagement.Migrations
 {
     /// <inheritdoc />
-    public partial class FixUserColumns : Migration
+    public partial class FixOrderNullables : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

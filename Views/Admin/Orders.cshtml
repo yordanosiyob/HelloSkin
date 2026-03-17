@@ -28,7 +28,7 @@
     
     <td>@order.Id</td>
     <td>@order.CustomerName</td>
-    <td>@order.User.Email</td>
+    <td>@order.User?.Email ?? "Ingen användare"</td>
     <td>@order.OrderDate.ToShortDateString()</td>
     <td>@order.TotalAmount kr</td>
 
