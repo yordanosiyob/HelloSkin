@@ -21,11 +21,12 @@
             <div class="account-sidebar">
                     <ul>
                         <li><a asp-area="Admin" asp-controller="Admin" asp-action="Index" class="active">Översikt</a></li>
-                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Orders">Orderhantering</a></li>
+                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Orders">Orderhistorik</a></li>
                         <li><a asp-area="Admin" asp-controller="Admin" asp-action="Users">Kunder</a></li>
-                        <li><span class="menu-disabled">Produktkatalog</span></a></li>
-                        <li><span class="menu-disabled">Rapporter</span></a></li>
-                        <li><span class="menu-disabled">Inställningar</span></a></li>
+                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Campaigns">Kampanjer</a></li>
+                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Products">Produktkatalog</a></li>
+                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Reports">Rapporter</a></li>
+                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Settings">Inställningar</a></li>
                     </ul>
             </div>
         </div>
@@ -36,16 +37,6 @@
                     <p><strong>Totala kunder:</strong> @Model.TotalUsers</p>
                     <p><strong>Totala ordrar:</strong> @Model.TotalOrders</p>
                     <p><strong>Omsättning:</strong> @Model.TotalRevenue kr</p>
-
-                    <hr />
-
-                    <h3>Senaste kunder</h3>
-                    <ul>
-                        @foreach (var user in Model.RecentUsers)
-                        {
-                            <li>@user.Email</li>
-                        }
-                    </ul>
 
                     <hr />
 

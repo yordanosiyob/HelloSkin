@@ -54,11 +54,3 @@
 .account-wrapper .btn{
     border-radius: 0 !important;
 }
-
-.menu-disabled {
-    display: block;
-    color: black;
-    font-family: var(--font-secondary);
-    opacity: 0.5;
-    cursor: not-allowed;
-}
