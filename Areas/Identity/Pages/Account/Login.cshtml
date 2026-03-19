@@ -11,33 +11,36 @@
 
 
 <div class="row justify-content-center hero_login">
-
-    <div class="col-md-3">
-       
+    <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
         <section>
             <form id="account" method="post">
                 <h1>@ViewData["Title"]</h1>
-                
+
                 <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
                 <div class="form-floating mb-3 mt-5">
                     <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="namn@exempel.com" />
                     <label asp-for="Input.Email" class="form-label">E-post</label>
                     <span asp-validation-for="Input.Email" class="text-danger"></span>
                 </div>
+
                 <div class="form-floating mb-3">
                     <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="lösenord" />
                     <label asp-for="Input.Password" class="form-label">Lösenord</label>
                     <span asp-validation-for="Input.Password" class="text-danger"></span>
                 </div>
+
                 <div class="checkbox mb-3">
                     <label asp-for="Input.RememberMe" class="form-label">
                         <input class="form-check-input" asp-for="Input.RememberMe" />
                         @Html.DisplayNameFor(m => m.Input.RememberMe)
                     </label>
                 </div>
+
                 <div>
                     <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Logga in</button>
                 </div>
+
                 <div class="mt-5">
                     <p>
                         <a id="forgot-password" asp-page="./ForgotPassword">Glömt lösenord?</a>
@@ -52,7 +55,6 @@
             </form>
         </section>
     </div>
-    
 </div>
 
 @section Scripts {
