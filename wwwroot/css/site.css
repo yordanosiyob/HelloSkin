@@ -77,6 +77,10 @@ html {
 
 /*Hannas CSS*/
 
+.vh-50 {
+    height: 50vh;
+}
+
 
 /*Margin-bottom*/
 .mb-6 {
