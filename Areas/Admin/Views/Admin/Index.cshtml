@@ -11,8 +11,8 @@
 <div class="container account-wrapper">
 
     <div class="mb-4">
-        <h1 class="account-title">Adminpanel</h1>
-        <h2>Välkommen!</h2>
+        <h1 class="account-title">Välkommen!</h1>
+        <h2>Översikt</h2>
     </div>
 
     <div class="row">
@@ -20,20 +20,19 @@
         <div class="col-md-4">
             <div class="account-sidebar">
                     <ul>
-                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Index" class="active">Översikt</a></li>
-                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Orders">Orderhistorik</a></li>
-                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Users">Kunder</a></li>
-                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Campaigns">Kampanjer</a></li>
-                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Products">Produktkatalog</a></li>
-                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Reports">Rapporter</a></li>
-                        <li><a asp-area="Admin" asp-controller="Admin" asp-action="Settings">Inställningar</a></li>
+                        <li><a href="/Admin/Admin/Index">Översikt</a></li>
+                        <li><a href="/Admin/Admin/Orders">Orderhistorik</a></li>
+                        <li><a href="/Admin/Admin/Users">Kunder</a></li>
+                        <li><a href="#">Kampanjer</a></li>
+                        <li><a href="#">Produktkatalog</a></li>
+                        <li><a href="#">Rapporter</a></li>
+                        <li><a href="#">Inställningar</a></li>
                     </ul>
             </div>
         </div>
 
         <div class="col-md-8">
             <div class="account-content">
-                <h3>Översikt</h3>
                     <p><strong>Totala kunder:</strong> @Model.TotalUsers</p>
                     <p><strong>Totala ordrar:</strong> @Model.TotalOrders</p>
                     <p><strong>Omsättning:</strong> @Model.TotalRevenue kr</p>
