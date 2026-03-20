@@ -13,11 +13,13 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     {
     }
 
+    // ALLA DINA TABELLER - LÄGG TILL FAVORITES!
     public DbSet<Product> Products { get; set; } = default!;
     public DbSet<Order> Orders { get; set; } = default!;
     public DbSet<OrderItem> OrderItems { get; set; } = default!;
-    public DbSet<Comment> Comments { get; set; } = default!;
-    public DbSet<ForumComment> ForumComments { get; set; } = default!;
+    public DbSet<Favorite> Favorites { get; set; } = default!;  //
+    public DbSet<Comment> Comments { get; set; } = default!;  
+    public DbSet<ForumComment> ForumComments { get; set; } = default!; 
     public DbSet<ForumThread> ForumThreads { get; set; } = default!;
     public DbSet<Article> Articles { get; set; } = default!;
     public DbSet<UserFollow> UserFollows { get; set; } = default!;
@@ -27,6 +29,16 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
         base.OnModelCreating(builder);
         RenameIdentityTables(builder);
         ConfigureOrderTables(builder);
+
+        // 🆕 SIMPLER FAVORITES - inga navigation properties behövs!
+        builder.Entity<Favorite>(entity =>
+        {
+            entity.ToTable("Favorites");
+            entity.HasKey(f => f.Id);
+
+            // Endast FK - inga navigation props!
+            entity.HasIndex(f => new { f.UserId, f.ProductId }).IsUnique();
+        });
     }
 
     private void RenameIdentityTables(ModelBuilder builder)
@@ -82,3 +94,5 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
         });
     }
 }
+
+

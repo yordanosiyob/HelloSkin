@@ -8,9 +8,15 @@
 @if (SignInManager.IsSignedIn(User))
 {
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Account" asp-action="Profile" title="Min profil">
-                👤 Mina Sidor
-            </a>
+            @if(User.IsInRole("Admin"))
+            {
+                <a class="nav-link text-dark" href="/Admin/Admin/Index" title="Adminpanel">👤 Adminpanel</a>
+            }
+            else
+            {
+                <a class="nav-link text-dark" asp-controller="Account" asp-action="Profile" title="Min profil">👤 Mina Sidor</a>
+            }
+            
         </li>
       
     <li class="nav-item">
@@ -32,7 +38,8 @@ else
         <li class="nav-item">
             <a class="nav-link text-dark @(Context.Request.Path.StartsWithSegments("/Identity/Account/Login") ? "active" : "")"
                asp-area="Identity"
-               asp-page="/Account/Login">
+               asp-page="/Account/Login"
+               asp-route-returnUrl="/Account/Profile">
                 Logga in
             </a>
         </li>

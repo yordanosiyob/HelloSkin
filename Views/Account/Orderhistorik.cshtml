@@ -68,14 +68,13 @@
                                 {
                                     <hr />
                                     <h6>Produkter:</h6>
-                                    <div class="row">
-                                        @foreach (var item in order.OrderItems)
-                                        {
-                                            <div class="col-6 col-md-4 mb-2">
-                                                <small>@item.ProductName (@item.Quantity st) @item.Price kr/st</small>
-                                            </div>
-                                        }
-                                    </div>
+
+                                    @foreach (var item in order.OrderItems)
+                                    {
+                                        <div class="mb-2">
+                                            <small>@item.ProductName (@item.Quantity st) @item.Price kr/st</small>
+                                        </div>
+                                    }
                                 }
                             </div>
                         </div>

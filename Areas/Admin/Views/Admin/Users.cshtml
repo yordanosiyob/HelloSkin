@@ -2,13 +2,35 @@
 
 @{
     ViewData["Title"] = "Kundregister";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container mt-4">
-    <h2><i class="bi bi-people-fill"></i> Kundregister</h2>
-    <hr />
+<link rel="stylesheet" href="~/css/account.css">
 
-    <table class="table table-hover table-striped border">
+<div class="container account-wrapper">
+    <div class="mb-4">
+        <h2>Kundregister</h2>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+        <div class="account-sidebar">
+            <ul>
+                <li><a href="/Admin/Admin/Index">Översikt</a></li>
+                <li><a href="/Admin/Admin/Orders">Orderhistorik</a></li>
+                <li><a href="/Admin/Admin/Users">Kunder</a></li>
+                <li><a href="#">Kampanjer</a></li>
+                <li><a href="#">Produktkatalog</a></li>
+                <li><a href="#">Rapporter</a></li>
+                <li><a href="#">Inställningar</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="account-content">
+
+        <table class="table table-hover table-striped border">
         <thead class="table-dark">
             <tr>
                 <th>Namn</th>
@@ -33,4 +55,10 @@
             }
         </tbody>
     </table>
+        
+    </div>
+    </div>
+ 
+</div>
+
 </div>

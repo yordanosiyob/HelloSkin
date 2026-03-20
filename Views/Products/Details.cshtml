@@ -1,8 +1,29 @@
 ﻿@model CustomUserManagement.Models.Product
 
+
 @section Styles {
     <link rel="stylesheet" href="~/css/produkter.css" />
     <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}
+
+@functions {
+    public string GetAntiForgeryToken()
+    {
+        var httpContext = ViewContext?.HttpContext;
+        if (httpContext == null) return "";
+
+        var token = httpContext.Request.Cookies["XSRF-TOKEN"];
+        if (!string.IsNullOrEmpty(token)) return token;
+
+        var newToken = System.Guid.NewGuid().ToString();
+        httpContext.Response.Cookies.Append("XSRF-TOKEN", newToken, new CookieOptions
+        {
+            HttpOnly = false,
+            Secure = httpContext.Request.IsHttps
+        });
+        return newToken;
+    }
 }
 
 @{
@@ -10,40 +31,35 @@
 }
 
 <div class="container mb-6">
-
-    <div class="row mb-3 mt-10">
+    <div class="row mb-3 mt-lg-10 mt-5">
         <div class="col">
-            <a asp-action="Index" class="btn btn-outline-secondary">
-                ← Tillbaka
-            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary">← Tillbaka</a>
         </div>
     </div>
 
     <div class="row align-items-start g-4">
-
-        <!-- Bild vänster -->
+        <!-- Bild vänster MED FAVORIT FÖR LOGGADE -->
         <div class="col-md-4">
-            <div class="product-image bg-light rounded-0">
+            <div class="product-image bg-light rounded-0 position-relative">
                 <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? Url.Content("~/images/placeholder.png") : Model.ImageUrl)"
                      class="img-fluid rounded"
                      alt="@Model.Name" />
+
+                @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
+                {
+                    <button id="favoriteBtn" class="btn-favorite-overlay" data-product-id="@Model.Id">
+                        <i class="far fa-heart"></i>
+                    </button>
+                }
             </div>
         </div>
 
-        <!-- Text höger -->
-        <div class="col-md-6 mb-10">
-
+        <!-- Text höger - OFÖRÄNDRAD -->
+        <div class="col-md-6 mb-lg-5 mb-3">
             <h1 class="display-5 fw-bold mb-4">@Model.Name</h1>
+            <h3 class="font-secondary mb-4">@Model.Price kr</h3>
+            <p class="font-secondary mb-2">@Model.Description</p>
 
-            <h3 class="font-secondary mb-4">
-                @Model.Price kr
-            </h3>
-
-            <p class="font-secondary mb-2">
-                @Model.Description
-            </p>
-
-            @* Vanliga användare ser köpknappen *@
             @if (!User.IsInRole("Admin"))
             {
                 if (Model.Stock > 0)
@@ -57,45 +73,132 @@
                 }
                 else
                 {
-                    <button type="button"
-                            class="btn btn-secondary mt-4 mb-4 w-100"
-                            disabled>
+                    <button type="button" class="btn btn-secondary mt-4 mb-4 w-100" disabled>
                         Slut i lager
                     </button>
                 }
             }
 
             @{
-                string stockText;
-                string stockClass;
-
-                if (Model.Stock <= 0)
-                {
-                    stockText = "Slut i lager";
-                    stockClass = "text-danger";
-                }
-                else if (Model.Stock <= 3)
-                {
-                    stockText = "Få kvar i lager";
-                    stockClass = "text-warning";
-                }
-                else
-                {
-                    stockText = "I lager";
-                    stockClass = "text-success";
-                }
+                string stockText = Model.Stock <= 0 ? "Slut i lager" :
+                Model.Stock <= 3 ? "Få kvar i lager" : "I lager";
+                string stockClass = Model.Stock <= 0 ? "text-danger" :
+                Model.Stock <= 3 ? "text-warning" : "text-success";
             }
-
             <div class="medium @stockClass">@stockText</div>
 
             @if (User.IsInRole("Admin"))
             {
-                <p class="text-muted">
-                    Aktiv: @Model.IsActive
-                </p>
+                <p class="text-muted">Aktiv: @Model.IsActive</p>
             }
-
         </div>
     </div>
-
 </div>
+
+<!-- ANTI-FORGERY TOKEN -->
+<input type="hidden" name="__RequestVerificationToken" value="@GetAntiForgeryToken()" />
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const favoriteBtn = document.getElementById('favoriteBtn');
+        if (!favoriteBtn) return;
+
+        const productId = parseInt(favoriteBtn.dataset.productId);
+        const icon = favoriteBtn.querySelector('i');
+        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
+
+        // Initial status
+        fetch(`/Account/CheckFavorite?productId=${productId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'RequestVerificationToken': token
+            },
+            body: ''
+        })
+        .then(r => r.json())
+        .then(d => {
+            if (d.isFavorite) {
+                favoriteBtn.classList.add('active');
+                icon.className = 'fas fa-heart';
+            }
+        })
+        .catch(console.error);
+
+        // Toggle
+        favoriteBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            icon.className = 'fas fa-spinner fa-spin';
+
+            fetch('/Account/ToggleFavorite', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': token
+                },
+                body: JSON.stringify({ productId })
+            })
+            .then(r => {
+                if (!r.ok) throw new Error(r.status);
+                return r.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    if (data.isFavorite) {
+                        favoriteBtn.classList.add('active');
+                        icon.className = 'fas fa-heart';
+                    } else {
+                        favoriteBtn.classList.remove('active');
+                        icon.className = 'far fa-heart';
+                    }
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                icon.className = 'far fa-heart';
+            });
+        });
+    });
+</script>
+
+<style>
+    .product-image {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-favorite-overlay {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.9);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10;
+    }
+
+        .btn-favorite-overlay:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .btn-favorite-overlay.active {
+            background: #dc3545;
+            color: white;
+        }
+
+            .btn-favorite-overlay.active:hover {
+                background: #c82333;
+            }
+</style>
+
+

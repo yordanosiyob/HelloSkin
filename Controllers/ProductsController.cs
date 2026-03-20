@@ -1,6 +1,7 @@
 ﻿using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,29 +10,69 @@ namespace CustomUserManagement.Controllers
     public class ProductsController : Controller
     {
         private readonly ApplicationContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public ProductsController(ApplicationContext context)
+        public ProductsController(ApplicationContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
+        // ✅ PUBLIIK för KUNDER - ser aktiva produkter MED FAVORITER
         public async Task<IActionResult> Index()
         {
             var products = await _context.Products
                 .Where(p => p.IsActive)
                 .OrderBy(p => p.Name)
                 .ToListAsync();
+
+            // 🆕 FAVORITER - SÄTT STATUS PÅ VARJE PRODUKT
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user != null)
+                {
+                    var favoriteIds = await _context.Favorites
+                        .Where(f => f.UserId == user.Id)
+                        .Select(f => f.ProductId)
+                        .ToListAsync();
+
+                    // 🔥 FIX: Sätt IsFavorite på varje produkt!
+                    foreach (var product in products)
+                    {
+                        product.IsFavorite = favoriteIds.Contains(product.Id);
+                    }
+                }
+            }
+
             return View(products);
         }
 
+
+        // ✅ Enskild produkt MED FAVORITSTATUS
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
+
             var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == id && p.IsActive);
             if (product == null) return NotFound();
+
+            // 🆕 FAVORITSTATUS för Details-sidan
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user != null && id.HasValue)
+                {
+                    var isFavorite = await _context.Favorites
+                        .AnyAsync(f => f.UserId == user.Id && f.ProductId == id.Value);
+                    ViewBag.IsFavorite = isFavorite;
+                }
+            }
+
             return View(product);
         }
 
+        // 🔥 ADMIN CRUD - oförändrat
         [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();
 
@@ -98,8 +139,11 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var product = await _context.Products.FindAsync(id);
-            if (product != null) _context.Products.Remove(product);
-            await _context.SaveChangesAsync();
+            if (product != null)
+            {
+                _context.Products.Remove(product);
+                await _context.SaveChangesAsync();
+            }
             TempData["success"] = "Produkt raderad!";
             return RedirectToAction(nameof(Index));
         }
