@@ -28,7 +28,8 @@ namespace CustomUserManagement.Controllers
             {
                 Content = dto.Content,
                 ThreadId = threadId,
-                UserId = userId!
+                UserId = userId!,
+                ParentCommentId = dto.ParentCommentId
             };
 
             _context.ForumComments.Add(comment);
@@ -42,7 +43,24 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> GetComments(int threadId)
         {
             var comments = await _context.ForumComments
-                .Where(c => c.ThreadId == threadId)
+                .Where(c => c.ThreadId == threadId && c.ParentCommentId == null)
+                .Include(c => c.User)
+                .Include(c => c.Replies)
+                    .ThenInclude(r => r.User)
+                .Select(c => new
+                {
+                    c.Id,
+                    c.Content,
+                    c.CreatedAt,
+                    UserName = c.User!.UserName,
+                    Replies = c.Replies.Select(r => new
+                    {
+                        r.Id,
+                        r.Content,
+                        r.CreatedAt,
+                        UserName = r.User!.UserName
+                    })
+                })
                 .OrderByDescending(c => c.CreatedAt)
                 .ToListAsync();
 
@@ -50,11 +68,12 @@ namespace CustomUserManagement.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteComment(int id)
+        public async Task<IActionResult> DeleteComment(int threadId, int id)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var comment = await _context.ForumComments.FindAsync(id);
+            var comment = await _context.ForumComments
+                .FirstOrDefaultAsync(c => c.Id == id && c.ThreadId == threadId);
 
             if (comment == null) return NotFound();
             if (comment.UserId != userId) return Forbid();
@@ -69,5 +88,6 @@ namespace CustomUserManagement.Controllers
     public class CreateForumCommentDto
     {
         public string Content { get; set; } = string.Empty;
+        public int? ParentCommentId { get; set; }
     }
 }

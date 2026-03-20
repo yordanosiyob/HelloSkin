@@ -15,7 +15,6 @@ namespace CustomUserManagement.Controllers
             _context = context;
         }
 
-        // ✅ #1 PUBLIIK för KUNDER - ser aktiva produkter
         public async Task<IActionResult> Index()
         {
             var products = await _context.Products
@@ -25,7 +24,6 @@ namespace CustomUserManagement.Controllers
             return View(products);
         }
 
-        // ✅ #2 PUBLIIK för KUNDER - enskild produkt
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -33,8 +31,6 @@ namespace CustomUserManagement.Controllers
             if (product == null) return NotFound();
             return View(product);
         }
-
-        // 🔥 ADMIN ONLY CRUD - BARA dessa 6 metoder skyddade:
 
         [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();

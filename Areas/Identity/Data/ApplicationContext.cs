@@ -13,27 +13,26 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     {
     }
 
-    // ALLA DINA TABELLER - korrekt syntax!
     public DbSet<Product> Products { get; set; } = default!;
     public DbSet<Order> Orders { get; set; } = default!;
     public DbSet<OrderItem> OrderItems { get; set; } = default!;
-    public DbSet<Comment> Comments { get; set; } = default!;  
-    public DbSet<ForumComment> ForumComments { get; set; } = default!; 
+    public DbSet<Comment> Comments { get; set; } = default!;
+    public DbSet<ForumComment> ForumComments { get; set; } = default!;
     public DbSet<ForumThread> ForumThreads { get; set; } = default!;
     public DbSet<Article> Articles { get; set; } = default!;
+    public DbSet<UserFollow> UserFollows { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
         RenameIdentityTables(builder);
-        ConfigureOrderTables(builder); // NY!
+        ConfigureOrderTables(builder);
     }
 
     private void RenameIdentityTables(ModelBuilder builder)
     {
         builder.HasDefaultSchema("CstUserMngt");
 
-        // Identity-tabeller
         builder.Entity<ApplicationUser>(entity => entity.ToTable("Users"));
         builder.Entity<IdentityRole>(entity => entity.ToTable("Roles"));
         builder.Entity<IdentityUserRole<string>>(entity => entity.ToTable("UserRoles"));
@@ -42,12 +41,24 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
         builder.Entity<IdentityRoleClaim<string>>(entity => entity.ToTable("RoleClaims"));
         builder.Entity<IdentityUserToken<string>>(entity => entity.ToTable("UserTokens"));
 
-        // Product
         builder.Entity<Product>(entity =>
         {
             entity.ToTable("Products");
-            entity.Property(e => e.Name).HasMaxLength(200); // Ändra "Name" till "ProductName" om det behövs
+            entity.Property(e => e.Name).HasMaxLength(200);
             entity.Property(e => e.Price).HasColumnType("decimal(18,2)");
+        });
+
+        builder.Entity<UserFollow>(entity =>
+        {
+            entity.ToTable("UserFollows");
+            entity.HasOne(f => f.Follower)
+                .WithMany()
+                .HasForeignKey(f => f.FollowerId)
+                .OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(f => f.Following)
+                .WithMany()
+                .HasForeignKey(f => f.FollowingId)
+                .OnDelete(DeleteBehavior.NoAction);
         });
     }
 
