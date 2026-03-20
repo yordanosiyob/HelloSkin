@@ -22,6 +22,14 @@
         }
     </div>
 
+    <div class="category-buttons mb-4">
+        <a asp-action="Index" class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">Alla</a>
+        <a asp-action="Index" asp-route-category="Cream" class="category-btn @(ViewBag.SelectedCategory == "Cream" ? "active" : "")">Cream</a>
+        <a asp-action="Index" asp-route-category="Serum" class="category-btn @(ViewBag.SelectedCategory == "Serum" ? "active" : "")">Serum</a>
+        <a asp-action="Index" asp-route-category="Toner" class="category-btn @(ViewBag.SelectedCategory == "Toner" ? "active" : "")">Toner</a>
+        <a asp-action="Index" asp-route-category="Cleanser" class="category-btn @(ViewBag.SelectedCategory == "Cleanser" ? "active" : "")">Cleanser</a>
+    </div>
+
     @if (!Model.Any())
     {
         <div class="alert alert-light border font-secondary">

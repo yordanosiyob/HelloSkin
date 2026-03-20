@@ -18,6 +18,9 @@ namespace CustomUserManagement.Models
 
         public string? ImageUrl { get; set; }
 
+        [Required]
+        public string Category { get; set; } = string.Empty;
+
         public bool IsActive { get; set; } = true;
 
         [NotMapped]
