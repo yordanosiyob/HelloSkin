@@ -1,4 +1,3 @@
-using System;
 using System.ComponentModel.DataAnnotations;
 using CustomUserManagement.Areas.Identity.Data;
 
@@ -18,5 +17,9 @@ namespace CustomUserManagement.Models
         public Product? Product { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+        public int? ParentCommentId { get; set; }
+        public Comment? ParentComment { get; set; }
+        public ICollection<Comment> Replies { get; set; } = new List<Comment>();
     }
 }
