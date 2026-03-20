@@ -22,6 +22,7 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     public DbSet<ForumComment> ForumComments { get; set; } = default!; 
     public DbSet<ForumThread> ForumThreads { get; set; } = default!;
     public DbSet<Article> Articles { get; set; } = default!;
+    public DbSet<UserFollow> UserFollows { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -44,7 +45,6 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     {
         builder.HasDefaultSchema("CstUserMngt");
 
-        // Identity-tabeller
         builder.Entity<ApplicationUser>(entity => entity.ToTable("Users"));
         builder.Entity<IdentityRole>(entity => entity.ToTable("Roles"));
         builder.Entity<IdentityUserRole<string>>(entity => entity.ToTable("UserRoles"));
@@ -53,12 +53,24 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
         builder.Entity<IdentityRoleClaim<string>>(entity => entity.ToTable("RoleClaims"));
         builder.Entity<IdentityUserToken<string>>(entity => entity.ToTable("UserTokens"));
 
-        // Product
         builder.Entity<Product>(entity =>
         {
             entity.ToTable("Products");
             entity.Property(e => e.Name).HasMaxLength(200);
             entity.Property(e => e.Price).HasColumnType("decimal(18,2)");
+        });
+
+        builder.Entity<UserFollow>(entity =>
+        {
+            entity.ToTable("UserFollows");
+            entity.HasOne(f => f.Follower)
+                .WithMany()
+                .HasForeignKey(f => f.FollowerId)
+                .OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(f => f.Following)
+                .WithMany()
+                .HasForeignKey(f => f.FollowingId)
+                .OnDelete(DeleteBehavior.NoAction);
         });
     }
 
