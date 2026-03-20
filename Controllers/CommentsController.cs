@@ -28,7 +28,8 @@ namespace CustomUserManagement.Controllers
             {
                 Content = dto.Content,
                 ProductId = productId,
-                UserId = userId!
+                UserId = userId!,
+                ParentCommentId = dto.ParentCommentId
             };
 
             _context.Comments.Add(comment);
@@ -42,7 +43,24 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> GetComments(int productId)
         {
             var comments = await _context.Comments
-                .Where(c => c.ProductId == productId)
+                .Where(c => c.ProductId == productId && c.ParentCommentId == null)
+                .Include(c => c.User)
+                .Include(c => c.Replies)
+                    .ThenInclude(r => r.User)
+                .Select(c => new
+                {
+                    c.Id,
+                    c.Content,
+                    c.CreatedAt,
+                    UserName = c.User!.UserName,
+                    Replies = c.Replies.Select(r => new
+                    {
+                        r.Id,
+                        r.Content,
+                        r.CreatedAt,
+                        UserName = r.User!.UserName
+                    })
+                })
                 .OrderByDescending(c => c.CreatedAt)
                 .ToListAsync();
 
@@ -50,11 +68,12 @@ namespace CustomUserManagement.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteComment(int id)
+        public async Task<IActionResult> DeleteComment(int productId, int id)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var comment = await _context.Comments.FindAsync(id);
+            var comment = await _context.Comments
+                .FirstOrDefaultAsync(c => c.Id == id && c.ProductId == productId);
 
             if (comment == null) return NotFound();
             if (comment.UserId != userId) return Forbid();
@@ -69,5 +88,6 @@ namespace CustomUserManagement.Controllers
     public class CreateCommentDto
     {
         public string Content { get; set; } = string.Empty;
+        public int? ParentCommentId { get; set; }
     }
 }
