@@ -280,12 +280,17 @@ namespace CustomUserManagement.Migrations
                     b.Property<decimal>("TotalAmount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("ZipCode")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Orders", "CstUserMngt");
                 });
@@ -492,6 +497,11 @@ namespace CustomUserManagement.Migrations
                     b.ToTable("UserTokens", "CstUserMngt");
                 });
 
+            modelBuilder.Entity("CustomUserManagement.Models.Order", b =>
+                {
+                    b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
             modelBuilder.Entity("CustomUserManagement.Models.Article", b =>
                 {
                     b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")

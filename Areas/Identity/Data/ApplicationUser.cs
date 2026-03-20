@@ -16,6 +16,9 @@ namespace CustomUserManagement.Areas.Identity.Data
         public string? ZipCode { get; set; }  // Inlagd av Haidar
         public DateTime? BirthDate { get; set; } // valfri
         
+        public string? CardNumber { get; set; }     
+        public string? ExpiryDate { get; set; }  
+        public string? CVC { get; set; } 
 
     }
 }
