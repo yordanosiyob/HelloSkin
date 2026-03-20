@@ -108,7 +108,6 @@ namespace CustomUserManagement.Migrations
                     b.ToTable("Users", "CstUserMngt");
                 });
 
-            modelBuilder.Entity("CustomUserManagement.Models.Favorite", b =>
             modelBuilder.Entity("CustomUserManagement.Models.Article", b =>
                 {
                     b.Property<int>("Id")
@@ -169,15 +168,34 @@ namespace CustomUserManagement.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId", "ProductId")
-                        .IsUnique();
-
-                    b.ToTable("Favorites", "CstUserMngt");
                     b.HasIndex("ProductId");
 
                     b.HasIndex("UserId");
 
                     b.ToTable("Comments", "CstUserMngt");
+                });
+
+            modelBuilder.Entity("CustomUserManagement.Models.Favorite", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "ProductId")
+                        .IsUnique();
+
+                    b.ToTable("Favorites", "CstUserMngt");
                 });
 
             modelBuilder.Entity("CustomUserManagement.Models.ForumComment", b =>
@@ -317,6 +335,10 @@ namespace CustomUserManagement.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");

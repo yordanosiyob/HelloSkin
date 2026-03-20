@@ -19,10 +19,18 @@ namespace CustomUserManagement.Controllers
         }
 
         // ✅ PUBLIIK för KUNDER - ser aktiva produkter MED FAVORITER
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? category)
         {
-            var products = await _context.Products
+            var query = _context.Products
                 .Where(p => p.IsActive)
+                .AsQueryable();
+
+            if (!string.IsNullOrEmpty(category))
+            {
+                query = query.Where(p => p.Category == category);
+            }
+
+            var products = await query
                 .OrderBy(p => p.Name)
                 .ToListAsync();
 
@@ -45,6 +53,7 @@ namespace CustomUserManagement.Controllers
                 }
             }
 
+            ViewBag.SelectedCategory = category;
             return View(products);
         }
 
@@ -79,7 +88,7 @@ namespace CustomUserManagement.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Description,Price,Stock,ImageUrl,IsActive")] Product product)
+        public async Task<IActionResult> Create([Bind("Id,Name,Description,Price,Stock,ImageUrl,Category,IsActive")] Product product)
         {
             if (ModelState.IsValid)
             {
@@ -103,7 +112,7 @@ namespace CustomUserManagement.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,Stock,ImageUrl,IsActive")] Product product)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,Stock,ImageUrl,Category,IsActive")] Product product)
         {
             if (id != product.Id) return NotFound();
             if (ModelState.IsValid)
