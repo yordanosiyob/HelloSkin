@@ -38,7 +38,8 @@ else
         <li class="nav-item">
             <a class="nav-link text-dark @(Context.Request.Path.StartsWithSegments("/Identity/Account/Login") ? "active" : "")"
                asp-area="Identity"
-               asp-page="/Account/Login">
+               asp-page="/Account/Login"
+               asp-route-returnUrl="/Account/Profile">
                 Logga in
             </a>
         </li>

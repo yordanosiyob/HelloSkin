@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Models;
-
+using System.Security.Claims;
 
 namespace CustomUserManagement.Controllers
 {
@@ -58,6 +58,26 @@ namespace CustomUserManagement.Controllers
             return RedirectToAction("Profile");
         }
 
+        // 🔥 CHECK FAVORIT STATUS
+        [Authorize]
+        [HttpPost]
+        public async Task<IActionResult> CheckFavorite(int productId)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            var isFavorite = await _context.Favorites
+                .AnyAsync(f => f.UserId == user.Id && f.ProductId == productId);
+
+            return Json(new { isFavorite });
+        }
+        public class ToggleFavoriteRequest
+        {
+            public int ProductId { get; set; }
+        }
+
+
+        // 🔥 FAVORITER SIDAN - CS8602 FIXAD!
         [HttpGet]
         public async Task<IActionResult> Favoriter()
         {
@@ -65,13 +85,68 @@ namespace CustomUserManagement.Controllers
             if (user == null)
                 return RedirectToAction("Login", "Account");
 
+            var favoriteIds = await _context.Favorites
+                .Where(f => f.UserId == user.Id)
+                .Select(f => f.ProductId)
+                .ToListAsync();
+
+            var favoriteProducts = new List<Product>();
+            if (favoriteIds != null && favoriteIds.Any())
+            {
+                favoriteProducts = await _context.Products
+                    .Where(p => p.IsActive && favoriteIds.Contains(p.Id))
+                    .ToListAsync();
+            }
+
             var model = new FavoritesViewModel
             {
                 User = user,
-                Favorites = new List<Product>()
+                Favorites = favoriteProducts
             };
             return View(model);
         }
+
+        // 🔥 TOGGLE FAVORIT - NULL-SÄKER!
+        [HttpPost]
+        public async Task<IActionResult> ToggleFavorite([FromBody] ToggleFavoriteRequest? request)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId) || request == null || request.ProductId <= 0)
+                return Json(new { success = false, isFavorite = false });
+
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            try
+            {
+                // Rad 122 FIX - LINQ med null-check
+                var existing = await _context.Favorites
+                    .Where(f => f.ProductId == request.ProductId && f.UserId == userId)
+                    .FirstOrDefaultAsync();
+
+                bool isNowFavorite;
+                if (existing != null)
+                {
+                    
+                    _context.Favorites.Remove(existing!);
+                    isNowFavorite = false;
+                }
+                else
+                {
+                    _context.Favorites.Add(new Favorite { UserId = userId, ProductId = request.ProductId });
+                    isNowFavorite = true;
+                }
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+                return Json(new { success = true, isFavorite = isNowFavorite });
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                return Json(new { success = false, isFavorite = false });
+            }
+        }
+
+
 
         [HttpGet]
         public async Task<IActionResult> Orderhistorik()
@@ -84,7 +159,6 @@ namespace CustomUserManagement.Controllers
                 .OrderByDescending(o => o.OrderDate)
                 .ToListAsync();
 
-            // FIX: Bredare filtrering - matcha på namn ELLER email
             var userNamePart = $"{user.FirstName} {user.LastName}".Trim();
             var userEmailPart = user.Email?.Split('@')[0] ?? "";
 
@@ -105,8 +179,9 @@ namespace CustomUserManagement.Controllers
             return View(model);
         }
 
-
         public IActionResult Community() => View();
         public IActionResult Settings() => View();
     }
+
+    
 }

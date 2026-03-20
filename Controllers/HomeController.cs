@@ -1,22 +1,26 @@
-using CustomUserManagement.Areas.Identity.Data;
+﻿using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Models;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
-using CustomUserManagement.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using CustomUserManagement.Models.ViewModels;
+using System.Diagnostics;
 
 namespace CustomUserManagement.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ApplicationContext _context;
-
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ApplicationContext context, ILogger<HomeController> logger)
+        // 🆗 LAGT TILL UserManager
+        public HomeController(ApplicationContext context,
+                            UserManager<ApplicationUser> userManager,
+                            ILogger<HomeController> logger)
         {
             _context = context;
+            _userManager = userManager;
             _logger = logger;
         }
 
@@ -30,6 +34,24 @@ namespace CustomUserManagement.Controllers
                     .Take(4)
                     .ToListAsync()
             };
+
+            // 🔥 FAVORIT-LOGIK - KOPIERAD FRÅN ProductsController
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user != null)
+                {
+                    var favoriteIds = await _context.Favorites
+                        .Where(f => f.UserId == user.Id)
+                        .Select(f => f.ProductId)
+                        .ToListAsync();
+
+                    foreach (var product in vm.LatestProducts)
+                    {
+                        product.IsFavorite = favoriteIds.Contains(product.Id);
+                    }
+                }
+            }
 
             return View(vm);
         }

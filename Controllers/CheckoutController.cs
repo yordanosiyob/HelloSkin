@@ -43,13 +43,12 @@ namespace CustomUserManagement.Controllers
                 {
                     customerInfo = new CustomerInfo
                     {
-                        CustomerName = !string.IsNullOrEmpty(user.FirstName)
-                            ? $"{user.FirstName} {user.LastName}".Trim()
-                            : user.UserName ?? user.Email ?? "Kund",
+                        CustomerName = user.FirstName ?? "",
+                        CustomerSurname = user.LastName ?? "",
                         Email = user.Email ?? "",
                         Address = user.Address ?? "",
                         City = user.City ?? "",
-                        ZipCode = user.ZipCode ?? ""  // Postnummer fixad nu
+                        ZipCode = user.ZipCode ?? ""
                     };
                 }
             }
@@ -58,6 +57,7 @@ namespace CustomUserManagement.Controllers
             var vm = new CheckoutViewModel
             {
                 CustomerName = customerInfo.CustomerName,
+                CustomerSurname = customerInfo.CustomerSurname,
                 Email = customerInfo.Email,
                 Address = customerInfo.Address,
                 City = customerInfo.City,
@@ -84,7 +84,7 @@ namespace CustomUserManagement.Controllers
 
             var order = new Order
             {
-                CustomerName = model.CustomerName,
+                CustomerName = $"{model.CustomerName} {model.CustomerSurname}".Trim(),
                 Address = model.Address,
                 City = model.City,
                 ZipCode = model.ZipCode,

@@ -12,26 +12,30 @@ namespace CustomUserManagement.Models
         // ========================================
         // KUDUPPGIFTER - Fylls i av kund i formuläret
         // ========================================
-        [Required(ErrorMessage = "Fullt namn är obligatoriskt")]
-        [Display(Name = "Fullt namn")]
+        [Required(ErrorMessage = "Du måste fylla i förnamn")]
+        [Display(Name = "Förnamn*")]
         public string CustomerName { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "Du måste fylla i efternamn")]
+        [Display(Name = "Efternamn*")]
+        public string CustomerSurname { get; set; } = string.Empty;
+
         // ✅ NY: EMAIL-FÄLT!
-        [Required(ErrorMessage = "Email är obligatorisk")]
+        [Required(ErrorMessage = "Du måste fylla i e-mejl")]
         [EmailAddress(ErrorMessage = "Ogiltig email-adress")]
-        [Display(Name = "Email")]
+        [Display(Name = "E-mejl*")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Gatuadress är obligatorisk")]
-        [Display(Name = "Adress")]
+        [Required(ErrorMessage = "Du måste fylla i gatuadress")]
+        [Display(Name = "Adress*")]
         public string Address { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Stad är obligatorisk")]
-        [Display(Name = "Stad")]
+        [Required(ErrorMessage = "Du måste fylla i stad")]
+        [Display(Name = "Stad*")]
         public string City { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Postnummer är obligatoriskt")]
-        [Display(Name = "Postnummer")]
+        [Required(ErrorMessage = "Du måste fylla i postnummer")]
+        [Display(Name = "Postnummer*")]
         [RegularExpression(@"^\d{3,5}$", ErrorMessage = "Postnummer måste vara 3-5 siffror")]
         public string ZipCode { get; set; } = string.Empty;
 

@@ -61,21 +61,23 @@ namespace CustomUserManagement.Areas.Identity.Pages.Account
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        public class InputModel
+        public class InputModel // Uppdaterat av Hanna så att det står på svenska
         {
             /// <summary>
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required]
-            [EmailAddress]
+            [Display(Name = "E-post")]
+            [Required(ErrorMessage = "{0} är obligatorisk.")]
+            [EmailAddress(ErrorMessage = "Ange en giltig e-postadress.")]
             public string Email { get; set; }
 
             /// <summary>
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required]
+            [Display(Name = "Lösenord")]
+            [Required(ErrorMessage = "{0} är obligatoriskt.")]
             [DataType(DataType.Password)]
             public string Password { get; set; }
 
@@ -127,6 +129,7 @@ namespace CustomUserManagement.Areas.Identity.Pages.Account
                     }
 
                         return LocalRedirect("/Account/Profile"); //Redigrat av Haidar
+                    return LocalRedirect(returnUrl); //Redigrat av Haidar // redigerat av Hanna så man kommer till kassan om man loggar in därifrån
                 }
                 if (result.RequiresTwoFactor)
                 {
