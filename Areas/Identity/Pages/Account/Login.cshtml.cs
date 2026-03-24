@@ -128,7 +128,7 @@ namespace CustomUserManagement.Areas.Identity.Pages.Account
                         return RedirectToAction("Index", "Admin", new { area = "Admin" });
                     }
 
-                        return LocalRedirect("/Account/Profile"); //Redigrat av Haidar
+                       
                     return LocalRedirect(returnUrl); //Redigrat av Haidar // redigerat av Hanna så man kommer till kassan om man loggar in därifrån
                 }
                 if (result.RequiresTwoFactor)
