@@ -5,16 +5,15 @@
 
 <link rel="stylesheet" href="~/css/account.css">
 
-<div class="container account-wrapper">
-    <div class="mb-4">
-        <h2 class="account-titel">Mina sidor</h2>
-        <h5>Hej <strong>@(string.IsNullOrEmpty(Model.User.FirstName) ? Model.User.Email : Model.User.FirstName)</strong></h5>
+<div class="container mt-4 mb-5">
+    <div class="mb-md-5">        
+        <h1>Hej <strong>@(string.IsNullOrEmpty(Model.User.FirstName) ? Model.User.Email : Model.User.FirstName)</strong>! Välkommen till mina sidor.</h1>
     </div>
 
     <div class="row">
         <div class="col-md-4">
-            <div class="account-sidebar">
-                <h4>Översikt</h4>
+            <div class="account-sidebar bg-primary p-5 p-md-4">
+                <h2 class="text-uppercase mb-5">Översikt</h2>
                 <ul>
                     <li><a asp-controller="Account" asp-action="Profile" class="active">Mina uppgifter</a></li>
                     <li><a asp-controller="Account" asp-action="Favoriter">Favoriter</a></li>
@@ -25,57 +24,57 @@
             </div>
         </div>
 
-        <div class="col-md-8">
-            <div class="account-content">
-                <h4>Kunduppgifter</h4>
+        <div class="col-md-8 col-lg-6 mt-4 mt-lg-0 mt-md-0">
+            <div>
+                <h3>Kunduppgifter</h3>
 
                 <form asp-action="Profile" method="post">
                     @Html.AntiForgeryToken()
 
                     <div class="mb-3">
                         <label asp-for="User.FirstName">Förnamn</label>
-                        <input asp-for="User.FirstName" class="form-control" />
+                        <input asp-for="User.FirstName" class="form-control rounded-0 font-secondary" />
                         <span asp-validation-for="User.FirstName" class="text-danger"></span>
                     </div>
 
                     <div class="mb-3">
                         <label asp-for="User.LastName">Efternamn</label>
-                        <input asp-for="User.LastName" class="form-control" />
+                        <input asp-for="User.LastName" class="form-control rounded-0 font-secondary" />
                         <span asp-validation-for="User.LastName" class="text-danger"></span>
                     </div>
 
                     <div class="mb-3">
                         <label>Email</label>
-                        <input asp-for="User.Email" class="form-control" disabled />
+                        <input asp-for="User.Email" class="form-control rounded-0 font-secondary" disabled />
                     </div>
 
                     <div class="mb-3">
                         <label asp-for="User.PhoneNumber">Telefon</label>
-                        <input asp-for="User.PhoneNumber" class="form-control" />
+                        <input asp-for="User.PhoneNumber" class="form-control rounded-0 font-secondary" />
                         <span asp-validation-for="User.PhoneNumber" class="text-danger"></span>
                     </div>
 
                     <div class="mb-3">
                         <label asp-for="User.Address">Adress</label>
-                        <input asp-for="User.Address" class="form-control" />
+                        <input asp-for="User.Address" class="form-control rounded-0 font-secondary" />
                         <span asp-validation-for="User.Address" class="text-danger"></span>
                     </div>
 
                     <div class="mb-3">
                         <label asp-for="User.City">Ort</label>
-                        <input asp-for="User.City" class="form-control" />
+                        <input asp-for="User.City" class="form-control rounded-0 font-secondary" />
                         <span asp-validation-for="User.City" class="text-danger"></span>
                     </div>
                     <!-- Inlagd av Haidar Postnummer -->
                     <div class="mb-3">
                         <label asp-for="User.ZipCode">Postnummer</label>
-                        <input asp-for="User.ZipCode" class="form-control" />
+                        <input asp-for="User.ZipCode" class="form-control rounded-0 font-secondary" />
                         <span asp-validation-for="User.ZipCode" class="text-danger"></span>
                     </div>
 
                     <div class="mb-3">
                         <label asp-for="User.BirthDate">Födelsedatum</label>
-                        <input asp-for="User.BirthDate" type="date" class="form-control" />
+                        <input asp-for="User.BirthDate" type="date" class="form-control rounded-0 font-secondary" />
                         <span asp-validation-for="User.BirthDate" class="text-danger"></span>
                     </div>
 
