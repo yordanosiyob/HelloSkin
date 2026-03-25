@@ -1,21 +1,20 @@
 ﻿@model CustomUserManagement.Models.FavoritesViewModel
 @{
-    ViewData["Title"] = "Favoriter";
+    ViewData["Title"] = "Mina favoriter";
 }
 
 <link rel="stylesheet" href="~/css/account.css">
 
-<div class="container account-wrapper">
-    <div class="mb-4">
-        <h2 class="account-titel">Favoriter</h2>
-        <h5>Hej <strong>@(string.IsNullOrEmpty(Model.User.FirstName) ? Model.User.Email : Model.User.FirstName)</strong></h5>
+<div class="container">
+    <div class="mb-4 mt-4">
+        <h1>@ViewData["Title"]</h1>
     </div>
 
     <div class="row">
         <!-- SIDOMENY -->
         <div class="col-md-4">
-            <div class="account-sidebar">
-                <h4>Översikt</h4>
+            <div class="account-sidebar bg-primary p-5 p-md-4">
+                <h2 class="text-uppercase mb-5">Översikt</h2>
                 <ul>
                     <li><a asp-controller="Account" asp-action="Profile">Mina uppgifter</a></li>
                     <li><a asp-controller="Account" asp-action="Favoriter" class="active">Favoriter</a></li>
@@ -27,15 +26,14 @@
         </div>
 
         <!-- HUVUDINNEHÅLL -->
-        <div class="col-md-8">
-            <div class="account-content">
-                <h4>Mina favoriter</h4>
+        <div class="col-md-8 mt-4 mt-lg-0 mt-md-0 mb-4">
+            <div>        
 
                 @if (!Model.Favorites.Any())
                 {
                     <div class="text-center py-5">
                         <i class="bi bi-heart fs-1 text-muted mb-3"></i>
-                        <h5>Inga favoriter än</h5>
+                        <h3>Inga favoriter än</h3>
                         <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Börja shoppa</a>
                     </div>
                 }
@@ -48,29 +46,28 @@
                                 <div class="card product-card h-100 position-relative">
                                     @if (!string.IsNullOrEmpty(product.ImageUrl))
                                     {
-                                        <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" style="height: 200px; object-fit: cover;">
+                                        <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name">
                                     }
                                     else
                                     {
-                                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center">
                                             <i class="bi bi-image fs-1 text-muted"></i>
                                         </div>
                                     }
 
                                     <!-- X-KNAPP - KORREKT onclick -->
                                     <button class="remove-fav-btn position-absolute"
-                                            style="top: 12px; right: 12px; z-index: 20; width: 36px; height: 36px; border: none; background: #dc3545; color: white; border-radius: 50%; font-size: 16px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;"
                                             onclick="showDeleteConfirm(@product.Id, '@product.Name')"
                                             title="Ta bort från favoriter">
                                         ×
                                     </button>
 
                                     <div class="card-body pt-3">
-                                        <h6 class="card-title">@product.Name</h6>
-                                        <p class="card-text">@(product.Description?.Length > 100 ? product.Description.Substring(0, 100) + "..." : product.Description)</p>
+                                        <h5 class="card-title">@product.Name</h5>
+                                        <p class="font-secondary">@(product.Description?.Length > 100 ? product.Description.Substring(0, 100) + "..." : product.Description)</p>
                                         <div class="d-flex justify-content-between align-items-center mt-auto">
-                                            <span class="h5 text-primary">@product.Price kr</span>
-                                            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-outline-primary btn-sm">Visa</a>
+                                            <span class="h5">@product.Price kr</span>
+                                            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-primary btn-sm">Visa</a>
                                         </div>
                                     </div>
                                 </div>
@@ -182,15 +179,3 @@
         });
     });
 </script>
-
-<style>
-    .remove-fav-btn {
-        transition: all 0.2s ease;
-    }
-
-        .remove-fav-btn:hover {
-            background: #c82333 !important;
-            transform: scale(1.1);
-            box-shadow: 0 4px 12px rgba(220,53,69,0.4) !important;
-        }
-</style>
