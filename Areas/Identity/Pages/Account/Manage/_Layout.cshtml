@@ -9,18 +9,22 @@
     }
 }
 
-<h1>Ändra kontoinställningar</h1>
+<link rel="stylesheet" href="~/css/account.css">
 
-<div>
-    
-    <div class="row">
-        <div class="col-md-3">
-            <partial name="_ManageNav" />
-        </div>
-        <div class="col-md-9">
-            @RenderBody()
-        </div>
+<div class="container account-wrapper">
+
+    <div class="mb-4">
+        <h2 class="account-title">Hantera konto</h2>
+        <h3>Hej <strong>@User.Identity?.Name</strong></h3>
     </div>
+
+    <div class="row">
+    <div class="col-md-4"><partial name="_ManageNav"/></div>
+
+    <div class="col-md-8">
+    <div class="account-content">@RenderBody()</div>
+</div>
+</div>
 </div>
 
 @section Scripts {
