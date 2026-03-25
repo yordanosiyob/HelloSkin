@@ -8,11 +8,13 @@
     --font-secondary: "Open Sans", sans-serif;
     --fw-secondary-regular: 400;
     /*Primary färg*/
-    --bs-primary: #e7dcff;
+    --bs-primary: #e7dcff; /*Ljuslila*/
     --bs-primary-rgb: 231, 220, 255;
     /*Sekundär färg*/
-    --bs-secondary: #8a001e;
+    --bs-secondary: #8a001e; /*Röd*/
     --bs-secondary-rgb: 138, 0, 30;
+    /*Tertiär färg*/
+    --bs-tertiary: #b2a0d9; /*Mörklila*/
 }
 
 .primary-color {
