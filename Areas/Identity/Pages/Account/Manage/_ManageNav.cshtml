@@ -3,27 +3,37 @@
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
 }
 
-<div class="account-sidebar">
-    <ul>
-        <li>
-            <a class="@ManageNavPages.IndexNavClass(ViewContext)" asp-page="./Index">Profil</a>
-        </li>
-        <li>
-            <a class="@ManageNavPages.EmailNavClass(ViewContext)" asp-page="./Email">E-post</a>
-        </li>
-        <li>
-            <a class="@ManageNavPages.ChangePasswordNavClass(ViewContext)" asp-page="./ChangePassword">Lösenord</a>
-        </li>
+<link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+
+<div class="account-topbar">
+    <div class="category-buttons">
+
+        <a class="category-btn @ManageNavPages.IndexNavClass(ViewContext)" asp-page="./Index">
+            Profil
+        </a>
+
+        <a class="category-btn @ManageNavPages.EmailNavClass(ViewContext)" asp-page="./Email">
+            E-post
+        </a>
+
+        <a class="category-btn @ManageNavPages.ChangePasswordNavClass(ViewContext)" asp-page="./ChangePassword">
+            Lösenord
+        </a>
 
         @if (hasExternalLogins)
         {
-            <li><a class="@ManageNavPages.ExternalLoginsNavClass(ViewContext)" asp-page="./ExternalLogins">Externa inloggningar</a></li>
+            <a class="category-btn @ManageNavPages.ExternalLoginsNavClass(ViewContext)" asp-page="./ExternalLogins">
+                Externa inloggningar
+            </a>
         }
 
-        <li><a class="@ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" asp-page="./TwoFactorAuthentication">Tvåfaktorsautentisering</a></li>
+        <a class="category-btn @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" asp-page="./TwoFactorAuthentication">
+            Tvåfaktorsautentisering
+        </a>
 
-        <li><a class="@ManageNavPages.PersonalDataNavClass(ViewContext)" asp-page="./PersonalData">Personuppgifter</a></li>
+        <a class="category-btn @ManageNavPages.PersonalDataNavClass(ViewContext)" asp-page="./PersonalData">
+            Personuppgifter
+        </a>
 
-    </ul>
-
+    </div>
 </div>
