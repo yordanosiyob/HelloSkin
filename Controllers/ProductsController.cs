@@ -35,7 +35,7 @@ namespace CustomUserManagement.Controllers
             {
                 baseQuery = baseQuery.Where(p =>
                     (p.Name != null && p.Name.Contains(query)) ||
-                    (p.Description != null && p.Description.Contains(query)) ||
+                    //(p.Description != null && p.Description.Contains(query)) ||// Jag har pausat sökning på beskrivning. Haidar
                     (p.Category != null && p.Category.Contains(query)));
             }
 
