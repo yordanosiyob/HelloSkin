@@ -9,23 +9,50 @@
     }
 }
 
-<link rel="stylesheet" href="~/css/account.css">
+<link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
 
-<div class="container account-wrapper">
-
-    <div class="mb-4">
-        <h2 class="account-title">Hantera konto</h2>
-        <h3>Hej <strong>@User.Identity?.Name</strong></h3>
+<div class="container mt-4 mb-2 mb-lg-5">
+    <div class="mb-4 mt-4">
+        <h1 class="h2">
+            
+        </h1>
     </div>
 
-    <div class="row">
-    <div class="col-md-4"><partial name="_ManageNav"/></div>
+<div class="row mt-2 mt-md-5">
+    <div class="col-md-4">
+        <div class="account-sidebar bg-primary p-5 p-md-4">
+            <h2 class="h4 text-uppercase">Översikt</h2>
+            <hr />
+            <ul>
+                <li><a asp-controller="Account" asp-action="Profile">Kontaktuppgifter</a></li>
+                <li><a asp-controller="Account" asp-action="Favoriter">Favoriter</a></li>
+                <li><a asp-controller="Account" asp-action="Orderhistorik">Orderhistorik</a></li>
+                <li><a asp-controller="Account" asp-action="Community">Community</a></li>
+                <li class="active"><a asp-area="Identity" asp-page="/Account/Manage/Index" class="text-decoration-none">Hantera konto</a></li>
+            </ul>
+        </div>
+    </div>
 
-    <div class="col-md-8">
-    <div class="account-content">@RenderBody()</div>
-</div>
-</div>
-</div>
+
+    <div class="col-md-8 mt-5 mt-md-0">
+        <div class="container">           
+
+            <div class="row">
+                <div class="col-md-12"><partial name="_ManageNav" /></div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="account-content">@RenderBody()</div>
+                </div>
+            </div>
+
+        </div>   
+    </div>
+ </div>
+ </div>
+
+
+
 
 @section Scripts {
     @RenderSection("Scripts", required: false)

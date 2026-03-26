@@ -15,12 +15,12 @@
 
         <div class="mb-3">
             <label asp-for="Username"></label>
-            <input asp-for="Username" class="form-control" disabled />
+            <input asp-for="Username" class="form-control rounded-0" disabled />
         </div>
 
         <div class="mb-3">
             <label asp-for="Input.PhoneNumber"></label>
-            <input asp-for="Input.PhoneNumber" class="form-control" />
+                <input asp-for="Input.PhoneNumber" class="form-control rounded-0" />
             <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
         </div>
 
@@ -29,8 +29,7 @@
     </div>
 </div>
 
-    </div>
-</div>
+    
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
