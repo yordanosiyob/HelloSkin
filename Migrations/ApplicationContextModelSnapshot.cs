@@ -502,6 +502,12 @@ namespace CustomUserManagement.Migrations
                     b.ToTable("UserTokens", "CstUserMngt");
                 });
 
+            modelBuilder.Entity("CustomUserManagement.Models.Order", b =>
+                {
+                b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId");
+                });
             modelBuilder.Entity("CustomUserManagement.Models.Article", b =>
                 {
                     b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
