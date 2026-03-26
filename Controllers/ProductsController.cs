@@ -18,40 +18,49 @@ namespace CustomUserManagement.Controllers
             _userManager = userManager;
         }
 
-        // ✅ PUBLIIK för KUNDER - ser aktiva produkter MED FAVORITER
+        // ✅ PUBLIK för KUNDER - Index anropar Search
         public async Task<IActionResult> Index(string? category)
         {
-            return await Search(category: category, query: null); // Anropar Search-logik
+            return await Search(category: category, query: null, sortOrder: null);
         }
 
-        // 🆕 SÖK - DIN FAVORIT-LOGIK BEVARAD!
+        // ✅ SÖK & SORTERING - Choice B (Endast rubrik/kategori)
         [HttpGet]
-        public async Task<IActionResult> Search(string? query, string? category, int page = 1)
+        public async Task<IActionResult> Search(string? query, string? category, string? sortOrder, int page = 1)
         {
             var baseQuery = _context.Products.Where(p => p.IsActive).AsQueryable();
 
-            // 🔥 Sök i Name, Description, Category - Säkrad mot Null
+            // 1. Sökning (Namn och Kategori)
             if (!string.IsNullOrWhiteSpace(query))
             {
                 baseQuery = baseQuery.Where(p =>
                     (p.Name != null && p.Name.Contains(query)) ||
-                    //(p.Description != null && p.Description.Contains(query)) ||// Jag har pausat sökning på beskrivning. Haidar
                     (p.Category != null && p.Category.Contains(query)));
             }
 
-            // Kategori-filter
+            // 2. Kategori-filter
             if (!string.IsNullOrEmpty(category))
             {
                 baseQuery = baseQuery.Where(p => p.Category == category);
             }
 
+            // 3. Sortering
+            baseQuery = sortOrder switch
+            {
+                "price_asc" => baseQuery.OrderBy(p => p.Price),
+                "price_desc" => baseQuery.OrderByDescending(p => p.Price),
+                "newest" => baseQuery.OrderByDescending(p => p.Id),
+                _ => baseQuery.OrderBy(p => p.Name)
+            };
+
+            // 4. Paginering
             var totalItems = await baseQuery.CountAsync();
             var products = await baseQuery
-                .OrderBy(p => p.Name)
-                .Skip((page - 1) * 12).Take(12)
+                .Skip((page - 1) * 12)
+                .Take(12)
                 .ToListAsync();
 
-            // 🔥 DIN FAVORIT-LOGIK – EXAKT SOM FÖRE!
+            // 5. Favorit-logik
             if (User.Identity?.IsAuthenticated == true)
             {
                 var user = await _userManager.GetUserAsync(User);
@@ -69,8 +78,10 @@ namespace CustomUserManagement.Controllers
                 }
             }
 
+            // 6. ViewBag data
             ViewBag.Query = query ?? "";
             ViewBag.Category = category;
+            ViewBag.CurrentSort = sortOrder;
             ViewBag.Page = page;
             ViewBag.TotalResults = totalItems;
             ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / 12);
@@ -79,7 +90,7 @@ namespace CustomUserManagement.Controllers
             return View("Index", products);
         }
 
-        // ÖVRIGA METODER OFÖRÄNDRade...
+        // ✅ PRODUKTDETALJER
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -101,6 +112,7 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
+        // ✅ ADMIN: SKAPA
         [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();
 
@@ -119,6 +131,7 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
+        // ✅ ADMIN: REDIGERA
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -152,6 +165,7 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
+        // ✅ ADMIN: RADERA
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {

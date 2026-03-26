@@ -21,7 +21,6 @@
     <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CustomUserManagement.styles.css" asp-append-version="true" />
 
-
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
@@ -56,7 +55,6 @@
                     </ul>
 
                     <ul class="navbar-nav align-items-center flex-row flex-nowrap mt-3 mt-lg-0">
-
                         <li class="nav-item me-2">
                             <div id="searchWrapper" class="search-wrapper">
                                 <button id="searchOpenBtn" class="btn p-1 border-0 shadow-none">
@@ -86,6 +84,8 @@
     <main id="main-content" class="container-fluid p-0">
         @RenderBody()
     </main>
+
+    <partial name="_CookieConsentPartial" />
 
     <footer class="footer-section bg-light py-5 mt-5">
         <div class="container">
@@ -121,36 +121,42 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     <script>
-        // Sök-logik
+        // Sök-logik och Cart-uppdatering
         document.addEventListener('DOMContentLoaded', function () {
             const wrapper = document.getElementById('searchWrapper');
             const openBtn = document.getElementById('searchOpenBtn');
             const closeBtn = document.getElementById('searchCloseBtn');
             const input = document.getElementById('searchInput');
 
-            openBtn.addEventListener('click', () => {
-                wrapper.classList.add('active');
-                setTimeout(() => input.focus(), 300);
-            });
+            if (openBtn) {
+                openBtn.addEventListener('click', () => {
+                    wrapper.classList.add('active');
+                    setTimeout(() => input.focus(), 300);
+                });
+            }
 
-            closeBtn.addEventListener('click', () => {
-                wrapper.classList.remove('active');
-                input.value = '';
-            });
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    wrapper.classList.remove('active');
+                    input.value = '';
+                });
+            }
 
-            input.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter' && input.value.trim() !== "") {
-                    window.location.href = `/Products/Search?query=${encodeURIComponent(input.value)}`;
-                }
-            });
+            if (input) {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && input.value.trim() !== "") {
+                        window.location.href = `/Products/Search?query=${encodeURIComponent(input.value)}`;
+                    }
+                });
+            }
 
-            // Varukorgs-uppdatering
             updateCartCount();
             setInterval(updateCartCount, 10000);
         });
 
         async function updateCartCount() {
             const badge = document.getElementById('cartCount');
+            if (!badge) return;
             try {
                 const response = await fetch('/Cart/GetCartCount');
                 const count = await response.json();
