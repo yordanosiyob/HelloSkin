@@ -11,15 +11,35 @@
 
 <div class="container py-4 mt-6">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 m-0">Produkter</h1>
+        @if (!string.IsNullOrEmpty(ViewBag.Query as string))
+        {
+            <div>
+                <h1 class="h3 m-0 mb-1">Sökresultat</h1>
+                <small class="text-muted">@ViewBag.TotalResults träffar för "@ViewBag.Query"</small>
+            </div>
+        }
+        else
+        {
+            <h1 class="h3 m-0">Produkter</h1>
+        }
 
-        <!-- "Lägg till"-knapp BARA för ADMIN -->
         @if (User.IsInRole("Admin"))
         {
             <a class="btn btn-dark" asp-action="Create">
                 <i class="bi bi-plus-lg me-1"></i> Lägg till produkt
             </a>
         }
+    </div>
+
+    <!-- SÖK-FORM -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <form asp-action="Search" method="get" class="d-flex">
+                <input type="text" name="query" value="@ViewBag.Query" class="form-control me-2" placeholder="Sök serum, toner..." />
+                <input type="hidden" name="category" value="@ViewBag.Category" />
+                <button type="submit" class="btn btn-primary">Sök</button>
+            </form>
+        </div>
     </div>
 
     <div class="category-buttons mb-4">

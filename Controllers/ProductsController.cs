@@ -21,20 +21,37 @@ namespace CustomUserManagement.Controllers
         // ✅ PUBLIIK för KUNDER - ser aktiva produkter MED FAVORITER
         public async Task<IActionResult> Index(string? category)
         {
-            var query = _context.Products
-                .Where(p => p.IsActive)
-                .AsQueryable();
+            return await Search(category: category, query: null); // Anropar Search-logik
+        }
 
-            if (!string.IsNullOrEmpty(category))
+        // 🆕 SÖK - DIN FAVORIT-LOGIK BEVARAD!
+        [HttpGet]
+        public async Task<IActionResult> Search(string? query, string? category, int page = 1)
+        {
+            var baseQuery = _context.Products.Where(p => p.IsActive).AsQueryable();
+
+            // 🔥 Sök i Name, Description, Category - Säkrad mot Null
+            if (!string.IsNullOrWhiteSpace(query))
             {
-                query = query.Where(p => p.Category == category);
+                baseQuery = baseQuery.Where(p =>
+                    (p.Name != null && p.Name.Contains(query)) ||
+                    (p.Description != null && p.Description.Contains(query)) ||
+                    (p.Category != null && p.Category.Contains(query)));
             }
 
-            var products = await query
+            // Kategori-filter
+            if (!string.IsNullOrEmpty(category))
+            {
+                baseQuery = baseQuery.Where(p => p.Category == category);
+            }
+
+            var totalItems = await baseQuery.CountAsync();
+            var products = await baseQuery
                 .OrderBy(p => p.Name)
+                .Skip((page - 1) * 12).Take(12)
                 .ToListAsync();
 
-            // 🆕 FAVORITER - SÄTT STATUS PÅ VARJE PRODUKT
+            // 🔥 DIN FAVORIT-LOGIK – EXAKT SOM FÖRE!
             if (User.Identity?.IsAuthenticated == true)
             {
                 var user = await _userManager.GetUserAsync(User);
@@ -45,7 +62,6 @@ namespace CustomUserManagement.Controllers
                         .Select(f => f.ProductId)
                         .ToListAsync();
 
-                    // 🔥 FIX: Sätt IsFavorite på varje produkt!
                     foreach (var product in products)
                     {
                         product.IsFavorite = favoriteIds.Contains(product.Id);
@@ -53,12 +69,17 @@ namespace CustomUserManagement.Controllers
                 }
             }
 
+            ViewBag.Query = query ?? "";
+            ViewBag.Category = category;
+            ViewBag.Page = page;
+            ViewBag.TotalResults = totalItems;
+            ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / 12);
             ViewBag.SelectedCategory = category;
-            return View(products);
+
+            return View("Index", products);
         }
 
-
-        // ✅ Enskild produkt MED FAVORITSTATUS
+        // ÖVRIGA METODER OFÖRÄNDRade...
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -66,7 +87,6 @@ namespace CustomUserManagement.Controllers
             var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == id && p.IsActive);
             if (product == null) return NotFound();
 
-            // 🆕 FAVORITSTATUS för Details-sidan
             if (User.Identity?.IsAuthenticated == true)
             {
                 var user = await _userManager.GetUserAsync(User);
@@ -81,7 +101,6 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
-        // 🔥 ADMIN CRUD - oförändrat
         [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();
 
