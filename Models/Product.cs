@@ -1,5 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Http;
+
 namespace CustomUserManagement.Models
 {
     public class Product
@@ -17,6 +19,9 @@ namespace CustomUserManagement.Models
         public int Stock { get; set; }
 
         public string? ImageUrl { get; set; }
+
+        [NotMapped]
+        public IFormFile? ImageFile { get; set; }
 
         [Required]
         public string Category { get; set; } = string.Empty;
