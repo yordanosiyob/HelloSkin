@@ -15,6 +15,7 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
 
     // ALLA DINA TABELLER - LÄGG TILL FAVORITES!
     public DbSet<Product> Products { get; set; } = default!;
+    public DbSet<Category> Categories { get; set; } = default!;
     public DbSet<Order> Orders { get; set; } = default!;
     public DbSet<OrderItem> OrderItems { get; set; } = default!;
     public DbSet<Favorite> Favorites { get; set; } = default!;  //

@@ -22,12 +22,13 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> Index(string? category)
         {
             var query = _context.Products
-                .Where(p => p.IsActive)
-                .AsQueryable();
+            .Include(p => p.Category)
+            .Where(p => p.IsActive)
+            .AsQueryable();
 
             if (!string.IsNullOrEmpty(category))
             {
-                query = query.Where(p => p.Category == category);
+                query = query.Where(p => p.Category != null && p.Category.Name == category);
             }
 
             var products = await query
@@ -88,7 +89,7 @@ namespace CustomUserManagement.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Description,Price,Stock,ImageUrl,Category,IsActive")] Product product)
+        public async Task<IActionResult> Create([Bind("Id,Name,Description,Price,Stock,ImageUrl,CategoryId,IsActive")] Product product)
         {
             if (ModelState.IsValid)
             {
@@ -112,7 +113,7 @@ namespace CustomUserManagement.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,Stock,ImageUrl,Category,IsActive")] Product product)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,Stock,ImageUrl,CategoryId,IsActive")] Product product)
         {
             if (id != product.Id) return NotFound();
             if (ModelState.IsValid)
