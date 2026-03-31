@@ -31,14 +31,38 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
         RenameIdentityTables(builder);
         ConfigureOrderTables(builder);
 
-        // 🆕 SIMPLER FAVORITES - inga navigation properties behövs!
         builder.Entity<Favorite>(entity =>
         {
             entity.ToTable("Favorites");
             entity.HasKey(f => f.Id);
 
-            // Endast FK - inga navigation props!
             entity.HasIndex(f => new { f.UserId, f.ProductId }).IsUnique();
+        });
+
+        builder.Entity<Comment>(entity =>
+        {
+            entity.ToTable("Comments");
+            entity.HasKey(c => c.Id);
+
+            entity.Property(c => c.Content).IsRequired();
+
+            entity.HasIndex(c => c.UserId);
+            entity.HasIndex(c => c.ProductId);
+
+            entity.HasOne(c => c.Product)
+                .WithMany()
+                .HasForeignKey(c => c.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(c => c.User)
+                .WithMany()
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(c => c.ParentComment)
+                .WithMany(c => c.Replies)
+                .HasForeignKey(c => c.ParentCommentId)
+                .OnDelete(DeleteBehavior.NoAction);
         });
     }
 

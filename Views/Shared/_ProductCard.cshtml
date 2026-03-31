@@ -11,7 +11,7 @@
          role="link"
          tabindex="0">
 
-        <div class="product-image bg-light position-relative" style="overflow: visible !important;">
+        <div class="product-image bg-light position-relative" style="overflow: hidden">
             <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/placeholder.png" : Model.ImageUrl)"
                  class="w-100 h-100 object-fit-cover"
                  alt="@Model.Name" />
@@ -112,7 +112,7 @@
 
                     @if (User.IsInRole("Admin"))
                     {
-                        <a class="btn btn-change btn-sm"
+                        <a class="btn btn-primary btn-sm"
                            asp-controller="Products"
                            asp-action="Edit"
                            asp-route-id="@Model.Id"
