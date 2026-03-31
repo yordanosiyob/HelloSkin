@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CustomUserManagement.Controllers
 {
@@ -55,6 +56,7 @@ namespace CustomUserManagement.Controllers
             }
 
             ViewBag.SelectedCategory = category;
+            ViewBag.Categories = await _context.Categories.OrderBy(c => c.Name).ToListAsync();
             return View(products);
         }
 
@@ -84,7 +86,11 @@ namespace CustomUserManagement.Controllers
 
         // 🔥 ADMIN CRUD - oförändrat
         [Authorize(Roles = "Admin")]
-        public IActionResult Create() => View();
+        public IActionResult Create()
+        {
+            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name");
+            return View();
+        }
 
         [Authorize(Roles = "Admin")]
         [HttpPost]
@@ -98,6 +104,8 @@ namespace CustomUserManagement.Controllers
                 TempData["success"] = "Produkt skapad!";
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
@@ -105,8 +113,11 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
+
             var product = await _context.Products.FindAsync(id);
             if (product == null) return NotFound();
+
+            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
@@ -116,6 +127,7 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,Stock,ImageUrl,CategoryId,IsActive")] Product product)
         {
             if (id != product.Id) return NotFound();
+
             if (ModelState.IsValid)
             {
                 try
@@ -129,8 +141,11 @@ namespace CustomUserManagement.Controllers
                     if (!ProductExists(product.Id)) return NotFound();
                     throw;
                 }
+
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
