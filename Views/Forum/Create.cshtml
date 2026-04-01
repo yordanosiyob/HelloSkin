@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Skapa ny tråd";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Skapa ny tråd</h2>
+        <a asp-action="Index" class="btn btn-secondary">Tillbaka till forum</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label class="form-label">Titel</label>
+                    <input type="text" name="title" class="form-control" placeholder="Skriv en titel..." />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Innehåll</label>
+                    <textarea name="content" class="form-control" rows="6" placeholder="Skriv ditt inlägg..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publicera tråd</button>
+            </form>
+        </div>
+    </div>
+</div>

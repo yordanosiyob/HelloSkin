@@ -1,0 +1,38 @@
+@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Forum";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Forum</h2>
+        @if (User.Identity!.IsAuthenticated)
+        {
+            <a asp-action="Create" class="btn btn-primary">Skapa ny tråd</a>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p>Inga trådar finns ännu.</p>
+    }
+    else
+    {
+        @foreach (var thread in Model)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a asp-action="Thread" asp-route-id="@thread.Id">@thread.Title</a>
+                    </h5>
+                    <p class="card-text text-muted">
+                        Skapad av <strong>@thread.UserName</strong> — 
+                        @thread.CreatedAt.ToShortDateString()
+                    </p>
+                    <span class="badge bg-secondary">@thread.CommentCount kommentarer</span>
+                </div>
+            </div>
+        }
+    }
+</div>

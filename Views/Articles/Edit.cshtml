@@ -1,0 +1,32 @@
+@model CustomUserManagement.Models.Article
+
+@{
+    ViewData["Title"] = "Redigera artikel";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Redigera artikel</h2>
+        <a asp-action="Index" class="btn btn-secondary">Tillbaka</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label">Titel</label>
+                    <input type="text" name="title" class="form-control" value="@Model.Title" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Innehåll</label>
+                    <textarea name="content" class="form-control" rows="10">@Model.Content</textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" name="publish" value="false" class="btn btn-secondary">Spara utkast</button>
+                    <button type="submit" name="publish" value="true" class="btn btn-primary">Publicera</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

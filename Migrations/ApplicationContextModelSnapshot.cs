@@ -258,6 +258,8 @@ namespace CustomUserManagement.Migrations
 
                     b.HasIndex("ParentCommentId");
 
+                    b.HasIndex("ThreadId");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("ForumComments", "CstUserMngt");
@@ -405,6 +407,40 @@ namespace CustomUserManagement.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products", "CstUserMngt");
+                });
+
+            modelBuilder.Entity("CustomUserManagement.Models.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Reviews", "CstUserMngt");
                 });
 
             modelBuilder.Entity("CustomUserManagement.Models.UserFollow", b =>
@@ -615,6 +651,12 @@ namespace CustomUserManagement.Migrations
                         .WithMany("Replies")
                         .HasForeignKey("ParentCommentId");
 
+                    b.HasOne("CustomUserManagement.Models.ForumThread", "Thread")
+                        .WithMany()
+                        .HasForeignKey("ThreadId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
@@ -622,6 +664,8 @@ namespace CustomUserManagement.Migrations
                         .IsRequired();
 
                     b.Navigation("ParentComment");
+
+                    b.Navigation("Thread");
 
                     b.Navigation("User");
                 });
@@ -666,6 +710,23 @@ namespace CustomUserManagement.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+            modelBuilder.Entity("CustomUserManagement.Models.Review", b =>
+                {
+                    b.HasOne("CustomUserManagement.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("CustomUserManagement.Models.UserFollow", b =>
