@@ -25,9 +25,15 @@
 
         @if (User.IsInRole("Admin"))
         {
-            <a class="btn btn-dark" asp-action="Create">
-                <i class="bi bi-plus-lg me-1"></i> Lägg till produkt
-            </a>
+            <div class="d-flex gap-2">
+                <a class="btn btn-dark" asp-action="Create">
+                    <i class="bi bi-plus-lg me-1"></i> Lägg till produkt
+                </a>
+
+                <a class="btn btn-dark" asp-controller="Category" asp-action="Create">
+                    <i class="bi bi-plus-lg me-1"></i> Lägg till kategori
+                </a>
+            </div>
         }
     </div>
 
@@ -44,11 +50,19 @@
     </div>
 
     <div class="category-buttons mb-4">
-        <a asp-action="Search" asp-route-sortOrder="@ViewBag.CurrentSort" class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">Alla</a>
-        <a asp-action="Search" asp-route-category="Cream" asp-route-sortOrder="@ViewBag.CurrentSort" class="category-btn @(ViewBag.SelectedCategory == "Cream" ? "active" : "")">Cream</a>
-        <a asp-action="Search" asp-route-category="Serum" asp-route-sortOrder="@ViewBag.CurrentSort" class="category-btn @(ViewBag.SelectedCategory == "Serum" ? "active" : "")">Serum</a>
-        <a asp-action="Search" asp-route-category="Toner" asp-route-sortOrder="@ViewBag.CurrentSort" class="category-btn @(ViewBag.SelectedCategory == "Toner" ? "active" : "")">Toner</a>
-        <a asp-action="Search" asp-route-category="Cleanser" asp-route-sortOrder="@ViewBag.CurrentSort" class="category-btn @(ViewBag.SelectedCategory == "Cleanser" ? "active" : "")">Cleanser</a>
+        <a asp-action="Index"
+           class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">
+            Alla
+        </a>
+
+        @foreach (var cat in ViewBag.Categories)
+        {
+            <a asp-action="Index"
+               asp-route-category="@cat.Name"
+               class="category-btn @(ViewBag.SelectedCategory == cat.Name ? "active" : "")">
+                @cat.Name
+            </a>
+        }
     </div>
 
     @if (!Model.Any())
