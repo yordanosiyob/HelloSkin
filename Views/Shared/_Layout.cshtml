@@ -42,6 +42,20 @@
                         <li class="nav-item"><a class="nav-link text-black" asp-controller="Home" asp-action="OmOss">Om oss</a></li>
                         <li class="nav-item"><a class="nav-link text-black" asp-controller="Products" asp-action="Index">Produkter</a></li>
 
+                        @* === YORDANOS LÄNKAR === *@
+                        <li class="nav-item">
+                            <a class="nav-link text-black" asp-area="" asp-controller="Forum" asp-action="Index">Forum</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-black" asp-area="" asp-controller="Articles" asp-action="Index">Artiklar</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-black" asp-area="" asp-controller="Follow" asp-action="Index">Följ</a>
+                        </li>
+                        @* === SLUT YORDANOS LÄNKAR === *@
+
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item dropdown">

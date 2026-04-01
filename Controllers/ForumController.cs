@@ -1,0 +1,208 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using CustomUserManagement.Areas.Identity.Data;
+using CustomUserManagement.Models;
+using System.Security.Claims;
+
+namespace CustomUserManagement.Controllers
+{
+    public class ForumController : Controller
+    {
+        private readonly ApplicationContext _context;
+
+        public ForumController(ApplicationContext context)
+        {
+            _context = context;
+        }
+
+        // GET: /Forum
+        public async Task<IActionResult> Index()
+        {
+            var threads = await _context.ForumThreads
+                .Include(t => t.User)
+                .Select(t => new
+                {
+                    t.Id,
+                    t.Title,
+                    t.Content,
+                    t.CreatedAt,
+                    t.UserId,
+                    UserName = t.User!.UserName,
+                    CommentCount = _context.ForumComments.Count(c => c.ThreadId == t.Id)
+                })
+                .OrderByDescending(t => t.CreatedAt)
+                .ToListAsync();
+
+            return View(threads);
+        }
+
+        // GET: /Forum/Create
+        [Authorize]
+        public IActionResult Create() => View();
+
+        // POST: /Forum/Create
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(string title, string content)
+        {
+            if (string.IsNullOrEmpty(title) || string.IsNullOrEmpty(content))
+            {
+                ModelState.AddModelError("", "Fyll i både titel och innehåll.");
+                return View();
+            }
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var thread = new ForumThread
+            {
+                Title = title,
+                Content = content,
+                UserId = userId!
+            };
+
+            _context.ForumThreads.Add(thread);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // GET: /Forum/Thread/1
+        public async Task<IActionResult> Thread(int id)
+        {
+            var thread = await _context.ForumThreads
+                .Include(t => t.User)
+                .FirstOrDefaultAsync(t => t.Id == id);
+
+            if (thread == null) return NotFound();
+
+            var comments = await _context.ForumComments
+                .Where(c => c.ThreadId == id && c.ParentCommentId == null)
+                .Include(c => c.User)
+                .Include(c => c.Replies)
+                    .ThenInclude(r => r.User)
+                .OrderByDescending(c => c.CreatedAt)
+                .ToListAsync();
+
+            ViewBag.Comments = comments;
+
+            return View(thread);
+        }
+
+        // POST: /Forum/AddComment
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddComment(int threadId, string content, int? parentCommentId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var comment = new ForumComment
+            {
+                Content = content,
+                ThreadId = threadId,
+                UserId = userId!,
+                ParentCommentId = parentCommentId
+            };
+
+            _context.ForumComments.Add(comment);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Thread), new { id = threadId });
+        }
+
+        // POST: /Forum/EditComment
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditComment(int commentId, int threadId, string content)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var comment = await _context.ForumComments
+                .FirstOrDefaultAsync(c => c.Id == commentId);
+
+            if (comment == null) return NotFound();
+            if (comment.UserId != userId) return Forbid();
+
+            comment.Content = content;
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Thread), new { id = threadId });
+        }
+
+        // POST: /Forum/DeleteComment
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteComment(int commentId, int threadId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var comment = await _context.ForumComments
+                .Include(c => c.Replies)
+                .FirstOrDefaultAsync(c => c.Id == commentId);
+
+            if (comment == null) return NotFound();
+            if (comment.UserId != userId) return Forbid();
+
+            _context.ForumComments.RemoveRange(comment.Replies);
+            _context.ForumComments.Remove(comment);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Thread), new { id = threadId });
+        }
+
+        // GET: /Forum/Edit/1
+        [Authorize]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var thread = await _context.ForumThreads.FindAsync(id);
+
+            if (thread == null) return NotFound();
+            if (thread.UserId != userId) return Forbid();
+
+            return View(thread);
+        }
+
+        // POST: /Forum/Edit/1
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, string title, string content)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var thread = await _context.ForumThreads.FindAsync(id);
+
+            if (thread == null) return NotFound();
+            if (thread.UserId != userId) return Forbid();
+
+            thread.Title = title;
+            thread.Content = content;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Thread), new { id });
+        }
+
+        // POST: /Forum/DeleteThread
+        [Authorize]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteThread(int threadId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var thread = await _context.ForumThreads.FindAsync(threadId);
+
+            if (thread == null) return NotFound();
+            if (thread.UserId != userId) return Forbid();
+
+            _context.ForumThreads.Remove(thread);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}

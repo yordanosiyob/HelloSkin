@@ -23,6 +23,7 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     public DbSet<ForumThread> ForumThreads { get; set; } = default!;
     public DbSet<Article> Articles { get; set; } = default!;
     public DbSet<UserFollow> UserFollows { get; set; } = default!;
+    public DbSet<Review> Reviews { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
