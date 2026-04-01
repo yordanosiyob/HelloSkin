@@ -14,6 +14,7 @@ namespace CustomUserManagement.Models
         public ApplicationUser? User { get; set; }
 
         public int ThreadId { get; set; }
+        public ForumThread? Thread { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
