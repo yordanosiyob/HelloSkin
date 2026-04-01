@@ -1,0 +1,64 @@
+﻿@* --- DENNA DEL BERÄTTAR FÖR SIDAN ATT ANVÄNDA GEMENSAM LAYOUT --- *@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Integritetspolicy";
+}
+
+@* --- STYLING SPECIFIKT FÖR DENNA SIDA --- *@
+@section Styles {
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        .privacy-content h1 {
+            font-family: 'Playfair Display', serif; /* Din lyxiga serif-font */
+            font-size: 3rem;
+            color: #333;
+        }
+
+        .privacy-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #555;
+            margin-top: 1.5rem;
+        }
+
+        .privacy-content p, .privacy-content li {
+            font-family: 'Open Sans', sans-serif; /* Din rena sans-serif-font */
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .privacy-content ul {
+            padding-left: 1.5rem;
+        }
+
+        .privacy-content strong {
+            color: #333;
+        }
+    </style>
+}
+
+@* --- SJÄLVA INNEHÅLLET --- *@
+<div class="container mt-5 pt-5 mb-6 privacy-content">
+    <div class="row justify-content-center">
+        <div class="col-md-9 text-center">
+            <h1 class="mb-4">Integritetspolicy</h1>
+        </div>
+        <div class="col-md-9">
+            <p class="font-secondary">
+                På <strong>Hello Skin</strong> värnar vi om din integritet. Vi samlar endast in den information som krävs för att du ska kunna handla hos oss och för att vi ska kunna erbjuda en bra användarupplevelse.
+            </p>
+
+            <h3 class="mt-4">Vilka cookies använder vi?</h3>
+            <ul class="font-secondary">
+                <li><strong>Nödvändiga cookies:</strong> För att hålla koll på din varukorg och din inloggning. Dessa är tekniska och går inte att stänga av.</li>
+                <li><strong>Funktionella cookies:</strong> För att komma ihåg dina val, t.ex. om du har godkänt denna cookie-varning.</li>
+            </ul>
+
+            <h3 class="mt-4">Personuppgifter</h3>
+            <p class="font-secondary">
+                Vi säljer aldrig dina uppgifter till tredje part. De uppgifter vi lagrar (t.ex. namn och adress) används endast för att kunna leverera dina beställningar. Du har när som helst rätt att begära utdrag om vilka uppgifter vi har sparade om dig eller att få dem raderade.
+            </p>
+        </div>
+    </div>
+</div>
