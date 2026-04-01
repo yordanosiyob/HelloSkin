@@ -17,7 +17,7 @@ namespace CustomUserManagement.Areas.Identity.Data
         public DateTime? BirthDate { get; set; } // valfri
         
         public string? CardNumber { get; set; }     
-        public string? ExpiryDate { get; set; }  
+        public string? ExpiryDate { get; set; }
         public string? CVC { get; set; } 
 
     }
