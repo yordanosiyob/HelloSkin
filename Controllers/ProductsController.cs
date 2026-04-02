@@ -25,6 +25,79 @@ namespace CustomUserManagement.Controllers
             return View(products);
         }
 
+        // ✅ PUBLIK för KUNDER - Index anropar Search
+        public async Task<IActionResult> Index(string? category)
+        {
+            return await Search(category: category, query: null, sortOrder: null);
+        }
+
+        // ✅ SÖK & SORTERING - Choice B (Endast rubrik/kategori)
+        [HttpGet]
+        public async Task<IActionResult> Search(string? query, string? category, string? sortOrder, int page = 1)
+        {
+            var baseQuery = _context.Products.Where(p => p.IsActive).AsQueryable();
+
+            // 1. Sökning (Namn och Kategori)
+            if (!string.IsNullOrWhiteSpace(query))
+            {
+                baseQuery = baseQuery.Where(p =>
+                    (p.Name != null && p.Name.Contains(query)) ||
+                    (p.Category != null && p.Category.Contains(query)));
+            }
+
+            // 2. Kategori-filter
+            if (!string.IsNullOrEmpty(category))
+            {
+                baseQuery = baseQuery.Where(p => p.Category == category);
+            }
+
+            // 3. Sortering
+            baseQuery = sortOrder switch
+            {
+                "price_asc" => baseQuery.OrderBy(p => p.Price),
+                "price_desc" => baseQuery.OrderByDescending(p => p.Price),
+                "newest" => baseQuery.OrderByDescending(p => p.Id),
+                _ => baseQuery.OrderBy(p => p.Name)
+            };
+
+            // 4. Paginering
+            var totalItems = await baseQuery.CountAsync();
+            var products = await baseQuery
+                .Skip((page - 1) * 12)
+                .Take(12)
+                .ToListAsync();
+
+            // 5. Favorit-logik
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user != null)
+                {
+                    var favoriteIds = await _context.Favorites
+                        .Where(f => f.UserId == user.Id)
+                        .Select(f => f.ProductId)
+                        .ToListAsync();
+
+                    foreach (var product in products)
+                    {
+                        product.IsFavorite = favoriteIds.Contains(product.Id);
+                    }
+                }
+            }
+
+            // 6. ViewBag data
+            ViewBag.Query = query ?? "";
+            ViewBag.Category = category;
+            ViewBag.CurrentSort = sortOrder;
+            ViewBag.Page = page;
+            ViewBag.TotalResults = totalItems;
+            ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / 12);
+            ViewBag.SelectedCategory = category;
+
+            return View("Index", products);
+        }
+
+        // ✅ PRODUKTDETALJER
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -50,10 +123,21 @@ namespace CustomUserManagement.Controllers
                 .ToListAsync();
             ViewBag.Reviews = reviews;
             // === SLUT RECENSIONSFUNKTION ===
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user != null && id.HasValue)
+                {
+                    var isFavorite = await _context.Favorites
+                        .AnyAsync(f => f.UserId == user.Id && f.ProductId == id.Value);
+                    ViewBag.IsFavorite = isFavorite;
+                }
+            }
 
             return View(product);
         }
 
+        // ✅ ADMIN: SKAPA
         [Authorize(Roles = "Admin")]
         public IActionResult Create() => View();
 
@@ -72,6 +156,7 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
+        // ✅ ADMIN: REDIGERA
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -105,6 +190,7 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
+        // ✅ ADMIN: RADERA
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
