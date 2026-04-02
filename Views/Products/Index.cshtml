@@ -11,28 +11,63 @@
 
 <div class="container py-4 mt-6">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 m-0">Produkter</h1>
+        @if (!string.IsNullOrEmpty(ViewBag.Query as string))
+        {
+            <div>
+                <h1 class="h3 m-0 mb-1">Sökresultat</h1>
+                <small class="text-muted">@ViewBag.TotalResults träffar för "@ViewBag.Query"</small>
+            </div>
+        }
+        else
+        {
+            <h1 class="h3 m-0">Produkter</h1>
+        }
 
-        <!-- "Lägg till"-knapp BARA för ADMIN -->
         @if (User.IsInRole("Admin"))
         {
-            <a class="btn btn-dark" asp-action="Create">
-                <i class="bi bi-plus-lg me-1"></i> Lägg till produkt
+            <div class="d-flex gap-2">
+                <a class="btn btn-dark" asp-action="Create">
+                    <i class="bi bi-plus-lg me-1"></i> Lägg till produkt
+                </a>
+
+                <a class="btn btn-dark" asp-controller="Category" asp-action="Create">
+                    <i class="bi bi-plus-lg me-1"></i> Lägg till kategori
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <form asp-action="Search" method="get" class="d-flex">
+                <input type="text" name="query" value="@ViewBag.Query" class="form-control me-2" placeholder="Sök serum, toner..." />
+                @* Behåll vald kategori och sortering vid ny sökning *@
+                <input type="hidden" name="category" value="@ViewBag.Category" />
+                <input type="hidden" name="sortOrder" value="@ViewBag.CurrentSort" />
+                <button type="submit" class="btn btn-primary shadow-sm">Sök</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="category-buttons mb-4">
+        <a asp-action="Index"
+           class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">
+            Alla
+        </a>
+
+        @foreach (var cat in ViewBag.Categories)
+        {
+            <a asp-action="Index"
+               asp-route-category="@cat.Name"
+               class="category-btn @(ViewBag.SelectedCategory == cat.Name ? "active" : "")">
+                @cat.Name
             </a>
         }
     </div>
 
-    <div class="category-buttons mb-4">
-        <a asp-action="Index" class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">Alla</a>
-        <a asp-action="Index" asp-route-category="Cream" class="category-btn @(ViewBag.SelectedCategory == "Cream" ? "active" : "")">Cream</a>
-        <a asp-action="Index" asp-route-category="Serum" class="category-btn @(ViewBag.SelectedCategory == "Serum" ? "active" : "")">Serum</a>
-        <a asp-action="Index" asp-route-category="Toner" class="category-btn @(ViewBag.SelectedCategory == "Toner" ? "active" : "")">Toner</a>
-        <a asp-action="Index" asp-route-category="Cleanser" class="category-btn @(ViewBag.SelectedCategory == "Cleanser" ? "active" : "")">Cleanser</a>
-    </div>
-
     @if (!Model.Any())
     {
-        <div class="alert alert-light border font-secondary">
+        <div class="alert alert-light border font-secondary shadow-sm">
             Inga produkter ännu.
             @if (User.IsInRole("Admin"))
             {
@@ -46,6 +81,21 @@
     }
     else
     {
+        <div class="d-flex justify-content-end mb-3">
+            <form method="get" asp-action="Search" class="d-flex align-items-center">
+                <input type="hidden" name="query" value="@ViewBag.Query" />
+                <input type="hidden" name="category" value="@ViewBag.Category" />
+
+                <label for="sortOrder" class="me-2 text-muted small text-uppercase fw-bold">Sortera:</label>
+                <select name="sortOrder" id="sortOrder" class="form-select form-select-sm border-0 bg-light shadow-sm w-auto" onchange="this.form.submit()">
+                    <option value="">Namn (A-Ö)</option>
+                    <option value="newest" selected="@(ViewBag.CurrentSort == "newest")">Nyheter</option>
+                    <option value="price_asc" selected="@(ViewBag.CurrentSort == "price_asc")">Pris: Lågt till högt</option>
+                    <option value="price_desc" selected="@(ViewBag.CurrentSort == "price_desc")">Pris: Högt till lågt</option>
+                </select>
+            </form>
+        </div>
+
         <div class="row g-4 mb-6">
             @foreach (var item in Model)
             {
@@ -59,20 +109,15 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll(".product-card").forEach(card => {
-
                 card.addEventListener("click", (e) => {
-                    // Klick på knappar/länkar ska inte navigera till Details
                     if (e.target.closest("a, button")) return;
-
                     const url = card.dataset.url;
                     if (url) window.location.href = url;
                 });
 
                 card.addEventListener("keydown", (e) => {
                     if (e.key === "Enter" || e.key === " ") {
-                        // Inte trigga scroll på Space
                         e.preventDefault();
-
                         const url = card.dataset.url;
                         if (url) window.location.href = url;
                     }

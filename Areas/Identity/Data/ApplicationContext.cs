@@ -15,6 +15,7 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
 
     // ALLA DINA TABELLER - LÄGG TILL FAVORITES!
     public DbSet<Product> Products { get; set; } = default!;
+    public DbSet<Category> Categories { get; set; } = default!;
     public DbSet<Order> Orders { get; set; } = default!;
     public DbSet<OrderItem> OrderItems { get; set; } = default!;
     public DbSet<Favorite> Favorites { get; set; } = default!;  //
@@ -23,6 +24,7 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     public DbSet<ForumThread> ForumThreads { get; set; } = default!;
     public DbSet<Article> Articles { get; set; } = default!;
     public DbSet<UserFollow> UserFollows { get; set; } = default!;
+    public DbSet<Review> Reviews { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

@@ -1,7 +1,7 @@
 ﻿@page
 @model PersonalDataModel
 @{
-    ViewData["Title"] = "Personal Data";
+    ViewData["Title"] = "Personuppgifter";
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
@@ -9,20 +9,20 @@
 
 <div class="row">
     <div class="col-md-8">
-        <p class="font-secondary">Your account contains personal data that you have given us. This page allows you to download or delete that data.</p>
+        <p class="font-secondary">Ditt konto innehåller personuppgifter som du har lämnat till oss. Den här sidan gör det möjligt för dig att ladda ner eller radera dessa uppgifter</p>
         <p>
-            <strong class="font-secondary fw-bold-custom">Deleting this data will permanently remove your account, and this cannot be recovered.</strong>
+            <strong class="font-secondary fw-bold-custom">Om du raderar dessa uppgifter kommer ditt konto att tas bort permanent och kan inte återskapas</strong>
         </p>
         
 
         <div class="d-flex gap-2 pt-2">
 
             <form asp-page="DownloadPersonalData" method="post">
-                <button class="btn btn-primary" type="submit">Download</button>
+                <button class="btn btn-primary" type="submit">Ladda ner</button>
             </form>
 
             <a asp-page="DeletePersonalData" class="btn btn-danger">
-                Delete
+                Radera
             </a>
 
         </div>
