@@ -1,51 +1,52 @@
 ﻿using System.IO;
+using System.Security.Claims;
 using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 
 namespace CustomUserManagement.Controllers
 {
     public class ProductsController : Controller
     {
         private readonly ApplicationContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public ProductsController(ApplicationContext context)
+        public ProductsController(ApplicationContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         public async Task<IActionResult> Index()
         {
-            var query = _context.Products
-            .Include(p => p.Category)
-            .Where(p => p.IsActive)
-            .AsQueryable();
+            return await Search(null, null, null, 1);
+        }
 
-        // ✅ SÖK & SORTERING - Choice B (Endast rubrik/kategori)
         [HttpGet]
         public async Task<IActionResult> Search(string? query, string? category, string? sortOrder, int page = 1)
         {
-            var baseQuery = _context.Products.Where(p => p.IsActive).AsQueryable();
+            var baseQuery = _context.Products
+                .Include(p => p.Category)
+                .Where(p => p.IsActive)
+                .AsQueryable();
 
-            // 1. Sökning (Namn och Kategori)
             if (!string.IsNullOrWhiteSpace(query))
             {
                 baseQuery = baseQuery.Where(p =>
                     (p.Name != null && p.Name.Contains(query)) ||
-                    (p.Category != null && p.Category.Contains(query)));
+                    (p.Category != null && p.Category.Name.Contains(query)));
             }
 
-            // 2. Kategori-filter
             if (!string.IsNullOrEmpty(category))
             {
-                query = query.Where(p => p.Category != null && p.Category.Name == category);
+                baseQuery = baseQuery.Where(p =>
+                    p.Category != null && p.Category.Name == category);
             }
 
-            // 3. Sortering
             baseQuery = sortOrder switch
             {
                 "price_asc" => baseQuery.OrderBy(p => p.Price),
@@ -54,14 +55,13 @@ namespace CustomUserManagement.Controllers
                 _ => baseQuery.OrderBy(p => p.Name)
             };
 
-            // 4. Paginering
             var totalItems = await baseQuery.CountAsync();
+
             var products = await baseQuery
                 .Skip((page - 1) * 12)
                 .Take(12)
                 .ToListAsync();
 
-            // 5. Favorit-logik
             if (User.Identity?.IsAuthenticated == true)
             {
                 var user = await _userManager.GetUserAsync(User);
@@ -79,7 +79,6 @@ namespace CustomUserManagement.Controllers
                 }
             }
 
-            // 6. ViewBag data
             ViewBag.Query = query ?? "";
             ViewBag.Category = category;
             ViewBag.CurrentSort = sortOrder;
@@ -88,20 +87,20 @@ namespace CustomUserManagement.Controllers
             ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / 12);
             ViewBag.SelectedCategory = category;
             ViewBag.Categories = await _context.Categories.OrderBy(c => c.Name).ToListAsync();
-            return View(products);
-        }
 
             return View("Index", products);
         }
 
-        // ✅ PRODUKTDETALJER
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
-            var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == id && p.IsActive);
+
+            var product = await _context.Products
+                .Include(p => p.Category)
+                .FirstOrDefaultAsync(p => p.Id == id && p.IsActive);
+
             if (product == null) return NotFound();
 
-            // === KOMMENTARSFUNKTION (tillagd av Yordanos) ===
             var comments = await _context.Comments
                 .Where(c => c.ProductId == id && c.ParentCommentId == null)
                 .Include(c => c.User)
@@ -109,17 +108,17 @@ namespace CustomUserManagement.Controllers
                     .ThenInclude(r => r.User)
                 .OrderByDescending(c => c.CreatedAt)
                 .ToListAsync();
-            ViewBag.Comments = comments;
-            // === SLUT KOMMENTARSFUNKTION (Yordanos) ===
 
-            // === RECENSIONSFUNKTION ===
+            ViewBag.Comments = comments;
+
             var reviews = await _context.Reviews
                 .Where(r => r.ProductId == id)
                 .Include(r => r.User)
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
+
             ViewBag.Reviews = reviews;
-            // === SLUT RECENSIONSFUNKTION ===
+
             if (User.Identity?.IsAuthenticated == true)
             {
                 var user = await _userManager.GetUserAsync(User);
@@ -127,6 +126,7 @@ namespace CustomUserManagement.Controllers
                 {
                     var isFavorite = await _context.Favorites
                         .AnyAsync(f => f.UserId == user.Id && f.ProductId == id.Value);
+
                     ViewBag.IsFavorite = isFavorite;
                 }
             }
@@ -134,7 +134,6 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
-        // ✅ ADMIN: SKAPA
         [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
@@ -157,12 +156,14 @@ namespace CustomUserManagement.Controllers
                     if (!allowedExtensions.Contains(extension))
                     {
                         ModelState.AddModelError("ImageFile", "Endast JPG och PNG är tillåtna.");
+                        ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
                         return View(product);
                     }
 
                     if (product.ImageFile.Length > 2 * 1024 * 1024)
                     {
                         ModelState.AddModelError("ImageFile", "Filen får max vara 2 MB.");
+                        ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
                         return View(product);
                     }
 
@@ -190,7 +191,6 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
-        // ✅ ADMIN: REDIGERA
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -228,12 +228,14 @@ namespace CustomUserManagement.Controllers
                         if (!allowedExtensions.Contains(extension))
                         {
                             ModelState.AddModelError("ImageFile", "Endast JPG och PNG är tillåtna.");
+                            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
                             return View(product);
                         }
 
                         if (product.ImageFile.Length > 2 * 1024 * 1024)
                         {
                             ModelState.AddModelError("ImageFile", "Filen får max vara 2 MB.");
+                            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
                             return View(product);
                         }
 
@@ -272,7 +274,6 @@ namespace CustomUserManagement.Controllers
             return View(product);
         }
 
-        // ✅ ADMIN: RADERA
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -291,14 +292,13 @@ namespace CustomUserManagement.Controllers
         {
             var product = await _context.Products.FindAsync(id);
             if (product != null) _context.Products.Remove(product);
+
             await _context.SaveChangesAsync();
             TempData["success"] = "Produkt raderad!";
             return RedirectToAction(nameof(Index));
         }
 
         private bool ProductExists(int id) => _context.Products.Any(e => e.Id == id);
-
-        // === KOMMENTARSFUNKTION: AddComment, EditComment och DeleteComment (tillagd av Yordanos) ===
 
         [Authorize]
         [HttpPost]
@@ -328,8 +328,7 @@ namespace CustomUserManagement.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var comment = await _context.Comments
-                .FirstOrDefaultAsync(c => c.Id == commentId);
+            var comment = await _context.Comments.FirstOrDefaultAsync(c => c.Id == commentId);
 
             if (comment == null) return NotFound();
             if (comment.UserId != userId) return Forbid();
@@ -360,10 +359,6 @@ namespace CustomUserManagement.Controllers
 
             return RedirectToAction(nameof(Details), new { id = productId });
         }
-
-        // === SLUT KOMMENTARSFUNKTION (Yordanos) ===
-
-        // === RECENSIONSFUNKTION ===
 
         [Authorize]
         [HttpPost]
@@ -402,8 +397,7 @@ namespace CustomUserManagement.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var review = await _context.Reviews
-                .FirstOrDefaultAsync(r => r.Id == reviewId);
+            var review = await _context.Reviews.FirstOrDefaultAsync(r => r.Id == reviewId);
 
             if (review == null) return NotFound();
             if (review.UserId != userId) return Forbid();
@@ -422,8 +416,7 @@ namespace CustomUserManagement.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var review = await _context.Reviews
-                .FirstOrDefaultAsync(r => r.Id == reviewId);
+            var review = await _context.Reviews.FirstOrDefaultAsync(r => r.Id == reviewId);
 
             if (review == null) return NotFound();
             if (review.UserId != userId) return Forbid();
@@ -433,7 +426,5 @@ namespace CustomUserManagement.Controllers
 
             return RedirectToAction(nameof(Details), new { id = productId });
         }
-
-        // === SLUT RECENSIONSFUNKTION ===
     }
 }
