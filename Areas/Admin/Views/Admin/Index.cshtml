@@ -1,44 +1,59 @@
 ﻿@model CustomUserManagement.Areas.Admin.Models.AdminDashboardViewModel
 
 @{
-    ViewData["Title"] = "Admin Dashboard";
+    ViewData["Title"] = "Nyckeltal";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<link rel="stylesheet" href="~/css/account.css" asp-append-version="true">
 
-<link rel="stylesheet" href="~/css/account.css">
+<div class="container mt-4 mb-2 mb-lg-5">
 
-<div class="container account-wrapper">
-
-    <div class="mb-4">
-        <h1 class="account-title">Välkommen!</h1>
-        <h2>Översikt</h2>
+    <div class="mb-4 mt-4">
+        <h1 class="h2">Välkommen!</h1>
     </div>
 
-    <div class="row">
+    <div class="row mt-2 mt-md-5">
 
         <div class="col-md-4">
-            <div class="account-sidebar">
+            <div class="account-sidebar bg-primary p-5 p-md-4 text-black">
+            <h2 class="h4 text-uppercase">Översikt</h2>
+            <hr class="border-dark">
                     <ul>
-                        <li><a href="/Admin/Admin/Index">Översikt</a></li>
+                        <li><a href="/Admin/Admin">Nyckeltal</a></li>
                         <li><a href="/Admin/Admin/Orders">Orderhistorik</a></li>
                         <li><a href="/Admin/Admin/Users">Kunder</a></li>
-                        <li><a href="#">Kampanjer</a></li>
                         <li><a href="#">Produktkatalog</a></li>
-                        <li><a href="#">Rapporter</a></li>
                         <li><a href="#">Inställningar</a></li>
                     </ul>
             </div>
         </div>
 
-        <div class="col-md-8">
-            <div class="account-content">
-                    <p><strong>Totala kunder:</strong> @Model.TotalUsers</p>
-                    <p><strong>Totala ordrar:</strong> @Model.TotalOrders</p>
-                    <p><strong>Omsättning:</strong> @Model.TotalRevenue kr</p>
 
-                    <hr />
+        <div class="col-md-8 mt-5 mt-md-0">
+            <div class="container">
+                <h2 class="h4 mb-4">@ViewData["Title"]</h2>
+                <div class="account-content">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                            <th>Totala kunder</th>
+                            <th>Totala ordrar</th>
+                            <th>Omsättning</th>
+                            </tr>
+                        </thead>
 
+                        <tbody>
+                            <tr>
+                            <td>@Model.TotalUsers</td>
+                            <td>@Model.TotalOrders</td>
+                            <td>@Model.TotalRevenue kr</td>
+                            </tr>
+                        </tbody>
+
+                        </table>
+
+                </div>
             </div>
         </div>
      </div>
