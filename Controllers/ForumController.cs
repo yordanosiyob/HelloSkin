@@ -11,16 +11,31 @@ namespace CustomUserManagement.Controllers
     {
         private readonly ApplicationContext _context;
 
+        public static readonly List<string> Kategorier = new()
+        {
+            "Hudvårdsrutiner",
+            "Produkttips",
+            "Hudproblem & råd",
+            "Nyheter & trender",
+            "Allmänt"
+        };
+
         public ForumController(ApplicationContext context)
         {
             _context = context;
         }
 
         // GET: /Forum
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? kategori)
         {
-            var threads = await _context.ForumThreads
+            var query = _context.ForumThreads
                 .Include(t => t.User)
+                .AsQueryable();
+
+            if (!string.IsNullOrEmpty(kategori))
+                query = query.Where(t => t.Category == kategori);
+
+            var threads = await query
                 .Select(t => new
                 {
                     t.Id,
@@ -28,28 +43,37 @@ namespace CustomUserManagement.Controllers
                     t.Content,
                     t.CreatedAt,
                     t.UserId,
+                    t.Category,
                     UserName = t.User!.UserName,
                     CommentCount = _context.ForumComments.Count(c => c.ThreadId == t.Id)
                 })
                 .OrderByDescending(t => t.CreatedAt)
                 .ToListAsync();
 
+            ViewBag.Kategorier = Kategorier;
+            ViewBag.ValdKategori = kategori;
+
             return View(threads);
         }
 
         // GET: /Forum/Create
         [Authorize]
-        public IActionResult Create() => View();
+        public IActionResult Create()
+        {
+            ViewBag.Kategorier = Kategorier;
+            return View();
+        }
 
         // POST: /Forum/Create
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(string title, string content)
+        public async Task<IActionResult> Create(string title, string content, string category)
         {
             if (string.IsNullOrEmpty(title) || string.IsNullOrEmpty(content))
             {
                 ModelState.AddModelError("", "Fyll i både titel och innehåll.");
+                ViewBag.Kategorier = Kategorier;
                 return View();
             }
 
@@ -59,6 +83,7 @@ namespace CustomUserManagement.Controllers
             {
                 Title = title,
                 Content = content,
+                Category = string.IsNullOrEmpty(category) ? "Allmänt" : category,
                 UserId = userId!
             };
 
@@ -164,6 +189,7 @@ namespace CustomUserManagement.Controllers
             if (thread == null) return NotFound();
             if (thread.UserId != userId) return Forbid();
 
+            ViewBag.Kategorier = Kategorier;
             return View(thread);
         }
 
@@ -171,7 +197,7 @@ namespace CustomUserManagement.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, string title, string content)
+        public async Task<IActionResult> Edit(int id, string title, string content, string category)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var thread = await _context.ForumThreads.FindAsync(id);
@@ -181,6 +207,7 @@ namespace CustomUserManagement.Controllers
 
             thread.Title = title;
             thread.Content = content;
+            thread.Category = string.IsNullOrEmpty(category) ? "Allmänt" : category;
 
             await _context.SaveChangesAsync();
 
