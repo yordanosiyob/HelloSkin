@@ -19,6 +19,11 @@ namespace CustomUserManagement.Models
 
         public string? ImageUrl { get; set; }
 
+        [NotMapped]
+        public IFormFile? ImageFile { get; set; }
+
+        [Required]
+        public string Category { get; set; } = string.Empty;
         public int? CategoryId { get; set; }
 
         public Category? Category { get; set; }

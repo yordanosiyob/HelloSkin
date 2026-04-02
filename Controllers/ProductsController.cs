@@ -1,4 +1,5 @@
-﻿using CustomUserManagement.Areas.Identity.Data;
+﻿using System.IO;
+using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -148,6 +149,37 @@ namespace CustomUserManagement.Controllers
         {
             if (ModelState.IsValid)
             {
+                if (product.ImageFile != null)
+                {
+                    var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+                    var extension = Path.GetExtension(product.ImageFile.FileName).ToLower();
+
+                    if (!allowedExtensions.Contains(extension))
+                    {
+                        ModelState.AddModelError("ImageFile", "Endast JPG och PNG är tillåtna.");
+                        return View(product);
+                    }
+
+                    if (product.ImageFile.Length > 2 * 1024 * 1024)
+                    {
+                        ModelState.AddModelError("ImageFile", "Filen får max vara 2 MB.");
+                        return View(product);
+                    }
+
+                    string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
+                    Directory.CreateDirectory(uploadsFolder);
+
+                    string fileName = Guid.NewGuid().ToString() + extension;
+                    string filePath = Path.Combine(uploadsFolder, fileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await product.ImageFile.CopyToAsync(stream);
+                    }
+
+                    product.ImageUrl = "/images/" + fileName;
+                }
+
                 _context.Add(product);
                 await _context.SaveChangesAsync();
                 TempData["success"] = "Produkt skapad!";
@@ -180,8 +212,49 @@ namespace CustomUserManagement.Controllers
 
             if (ModelState.IsValid)
             {
+                var existingProduct = await _context.Products
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(p => p.Id == id);
+
+                if (existingProduct == null) return NotFound();
+
                 try
                 {
+                    if (product.ImageFile != null)
+                    {
+                        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+                        var extension = Path.GetExtension(product.ImageFile.FileName).ToLower();
+
+                        if (!allowedExtensions.Contains(extension))
+                        {
+                            ModelState.AddModelError("ImageFile", "Endast JPG och PNG är tillåtna.");
+                            return View(product);
+                        }
+
+                        if (product.ImageFile.Length > 2 * 1024 * 1024)
+                        {
+                            ModelState.AddModelError("ImageFile", "Filen får max vara 2 MB.");
+                            return View(product);
+                        }
+
+                        string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
+                        Directory.CreateDirectory(uploadsFolder);
+
+                        string fileName = Guid.NewGuid().ToString() + extension;
+                        string filePath = Path.Combine(uploadsFolder, fileName);
+
+                        using (var stream = new FileStream(filePath, FileMode.Create))
+                        {
+                            await product.ImageFile.CopyToAsync(stream);
+                        }
+
+                        product.ImageUrl = "/images/" + fileName;
+                    }
+                    else
+                    {
+                        product.ImageUrl = existingProduct.ImageUrl;
+                    }
+
                     _context.Update(product);
                     await _context.SaveChangesAsync();
                     TempData["success"] = "Produkt uppdaterad!";
@@ -204,8 +277,10 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
+
             var product = await _context.Products.FirstOrDefaultAsync(m => m.Id == id);
             if (product == null) return NotFound();
+
             return View(product);
         }
 
