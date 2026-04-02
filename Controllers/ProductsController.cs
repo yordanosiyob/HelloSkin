@@ -1,8 +1,10 @@
-﻿using CustomUserManagement.Areas.Identity.Data;
+﻿using System.IO;
+using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Security.Claims;
 
 namespace CustomUserManagement.Controllers
@@ -18,18 +20,10 @@ namespace CustomUserManagement.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var products = await _context.Products
-                .Where(p => p.IsActive)
-                .OrderBy(p => p.Name)
-                .ToListAsync();
-            return View(products);
-        }
-
-        // ✅ PUBLIK för KUNDER - Index anropar Search
-        public async Task<IActionResult> Index(string? category)
-        {
-            return await Search(category: category, query: null, sortOrder: null);
-        }
+            var query = _context.Products
+            .Include(p => p.Category)
+            .Where(p => p.IsActive)
+            .AsQueryable();
 
         // ✅ SÖK & SORTERING - Choice B (Endast rubrik/kategori)
         [HttpGet]
@@ -48,7 +42,7 @@ namespace CustomUserManagement.Controllers
             // 2. Kategori-filter
             if (!string.IsNullOrEmpty(category))
             {
-                baseQuery = baseQuery.Where(p => p.Category == category);
+                query = query.Where(p => p.Category != null && p.Category.Name == category);
             }
 
             // 3. Sortering
@@ -93,6 +87,9 @@ namespace CustomUserManagement.Controllers
             ViewBag.TotalResults = totalItems;
             ViewBag.TotalPages = (int)Math.Ceiling((double)totalItems / 12);
             ViewBag.SelectedCategory = category;
+            ViewBag.Categories = await _context.Categories.OrderBy(c => c.Name).ToListAsync();
+            return View(products);
+        }
 
             return View("Index", products);
         }
@@ -139,20 +136,57 @@ namespace CustomUserManagement.Controllers
 
         // ✅ ADMIN: SKAPA
         [Authorize(Roles = "Admin")]
-        public IActionResult Create() => View();
+        public IActionResult Create()
+        {
+            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name");
+            return View();
+        }
 
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Description,Price,Stock,ImageUrl,IsActive")] Product product)
+        public async Task<IActionResult> Create([Bind("Id,Name,Description,Price,Stock,ImageUrl,CategoryId,IsActive")] Product product)
         {
             if (ModelState.IsValid)
             {
+                if (product.ImageFile != null)
+                {
+                    var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+                    var extension = Path.GetExtension(product.ImageFile.FileName).ToLower();
+
+                    if (!allowedExtensions.Contains(extension))
+                    {
+                        ModelState.AddModelError("ImageFile", "Endast JPG och PNG är tillåtna.");
+                        return View(product);
+                    }
+
+                    if (product.ImageFile.Length > 2 * 1024 * 1024)
+                    {
+                        ModelState.AddModelError("ImageFile", "Filen får max vara 2 MB.");
+                        return View(product);
+                    }
+
+                    string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
+                    Directory.CreateDirectory(uploadsFolder);
+
+                    string fileName = Guid.NewGuid().ToString() + extension;
+                    string filePath = Path.Combine(uploadsFolder, fileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await product.ImageFile.CopyToAsync(stream);
+                    }
+
+                    product.ImageUrl = "/images/" + fileName;
+                }
+
                 _context.Add(product);
                 await _context.SaveChangesAsync();
                 TempData["success"] = "Produkt skapad!";
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
@@ -161,21 +195,66 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
+
             var product = await _context.Products.FindAsync(id);
             if (product == null) return NotFound();
+
+            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,Stock,ImageUrl,IsActive")] Product product)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Description,Price,Stock,ImageUrl,CategoryId,IsActive")] Product product)
         {
             if (id != product.Id) return NotFound();
+
             if (ModelState.IsValid)
             {
+                var existingProduct = await _context.Products
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(p => p.Id == id);
+
+                if (existingProduct == null) return NotFound();
+
                 try
                 {
+                    if (product.ImageFile != null)
+                    {
+                        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+                        var extension = Path.GetExtension(product.ImageFile.FileName).ToLower();
+
+                        if (!allowedExtensions.Contains(extension))
+                        {
+                            ModelState.AddModelError("ImageFile", "Endast JPG och PNG är tillåtna.");
+                            return View(product);
+                        }
+
+                        if (product.ImageFile.Length > 2 * 1024 * 1024)
+                        {
+                            ModelState.AddModelError("ImageFile", "Filen får max vara 2 MB.");
+                            return View(product);
+                        }
+
+                        string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
+                        Directory.CreateDirectory(uploadsFolder);
+
+                        string fileName = Guid.NewGuid().ToString() + extension;
+                        string filePath = Path.Combine(uploadsFolder, fileName);
+
+                        using (var stream = new FileStream(filePath, FileMode.Create))
+                        {
+                            await product.ImageFile.CopyToAsync(stream);
+                        }
+
+                        product.ImageUrl = "/images/" + fileName;
+                    }
+                    else
+                    {
+                        product.ImageUrl = existingProduct.ImageUrl;
+                    }
+
                     _context.Update(product);
                     await _context.SaveChangesAsync();
                     TempData["success"] = "Produkt uppdaterad!";
@@ -185,8 +264,11 @@ namespace CustomUserManagement.Controllers
                     if (!ProductExists(product.Id)) return NotFound();
                     throw;
                 }
+
                 return RedirectToAction(nameof(Index));
             }
+
+            ViewBag.CategoryId = new SelectList(_context.Categories.OrderBy(c => c.Name), "Id", "Name", product.CategoryId);
             return View(product);
         }
 
@@ -195,8 +277,10 @@ namespace CustomUserManagement.Controllers
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
+
             var product = await _context.Products.FirstOrDefaultAsync(m => m.Id == id);
             if (product == null) return NotFound();
+
             return View(product);
         }
 

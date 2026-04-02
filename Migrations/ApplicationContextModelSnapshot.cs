@@ -153,6 +153,23 @@ namespace CustomUserManagement.Migrations
                     b.ToTable("Articles", "CstUserMngt");
                 });
 
+            modelBuilder.Entity("CustomUserManagement.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories", "CstUserMngt");
+                });
+
             modelBuilder.Entity("CustomUserManagement.Models.Comment", b =>
                 {
                     b.Property<int>("Id")
@@ -366,9 +383,8 @@ namespace CustomUserManagement.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
@@ -391,6 +407,8 @@ namespace CustomUserManagement.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Products", "CstUserMngt");
                 });
@@ -687,6 +705,15 @@ namespace CustomUserManagement.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("CustomUserManagement.Models.Product", b =>
+                {
+                    b.HasOne("CustomUserManagement.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
             modelBuilder.Entity("CustomUserManagement.Models.Review", b =>
                 {
                     b.HasOne("CustomUserManagement.Models.Product", "Product")
