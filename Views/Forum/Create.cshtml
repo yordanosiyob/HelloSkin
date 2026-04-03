@@ -1,5 +1,6 @@
 @{
     ViewData["Title"] = "Skapa ny tråd";
+    var kategorier = ViewBag.Kategorier as List<string>;
 }
 
 <div class="container mt-4">
@@ -13,6 +14,18 @@
             <form method="post">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="mb-3">
+                    <label class="form-label">Kategori</label>
+                    <select name="category" class="form-select">
+                        @if (kategorier != null)
+                        {
+                            @foreach (var kat in kategorier)
+                            {
+                                <option value="@kat">@kat</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
                     <label class="form-label">Titel</label>
                     <input type="text" name="title" class="form-control" placeholder="Skriv en titel..." />
                 </div>
@@ -20,7 +33,10 @@
                     <label class="form-label">Innehåll</label>
                     <textarea name="content" class="form-control" rows="6" placeholder="Skriv ditt inlägg..."></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Publicera tråd</button>
+                <div class="d-flex gap-2">
+                    <button type="submit" name="publish" value="false" class="btn btn-secondary">Spara utkast</button>
+                    <button type="submit" name="publish" value="true" class="btn btn-primary">Publicera tråd</button>
+                </div>
             </form>
         </div>
     </div>
