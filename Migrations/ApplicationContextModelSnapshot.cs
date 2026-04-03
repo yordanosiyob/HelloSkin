@@ -814,7 +814,10 @@ namespace CustomUserManagement.Migrations
                             b.Navigation("OrderItems");
                         });
 #pragma warning restore 612, 618
-                });
+              });
         }
     }
 }
+
+
+
