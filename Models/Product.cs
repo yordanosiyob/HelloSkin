@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Http;
 
 namespace CustomUserManagement.Models
 {
@@ -22,10 +23,9 @@ namespace CustomUserManagement.Models
         [NotMapped]
         public IFormFile? ImageFile { get; set; }
 
-        [Required]
-        public string Category { get; set; } = string.Empty;
-        public int? CategoryId { get; set; }
+        public int CategoryId { get; set; }
 
+        [ForeignKey(nameof(CategoryId))]
         public Category? Category { get; set; }
 
         public bool IsActive { get; set; } = true;
