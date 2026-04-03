@@ -1,4 +1,4 @@
-ï»¿@using CustomUserManagement.Areas.Identity.Data
+@using CustomUserManagement.Areas.Identity.Data
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<ApplicationUser> SignInManager
 
@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Hello Skin</title>
 
-    <meta name="description" content="@(ViewData["MetaDescription"] as string ?? "Hello Skin erbjuder effektiv hudvÃ¥rd online.")" />
+    <meta name="description" content="@(ViewData["MetaDescription"] as string ?? "Hello Skin erbjuder effektiv hudvård online.")" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,19 +42,17 @@
                         <li class="nav-item"><a class="nav-link text-black" asp-controller="Home" asp-action="OmOss">Om oss</a></li>
                         <li class="nav-item"><a class="nav-link text-black" asp-controller="Products" asp-action="Index">Produkter</a></li>
 
-                        @* === YORDANOS LÃ„NKAR === *@
+                        @* === YORDANOS LÄNKAR === *@
                         <li class="nav-item">
                             <a class="nav-link text-black" asp-area="" asp-controller="Forum" asp-action="Index">Forum</a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link text-black" asp-area="" asp-controller="Articles" asp-action="Index">Artiklar</a>
-                        </li>
+                        
 
                         <li class="nav-item">
-                            <a class="nav-link text-black" asp-area="" asp-controller="Follow" asp-action="Index">FÃ¶lj</a>
+                            <a class="nav-link text-black" asp-area="" asp-controller="Follow" asp-action="Index">Följ</a>
                         </li>
-                        @* === SLUT YORDANOS LÃ„NKAR === *@
+                        @* === SLUT YORDANOS LÄNKAR === *@
 
                         @if (User.IsInRole("Admin"))
                         {
@@ -108,12 +106,12 @@
                     <h4>Information</h4>
                     <ul class="list-unstyled">
                         <li><a class="text-decoration-none text-dark" asp-action="OmOss">Om oss</a></li>
-                        <li>KÃ¶pvillkor</li>
+                        <li>Köpvillkor</li>
                         <li>FAQ</li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <h4>FÃ¶lj oss</h4>
+                    <h4>Följ oss</h4>
                     <ul class="list-unstyled">
                         <li><i class="bi bi-instagram"></i> Instagram</li>
                         <li><i class="bi bi-facebook"></i> Facebook</li>
@@ -135,7 +133,7 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     <script>
-        // SÃ¶k-logik och Cart-uppdatering
+        // Sök-logik och Cart-uppdatering
         document.addEventListener('DOMContentLoaded', function () {
             const wrapper = document.getElementById('searchWrapper');
             const openBtn = document.getElementById('searchOpenBtn');
@@ -187,3 +185,4 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
