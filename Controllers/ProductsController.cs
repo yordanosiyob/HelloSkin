@@ -2,7 +2,6 @@
 
 using System.Security.Claims;
 
-using System.Security.Claims;
 using CustomUserManagement.Areas.Identity.Data;
 
 using CustomUserManagement.Models;
