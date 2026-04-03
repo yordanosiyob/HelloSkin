@@ -25,9 +25,7 @@ namespace CustomUserManagement.Controllers
     {
 
         private readonly ApplicationContext _context;
-        private readonly UserManager<ApplicationUser> _userManager;
-
-        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly UserManager<ApplicationUser> _userManager;        
  
         public ProductsController(ApplicationContext context, UserManager<ApplicationUser> userManager)
 
