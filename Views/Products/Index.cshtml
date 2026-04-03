@@ -87,7 +87,7 @@
                 <input type="hidden" name="category" value="@ViewBag.Category" />
 
                 <label for="sortOrder" class="me-2 text-muted small text-uppercase fw-bold">Sortera:</label>
-                <select name="sortOrder" id="sortOrder" class="form-select form-select-sm border-0 bg-light shadow-sm w-auto" onchange="this.form.submit()">
+                <select name="sortOrder" id="sortOrder" class="form-select form-select-sm border-0 bg-light w-auto" onchange="this.form.submit()">
                     <option value="">Namn (A-Ö)</option>
                     <option value="newest" selected="@(ViewBag.CurrentSort == "newest")">Nyheter</option>
                     <option value="price_asc" selected="@(ViewBag.CurrentSort == "price_asc")">Pris: Lågt till högt</option>
