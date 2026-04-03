@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Http;
 
 using Microsoft.AspNetCore.Http;
 
@@ -35,7 +36,6 @@ namespace CustomUserManagement.Models
         public int CategoryId { get; set; }
 
         [ForeignKey(nameof(CategoryId))]
-
         public Category? Category { get; set; }
 
         public bool IsActive { get; set; } = true;

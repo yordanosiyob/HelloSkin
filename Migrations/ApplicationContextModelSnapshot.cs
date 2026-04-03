@@ -273,9 +273,13 @@ namespace CustomUserManagement.Migrations
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                b.Property<string>("Content")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("datetime2");
@@ -709,8 +713,8 @@ namespace CustomUserManagement.Migrations
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.Navigation("Category");
-                modelBuilder.Entity("CustomUserManagement.Models.Review", b =>
+                    b.Navigation("Category");
+            modelBuilder.Entity("CustomUserManagement.Models.Review", b =>
                 {
                     b.HasOne("CustomUserManagement.Models.Product", "Product")
                         .WithMany()
@@ -718,18 +722,18 @@ namespace CustomUserManagement.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                            b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "User")
+                                .WithMany()
+                                .HasForeignKey("UserId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
 
-                    b.Navigation("Product");
+                            b.Navigation("Product");
 
-                    b.Navigation("User");
-                });
+                            b.Navigation("User");
+                        });
 
-                modelBuilder.Entity("CustomUserManagement.Models.UserFollow", b =>
+            modelBuilder.Entity("CustomUserManagement.Models.UserFollow", b =>
                 {
                     b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "Follower")
                         .WithMany()
@@ -737,18 +741,18 @@ namespace CustomUserManagement.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "Following")
-                        .WithMany()
-                        .HasForeignKey("FollowingId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                            b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", "Following")
+                                .WithMany()
+                                .HasForeignKey("FollowingId")
+                                .OnDelete(DeleteBehavior.NoAction)
+                                .IsRequired();
 
-                    b.Navigation("Follower");
+                            b.Navigation("Follower");
 
-                    b.Navigation("Following");
-                });
+                            b.Navigation("Following");
+                        });
 
-                modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
                         .WithMany()
@@ -757,7 +761,7 @@ namespace CustomUserManagement.Migrations
                         .IsRequired();
                 });
 
-                modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
                     b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", null)
                         .WithMany()
@@ -766,7 +770,7 @@ namespace CustomUserManagement.Migrations
                         .IsRequired();
                 });
 
-                modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", null)
                         .WithMany()
@@ -775,7 +779,7 @@ namespace CustomUserManagement.Migrations
                         .IsRequired();
                 });
 
-                modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
                         .WithMany()
@@ -783,14 +787,14 @@ namespace CustomUserManagement.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
+                            b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", null)
+                                .WithMany()
+                                .HasForeignKey("UserId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+                        });
 
-                modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
                     b.HasOne("CustomUserManagement.Areas.Identity.Data.ApplicationUser", null)
                         .WithMany()
@@ -799,22 +803,21 @@ namespace CustomUserManagement.Migrations
                         .IsRequired();
                 });
 
-                modelBuilder.Entity("CustomUserManagement.Models.Comment", b =>
+            modelBuilder.Entity("CustomUserManagement.Models.Comment", b =>
                 {
                     b.Navigation("Replies");
                 });
 
-                modelBuilder.Entity("CustomUserManagement.Models.ForumComment", b =>
+            modelBuilder.Entity("CustomUserManagement.Models.ForumComment", b =>
                 {
                     b.Navigation("Replies");
                 });
 
-                modelBuilder.Entity("CustomUserManagement.Models.Order", b =>
+            modelBuilder.Entity("CustomUserManagement.Models.Order", b =>
                 {
                     b.Navigation("OrderItems");
                 });
 #pragma warning restore 612, 618
-            });
         }
     }
 }
