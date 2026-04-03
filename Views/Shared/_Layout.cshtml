@@ -101,33 +101,65 @@
 
     <partial name="_CookieConsentPartial" />
 
-    <footer class="footer-section py-5 mt-5">
-        <div class="container">
-            <div class="row g-4 text-center text-lg-start">
-                <div class="col-6 col-lg-3">
-                    <h4>Information</h4>
-                    <ul class="list-unstyled">
-                        <li><a class="text-decoration-none text-dark" asp-action="OmOss">Om oss</a></li>
-                        <li>Köpvillkor</li>
-                        <li>FAQ</li>
-                    </ul>
-                </div>
-                <div class="col-6 col-lg-3">
-                    <h4>Följ oss</h4>
-                    <ul class="list-unstyled">
-                        <li><i class="bi bi-instagram"></i> Instagram</li>
-                        <li><i class="bi bi-facebook"></i> Facebook</li>
-                    </ul>
-                </div>
-                <div class="col-12 col-lg-6">
-                    <h4>Nyhetsbrev</h4>
-                    <form class="d-flex gap-2">
-                        <input type="email" class="form-control rounded-0" placeholder="Din e-post" required />
-                        <button type="submit" class="footer-btn">PRENUMERERA</button>
-                    </form>
-                </div>
+    <footer class="footer-section">
+
+        <div class="row g-4">
+
+            <div class="col-6 col-lg-3 offset-lg-1 footer-col">
+                <h4>Information</h4>
+                <ul>
+                    <li><a class="nav-link text-black p-0" asp-controller="Home" asp-area="" asp-action="OmOss">Om oss</a></li>
+                    <li>Köpvillkor</li>
+                    <li>Kundtjänst</li>
+                    <li>FAQ</li>
+                </ul>
             </div>
+
+            <div class="col-6 col-lg-2 footer-col">
+                <h4>Följ oss</h4>
+                <ul class="footer-social">
+                    <li><i class="bi bi-instagram"></i> Instagram</li>
+                    <li><i class="bi bi-facebook"></i> Facebook</li>
+                    <li><i class="bi bi-tiktok"></i> TikTok</li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2 footer-col">
+                <h4>Populära kategorier</h4>
+                <ul>
+                    <li>Nyheter</li>
+                    <li>Bästsäljare</li>
+                    <li>Toner</li>
+                    <li>Serum</li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-lg-3 footer-col">
+                <h4>Få vårt nyhetsbrev</h4>
+                <p>Fyll i din e-post nedan för att ta del av nyheter och erbjudanden.</p>
+
+                <form>
+                    <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="Din e-post" class="footer-input" aria-label="Din e-post för nyhetsbrev" required />
+                    <button type="submit" class="footer-btn">PRENUMERERA</button>
+                </form>
+
+            </div>
+
         </div>
+
+        <div class="row">
+
+            <div class="col d-flex justify-content-center mt-4">
+
+                <img src="/images/logotype_large.png"
+                     class="img-fluid"
+                     alt="Hello Skin logotyp"
+                     style="max-height:100px">
+
+            </div>
+
+        </div>
+
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
