@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Http;
- 
+
 namespace CustomUserManagement.Models
 {
     public class Product
@@ -22,9 +22,9 @@ namespace CustomUserManagement.Models
  
         [NotMapped]
         public IFormFile? ImageFile { get; set; }
- 
+
         public int CategoryId { get; set; }
- 
+
         [ForeignKey(nameof(CategoryId))]
         public Category? Category { get; set; }
  

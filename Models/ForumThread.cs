@@ -13,6 +13,8 @@ namespace CustomUserManagement.Models
         [Required]
         public string Content { get; set; } = string.Empty;
 
+        public string Category { get; set; } = "Allmänt";
+
         public string UserId { get; set; } = string.Empty;
         public ApplicationUser? User { get; set; }
 
