@@ -13,14 +13,12 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     {
     }
 
-    // ALLA DINA TABELLER - LÄGG TILL FAVORITES!
     public DbSet<Product> Products { get; set; } = default!;
     public DbSet<Category> Categories { get; set; } = default!;
     public DbSet<Order> Orders { get; set; } = default!;
     public DbSet<OrderItem> OrderItems { get; set; } = default!;
-    public DbSet<Favorite> Favorites { get; set; } = default!;  //
-    public DbSet<Comment> Comments { get; set; } = default!;  
-    public DbSet<ForumComment> ForumComments { get; set; } = default!; 
+    public DbSet<Favorite> Favorites { get; set; } = default!;
+    public DbSet<ForumComment> ForumComments { get; set; } = default!;
     public DbSet<ForumThread> ForumThreads { get; set; } = default!;
     public DbSet<Article> Articles { get; set; } = default!;
     public DbSet<UserFollow> UserFollows { get; set; } = default!;
@@ -36,34 +34,7 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
         {
             entity.ToTable("Favorites");
             entity.HasKey(f => f.Id);
-
             entity.HasIndex(f => new { f.UserId, f.ProductId }).IsUnique();
-        });
-
-        builder.Entity<Comment>(entity =>
-        {
-            entity.ToTable("Comments");
-            entity.HasKey(c => c.Id);
-
-            entity.Property(c => c.Content).IsRequired();
-
-            entity.HasIndex(c => c.UserId);
-            entity.HasIndex(c => c.ProductId);
-
-            entity.HasOne(c => c.Product)
-                .WithMany()
-                .HasForeignKey(c => c.ProductId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            entity.HasOne(c => c.User)
-                .WithMany()
-                .HasForeignKey(c => c.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            entity.HasOne(c => c.ParentComment)
-                .WithMany(c => c.Replies)
-                .HasForeignKey(c => c.ParentCommentId)
-                .OnDelete(DeleteBehavior.NoAction);
         });
     }
 
@@ -120,5 +91,3 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
         });
     }
 }
-
-
