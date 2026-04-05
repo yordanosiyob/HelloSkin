@@ -20,7 +20,6 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
     public DbSet<Favorite> Favorites { get; set; } = default!;
     public DbSet<ForumComment> ForumComments { get; set; } = default!;
     public DbSet<ForumThread> ForumThreads { get; set; } = default!;
-    public DbSet<Article> Articles { get; set; } = default!;
     public DbSet<UserFollow> UserFollows { get; set; } = default!;
     public DbSet<Review> Reviews { get; set; } = default!;
 
