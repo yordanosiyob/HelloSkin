@@ -1,0 +1,42 @@
+@model AdminUserDetailsViewModel
+
+@{
+    ViewData["Title"] = "Kunddetaljer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div>
+    <h4>@Model.User.FirstName @Model.User.LastName</h4>
+    <p><strong>Email:</strong> @Model.User.Email</p>
+    <p><strong>Adress:</strong> @Model.User.Address</p>
+    <p><strong>Stad:</strong> @Model.User.City</p>
+</div>
+
+<hr />
+
+<h3>Orderhistorik</h3>
+
+@if (!Model.Orders.Any())
+{
+    <p>Inga ordrar</p>
+}
+else
+{
+    @foreach (var order in Model.Orders)
+    {
+        <div class="card mb-3">
+            <div class="card-header"> Order #@order.Id - @order.OrderDate.ToShortDateString()</div>
+            <div class="card-body">
+                <p><strong>Total:</strong> @order.TotalAmount kr</p>
+
+                <u>@foreach (var item in order.OrderItems)
+                {
+                    <li>
+                        @item.ProductName - @item.Quantity x @item.Price kr
+                    </li>
+                }
+                </u>
+            </div>
+        </div>
+    }
+}
