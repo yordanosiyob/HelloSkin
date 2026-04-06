@@ -11,7 +11,10 @@
         <h2>Hello Skin Community</h2>
         @if (User.Identity!.IsAuthenticated)
         {
-            <a asp-action="Create" class="btn btn-primary">Skapa ny tråd</a>
+            <div class="d-flex gap-2">
+                <a asp-action="Drafts" class="btn btn-outline-secondary">Mina utkast</a>
+                <a asp-action="Create" class="btn btn-primary">Skapa ny tråd</a>
+            </div>
         }
     </div>
 
