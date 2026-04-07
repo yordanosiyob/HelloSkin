@@ -5,16 +5,41 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div>
-    <h4>@Model.User.FirstName @Model.User.LastName</h4>
-    <p><strong>Email:</strong> @Model.User.Email</p>
+<link rel="stylesheet" href="~/css/account.css" asp-append-version="true">
+
+<div class="container mt-4 mb-2 mb-lg-5">
+
+    <div class="mb-4 mt-4">
+        <h1 class="h2">Välkommen!</h1>
+    </div>
+
+    <div class="row mt-2 mt-md-5">
+
+        <div class="col-md-4">
+            <div class="account-sidebar bg-primary p-5 p-md-4 text-black">
+            <h2 class="h4 text-uppercase">Översikt</h2>
+            <hr class="border-dark">
+                    <ul>
+                        <li><a href="/Admin/Admin">Nyckeltal</a></li>
+                        <li><a href="/Admin/Admin/Orders">Orderhistorik</a></li>
+                        <li><a href="/Admin/Admin/Users">Kunder</a></li>
+                        <li><a href="#">Produktkatalog</a></li>
+                    </ul>
+            </div>
+        </div>
+
+<div class="col-md-8">
+    <h2 class="h4 mb-4">@ViewData["Title"]</h2>
+    <div class="account-content">
+
+    <p><strong>Namn:</strong> @Model.User.FirstName @Model.User.LastName</p>
+    <p><strong>E-post:</strong> @Model.User.Email</p>
     <p><strong>Adress:</strong> @Model.User.Address</p>
     <p><strong>Stad:</strong> @Model.User.City</p>
-</div>
 
 <hr />
 
-<h3>Orderhistorik</h3>
+<h2 class="h5 mb-4">Orderhistorik</h2>
 
 @if (!Model.Orders.Any())
 {
@@ -25,7 +50,7 @@ else
     @foreach (var order in Model.Orders)
     {
         <div class="card mb-3">
-            <div class="card-header"> Order #@order.Id - @order.OrderDate.ToShortDateString()</div>
+            <div class="card-header"> Order #@order.Id - @order.OrderDate.ToString("yyyy-MM-dd")</div>
             <div class="card-body">
                 <p><strong>Total:</strong> @order.TotalAmount kr</p>
 
@@ -40,3 +65,6 @@ else
         </div>
     }
 }
+
+</div>
+</div>
