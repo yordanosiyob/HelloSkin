@@ -219,6 +219,13 @@ img {
         background-color: #e7dcff;
     }
 
+  
+.navbar,
+.navbar .nav-link,
+.navbar .navbar-brand,
+.navbar .dropdown-item {
+    font-family: var(--font-primary);
+}
 
 
 
