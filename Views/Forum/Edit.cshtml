@@ -17,7 +17,7 @@
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="mb-3">
                     <label class="form-label">Kategori</label>
-                    <select name="category" class="form-select">
+                    <select name="category" class="form-select rounded-0">
                         @if (kategorier != null)
                         {
                             @foreach (var kat in kategorier)
@@ -29,11 +29,11 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Titel</label>
-                    <input type="text" name="title" class="form-control" value="@Model.Title" />
+                    <input type="text" name="title" class="form-control rounded-0" value="@Model.Title" />
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Innehåll</label>
-                    <textarea name="content" class="form-control" rows="6">@Model.Content</textarea>
+                    <textarea name="content" class="form-control rounded-0" rows="6">@Model.Content</textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Spara</button>
             </form>
