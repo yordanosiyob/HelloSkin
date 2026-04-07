@@ -10,10 +10,7 @@
 
             <h1 class="mb-4 bg-primary py-3 ps-3">@ViewData["Title"]</h1>
 
-            <div class="mb-4">
-                <h2 class="h4">Är du säker på att du vill radera denna produkt?</h2>
-                <hr />
-            </div>
+            
 
           
             <div class="row mb-4 align-items-start g-2">
@@ -32,35 +29,36 @@
                 <!-- Info -->
                 <div class="col-12 col-md-7 ps-md-2">
                     <dl class="row mb-0">
-                        <dt class="col-5 mb-2">Namn</dt>
-                        <dd class="col-7 mb-2">@Html.DisplayFor(model => model.Name)</dd>
+                        <dt class="col-5 mb-2 text-end">Namn:</dt>
+                        <dd class="col-7 mb-2 font-secondary">@Html.DisplayFor(model => model.Name)</dd>
 
-                        <dt class="col-5 mb-2">Beskrivning</dt>
-                        <dd class="col-7 mb-2">@Html.DisplayFor(model => model.Description)</dd>
+                        <dt class="col-5 mb-2 text-end">Beskrivning:</dt>
+                        <dd class="col-7 mb-2 font-secondary">@Html.DisplayFor(model => model.Description)</dd>
 
-                        <dt class="col-5 mb-2">Pris</dt>
-                        <dd class="col-7 mb-2">@Html.DisplayFor(model => model.Price)</dd>
+                        <dt class="col-5 mb-2 text-end">Pris:</dt>
+                        <dd class="col-7 mb-2 font-secondary">@Html.DisplayFor(model => model.Price)</dd>
 
-                        <dt class="col-5 mb-2">Lagerstatus</dt>
-                        <dd class="col-7 mb-2">@Html.DisplayFor(model => model.Stock)</dd>
+                        <dt class="col-5 mb-2 text-end">Lagerstatus:</dt>
+                        <dd class="col-7 mb-2 font-secondary">@Html.DisplayFor(model => model.Stock)</dd>
 
-                        <dt class="col-5 mb-2">Bild-URL</dt>
-                        <dd class="col-7 mb-2">@Html.DisplayFor(model => model.ImageUrl)</dd>
+                        <dt class="col-5 mb-2 text-end">Bild-URL:</dt>
+                        <dd class="col-7 mb-2 font-secondary">@Html.DisplayFor(model => model.ImageUrl)</dd>
 
-                        <dt class="col-5 mb-2">Är aktiv</dt>
-                        <dd class="col-7 mb-2">@Html.DisplayFor(model => model.IsActive)</dd>
+                        <dt class="col-5 mb-2 text-end">Är aktiv:</dt>
+                        <dd class="col-7 mb-2 font-secondary">@Html.DisplayFor(model => model.IsActive)</dd>
                     </dl>
                 </div>
 
             </div>
-
+            <hr />
             <form asp-action="Delete">
                 <input type="hidden" asp-for="Id" />
 
-                <div class="form-group mb-4 d-flex justify-content-end gap-2">
+                <div class="form-group d-flex justify-content-end gap-2 mb-2">
                     <a asp-action="Index" class="btn btn-outline-secondary">← Tillbaka</a>
-                    <input type="submit" value="Radera" class="btn btn-danger" />
+                    <input type="submit" value="Radera" class="btn btn-primary" />                                          
                 </div>
+                <p class="font-secondary fw-bold text-end mb-4">Går inte att ångra!</p>
             </form>
 
         </div>
