@@ -59,6 +59,10 @@ html {
     font-size: 16px;
 }
 
+.btn {
+    letter-spacing: 1px;
+}
+
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
@@ -163,7 +167,19 @@ img {
 .btn:focus-visible {
     outline: none !important;
     box-shadow: none !important;
-}  
+}
+
+.btn-outline-secondary {
+    border: 1px solid black;
+    background-color: white;
+    color: black;
+}
+
+    .btn-outline-secondary:hover {
+        border: 1px solid black;
+        background-color: var(--bs-primary);
+        color: black;
+    }
 
 /*Begränsar storlek på mindre skärmar*/
 .logo-img {

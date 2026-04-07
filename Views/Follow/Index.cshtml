@@ -4,14 +4,14 @@
 
 <div class="container mt-5 mb-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Följ användare</h2>
+        <h1>Följ användare</h1>
         <a asp-controller="Forum" asp-action="Index" class="btn btn-secondary">Tillbaka till forum</a>
     </div>
 
     <div class="row">
 
         <div class="col-md-6">
-            <h1 class="h3">Användare</h1>
+            <h2 class="h3">Användare</h2>
             @if (ViewBag.Users != null)
             {
                 @foreach (var user in ViewBag.Users)
@@ -23,7 +23,7 @@
                             {
                                 <form asp-action="Unfollow" method="post">
                                     <input type="hidden" name="followingId" value="@user.Id" />
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Sluta följa</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">Sluta följa</button>
                                 </form>
                             }
                             else
@@ -44,7 +44,7 @@
         </div>
 
         <div class="col-md-6">
-            <h4>Flöde</h4>
+            <h3 class="h2">Flöde</h3>
             @if ((ViewBag.Threads != null && ViewBag.Threads.Count > 0) || (ViewBag.Comments != null && ViewBag.Comments.Count > 0))
             {
                 @if (ViewBag.Threads != null)
