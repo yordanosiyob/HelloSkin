@@ -12,8 +12,9 @@
         @if (User.Identity!.IsAuthenticated)
         {
             <div class="d-flex gap-2">
-                <a asp-action="Drafts" class="btn btn-outline-secondary">Mina utkast</a>
                 <a asp-action="Create" class="btn btn-primary">Skapa ny tråd</a>
+                <a asp-action="Drafts" class="btn btn-outline-secondary">Mina utkast</a>
+                <a asp-controller="Follow" asp-action="Index" class="btn btn-outline-secondary">Följ</a>
             </div>
         }
     </div>
