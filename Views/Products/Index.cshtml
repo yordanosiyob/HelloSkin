@@ -40,7 +40,7 @@
     <div class="row mb-4">
         <div class="col-md-6">
             <form asp-action="Search" method="get" class="d-flex">
-                <input type="text" name="query" value="@ViewBag.Query" class="form-control me-2" placeholder="Sök serum, toner..." />
+                <input type="text" name="query" value="@ViewBag.Query" class="form-control rounded-0 me-2" placeholder="Sök serum, toner..." />
                 @* Behåll vald kategori och sortering vid ny sökning *@
                 <input type="hidden" name="category" value="@ViewBag.Category" />
                 <input type="hidden" name="sortOrder" value="@ViewBag.CurrentSort" />
@@ -87,7 +87,7 @@
                 <input type="hidden" name="category" value="@ViewBag.Category" />
 
                 <label for="sortOrder" class="me-2 text-muted small text-uppercase fw-bold">Sortera:</label>
-                <select name="sortOrder" id="sortOrder" class="form-select form-select-sm border-0 bg-light w-auto" onchange="this.form.submit()">
+                <select name="sortOrder" id="sortOrder" class="form-select form-select-sm border-0 bg-light w-auto font-secondary" onchange="this.form.submit()">
                     <option value="">Namn (A-Ö)</option>
                     <option value="newest" selected="@(ViewBag.CurrentSort == "newest")">Nyheter</option>
                     <option value="price_asc" selected="@(ViewBag.CurrentSort == "price_asc")">Pris: Lågt till högt</option>
