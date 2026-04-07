@@ -1,3 +1,7 @@
+@section Styles {
+    <link rel="stylesheet" href="~/css/forum.css" />
+   }
+
 @model IEnumerable<dynamic>
 
 @{
@@ -6,7 +10,7 @@
     var valdKategori = ViewBag.ValdKategori as string;
 }
 
-<div class="container mt-4">
+<div class="container mt-5 mb-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Hello Skin Community</h2>
         @if (User.Identity!.IsAuthenticated)
@@ -21,38 +25,65 @@
 
     @* Kategoriknappar *@
     <div class="mb-4 d-flex flex-wrap gap-2">
-        <a asp-action="Index" class="btn @(valdKategori == null ? "btn-dark" : "btn-outline-dark") btn-sm">Alla</a>
+        <a asp-action="Index"
+           class="category-btn @(valdKategori == null ? "active" : "")">
+            Alla
+        </a>
+
         @if (kategorier != null)
         {
             @foreach (var kat in kategorier)
             {
-                <a asp-action="Index" asp-route-kategori="@kat"
-                   class="btn @(valdKategori == kat ? "btn-dark" : "btn-outline-dark") btn-sm">@kat</a>
+                <a asp-action="Index"
+                   asp-route-kategori="@kat"
+                   class="category-btn @(valdKategori == kat ? "active" : "")">
+                    @kat
+                </a>
             }
         }
     </div>
 
     @if (!Model.Any())
     {
-        <p>Inga trådar finns @(valdKategori != null ? $"i kategorin \"{valdKategori}\"" : "ännu").</p>
+        <p class="font-secondary">Inga trådar finns @(valdKategori != null ? $"i kategorin \"{valdKategori}\"" : "ännu").</p>
     }
     else
     {
         @foreach (var thread in Model)
         {
-            <div class="card mb-3">
-                <div class="card-body">
+            <div class="card mb-4">
+                <div class="card-body bg-light">
                     <div class="d-flex justify-content-between align-items-start">
-                        <h5 class="card-title mb-1">
-                            <a asp-action="Thread" asp-route-id="@thread.Id">@thread.Title</a>
-                        </h5>
-                        <span class="badge bg-primary ms-2">@thread.Category</span>
+
+                        <div>
+                            <h4 class="mb-1">
+                                <a asp-action="Thread"
+                                   asp-route-id="@thread.Id"
+                                   class="text-decoration-none text-dark">
+                                    @thread.Title
+                                </a>
+                            </h4>
+
+                            <p class="card-text text-muted font-secondary mb-1">
+                                Skapad av <strong>@thread.UserName</strong> —
+                                @thread.CreatedAt.ToShortDateString()
+                            </p>
+                        </div>
+
+                        <!-- RESPONSIV badge-container -->
+                        <div class="d-flex flex-column flex-sm-row align-items-end align-items-sm-center gap-2">
+
+                            <span class="badge bg-black px-3 py-2 rounded-0">
+                                @thread.CommentCount kommentarer
+                            </span>
+
+                            <span class="badge bg-primary text-dark px-3 py-2 rounded-0">
+                                @thread.Category
+                            </span>
+
+                        </div>
+
                     </div>
-                    <p class="card-text text-muted mb-1">
-                        Skapad av <strong>@thread.UserName</strong> — 
-                        @thread.CreatedAt.ToShortDateString()
-                    </p>
-                    <span class="badge bg-secondary">@thread.CommentCount kommentarer</span>
                 </div>
             </div>
         }

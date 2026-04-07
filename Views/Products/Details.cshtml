@@ -110,7 +110,7 @@
         foreach (var r in ViewBag.Reviews) snitt += r.Rating;
         snitt = snitt / ViewBag.Reviews.Count;
 
-        <p class="text-muted">Snittbetyg: <strong>@snitt.ToString("0.0") / 5</strong> (@ViewBag.Reviews.Count recensioner)</p>
+        <p class="text-muted font-secondary">Snittbetyg: <strong>@snitt.ToString("0") / 5</strong> (@ViewBag.Reviews.Count recensioner)</p>
 
         foreach (var review in ViewBag.Reviews)
         {
@@ -124,8 +124,8 @@
                             }
                             <span class="ms-2 text-muted">@review.Rating / 5</span>
                         </div>
-                        <p>@review.Content</p>
-                        <p class="text-muted">
+                        <p class="font-secondary">@review.Content</p>
+                        <p class="text-muted font-secondary">
                             <strong>@review.User?.UserName</strong> — 
                             @review.CreatedAt.ToShortDateString()
                         </p>
@@ -137,7 +137,7 @@
                                 <form asp-controller="Products" asp-action="DeleteReview" method="post">
                                     <input type="hidden" name="reviewId" value="@review.Id" />
                                     <input type="hidden" name="productId" value="@Model.Id" />
-                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    <button type="submit" class="btn btn-sm btn-primary"
                                         onclick="return confirm('Är du säker?')">Ta bort</button>
                                 </form>
                             </div>
@@ -186,7 +186,7 @@
                         <input type="hidden" name="productId" value="@Model.Id" />
                         <div class="mb-3">
                             <label class="form-label">Betyg</label>
-                            <select name="rating" class="form-select">
+                            <select name="rating" class="form-select rounded-0">
                                 <option value="1">1 stjärna</option>
                                 <option value="2">2 stjärnor</option>
                                 <option value="3">3 stjärnor</option>
@@ -195,7 +195,7 @@
                             </select>
                         </div>
                         <div class="mb-3">
-                            <textarea name="content" class="form-control" rows="3" placeholder="Skriv din recension..."></textarea>
+                            <textarea name="content" class="form-control rounded-0" rows="3" placeholder="Skriv din recension..."></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary">Skicka recension</button>
                     </form>
