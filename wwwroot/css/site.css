@@ -388,3 +388,25 @@ img {
     padding: 2px 6px;
 }
 
+/* Navbar icons */
+.nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 70px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-decoration: none;
+}
+
+    .nav-icon i {
+        font-size: 1.6rem;
+        line-height: 1;
+    }
+
+    .nav-icon:hover {
+        background-color: #e6d6f5;
+    }
