@@ -60,13 +60,13 @@
                             <p class="card-text text-muted font-secondary mb-2">                                
                                 @thread.CreatedAt.ToShortDateString()
                             </p>
-                            <h4 class="mb-2">
+                            <h2 class="mb-2 h3">
                                 <a asp-action="Thread"
                                    asp-route-id="@thread.Id"
                                    class="text-decoration-none text-dark">
                                     @thread.Title
                                 </a>
-                            </h4>
+                            </h2>
 
                             <p class="card-text text-muted font-secondary mb-1">
                                 Skapad av <strong>@thread.UserName</strong>                               
