@@ -20,7 +20,7 @@
             {
                 <button class="fav-btn @(Model.IsFavorite ? "active" : "")"
                         data-product-id="@Model.Id"
-                        style="position:absolute;top:15px;right:15px;z-index:10000;width:40px;height:40px;background:@(Model.IsFavorite ? "#dc3545" : "white");border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.2);">
+                        style="position:absolute;top:15px;right:15px;z-index:100;width:40px;height:40px;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.2);">
                     <i class="bi @(Model.IsFavorite ? "bi-heart-fill text-white" : "bi-heart")"></i>
                 </button>
             }
@@ -135,26 +135,6 @@
         </div>
     </div>
 </div>
-
-<style>
-    .fav-btn:hover {
-        background: #dc3545;
-        color: white !important;
-    }
-
-        .fav-btn:hover i {
-            color: white !important;
-        }
-
-    .fav-btn.active {
-        background: #dc3545 !important;
-    }
-
-        .fav-btn.active i {
-            color: white !important;
-        }
-</style>
-
 
 <script>
     document.addEventListener('DOMContentLoaded',function(){
