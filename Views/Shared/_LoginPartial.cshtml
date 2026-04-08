@@ -27,23 +27,14 @@
 }
 else
 {
-        <li class="nav-item">
-            <a class="nav-link text-dark @(Context.Request.Path.StartsWithSegments("/Identity/Account/Register") ? "active" : "")"
-               asp-area="Identity"
-               asp-page="/Account/Register">
-                Registrera
-            </a>
-        </li>
-
-        <li class="nav-item">
-            <a class="nav-link text-dark @(Context.Request.Path.StartsWithSegments("/Identity/Account/Login") ? "active" : "")"
+        <li class="nav-item me-2">
+            <a class="nav-icon text-black"
                asp-area="Identity"
                asp-page="/Account/Login"
-               asp-route-returnUrl="/Account/Profile">
-                Logga in
+               asp-route-returnUrl="/Account/Profile"
+               title="Logga in">
+                <i class="bi bi-person"></i>
             </a>
         </li>
-
-
 }
 </ul>
