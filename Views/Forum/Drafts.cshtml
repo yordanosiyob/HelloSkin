@@ -31,13 +31,45 @@
                     </div>
                     <div class="d-flex gap-2">
                         <a asp-action="Edit" asp-route-id="@draft.Id" class="btn btn-outline-secondary">Redigera</a>
-                        <form asp-action="DeleteThread" method="post">
-                            <input type="hidden" name="threadId" value="@draft.Id" />
-                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Är du säker?')">Ta bort</button>
-                        </form>
+                        <button type="button" class="btn btn-outline-danger"
+                            onclick="showDeleteConfirm(@draft.Id)">Ta bort</button>
                     </div>
                 </div>
             </div>
         }
     }
 </div>
+
+@* Bekräftelse av borttagning *@
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-0">
+            <div class="modal-header bg-primary text-black rounded-0">
+                <h2 class="h5 modal-title mb-0">Bekräftelse av borttagning</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-exclamation-triangle-fill fs-1 text-warning mb-3"></i>
+                <p class="mb-0">Är du säker på att du vill ta bort utkastet?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Nej, behåll</button>
+                <form id="deleteForm" asp-action="DeleteThread" method="post">
+                    <input type="hidden" id="deleteThreadId" name="threadId" />
+                    <button type="submit" class="btn btn-primary">Ja, ta bort</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@* === SLUT BEKRÄFTELSE AV BORTTAGNING === *@
+
+@section Scripts {
+    <script>
+        function showDeleteConfirm(threadId) {
+            document.getElementById('deleteThreadId').value = threadId;
+            const modal = new bootstrap.Modal(document.getElementById('confirmDeleteModal'));
+            modal.show();
+        }
+    </script>
+}

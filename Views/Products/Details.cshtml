@@ -81,37 +81,26 @@
         <hr class="mt-5" />
         <h2 id="reviews-heading">Recensioner</h2>
 
-    @if (TempData["error"] != null)
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger">@TempData["error"]</div>
+}
+
+@if (ViewBag.Reviews != null && ViewBag.Reviews.Count > 0)
+{
+    double snitt = 0;
+    foreach (var r in ViewBag.Reviews) snitt += r.Rating;
+    snitt = snitt / ViewBag.Reviews.Count;
+
+    <p class="text-muted font-secondary">Snittbetyg: <strong>@snitt.ToString("0") / 5</strong> (@ViewBag.Reviews.Count recensioner)</p>
+
+    foreach (var review in ViewBag.Reviews)
     {
-        <div class="alert alert-danger">@TempData["error"]</div>
-    }
-
-    @if (ViewBag.Reviews != null && ViewBag.Reviews.Count > 0)
-    {
-        double snitt = 0;
-        foreach (var r in ViewBag.Reviews) snitt += r.Rating;
-        snitt = snitt / ViewBag.Reviews.Count;
-
-        <p class="text-muted font-secondary">Snittbetyg: <strong>@snitt.ToString("0") / 5</strong> (@ViewBag.Reviews.Count recensioner)</p>
-
-        foreach (var review in ViewBag.Reviews)
-        {
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div id="review-view-@review.Id">
-                        <div class="d-flex align-items-center mb-1">
-                            @for (int i = 1; i <= 5; i++)
-                            {
-                                <span style="color: @(i <= review.Rating ? "#f5a623" : "#ccc"); font-size: 1.2rem;">★</span>
-                            }
-                            <span class="ms-2 text-muted">@review.Rating / 5</span>
-                        </div>
-                        <p class="font-secondary">@review.Content</p>
-                        <p class="text-muted font-secondary">
-                            <strong>@review.User?.UserName</strong> — 
-                            @review.CreatedAt.ToShortDateString()
-                        </p>
-                        @if (currentUserId == review.UserId)
+        <div class="card mb-3">
+            <div class="card-body">
+                <div id="review-view-@review.Id">
+                    <div class="d-flex align-items-center mb-1">
+                        @for (int i = 1; i <= 5; i++)
                         {
                             <div class="d-flex gap-2">
                                 <button type="button" class="btn btn-sm btn-outline-secondary"
@@ -125,6 +114,7 @@
                                 </form>
                             </div>
                         }
+                        <span class="ms-2 text-muted">@review.Rating / 5</span>
                     </div>
 
                     <div id="edit-review-@review.Id" style="display:none;" class="mt-3">
@@ -175,7 +165,7 @@
                     <form asp-controller="Products" asp-action="AddReview" method="post">
                             @Html.AntiForgeryToken()
                         <input type="hidden" name="productId" value="@Model.Id" />
-                        <div class="mb-3">
+                        <div class="mb-2">
                             <label class="form-label">Betyg</label>
                             <select name="rating" class="form-select rounded-0 font-secondary">
                                 <option value="1" class="font-secondary">1 stjärna</option>
