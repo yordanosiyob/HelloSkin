@@ -70,7 +70,10 @@ namespace CustomUserManagement.Areas.Admin.Controllers
                 return NotFound();
 
             var orders = await _context.Orders
-            .Where(o => o.UserId == id).Include(o => o.OrderItems).OrderByDescending(o => o.OrderDate).ToListAsync();
+                .Where(o => o.UserId == id)
+                .Include(o => o.OrderItems)
+                .OrderByDescending(o => o.OrderDate)
+                .ToListAsync();
 
             var model = new AdminUserDetailsViewModel
             {
