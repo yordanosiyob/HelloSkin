@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Hello Skin</title>
 
-    <meta name="description" content="@(ViewData["MetaDescription"] as string ?? "Hello Skin erbjuder effektiv hudv�rd online.")" />
+    <meta name="description" content="@(ViewData["MetaDescription"] as string ?? "Hello Skin erbjuder effektiv hudvård online.")" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,13 @@
                     <img src="/images/logo1.png" alt="Hello Skin" style="height: 40px;" />
                 </a>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNav"
+                        aria-label="Öppna meny"
+                        aria-controls="mainNav"
+                        aria-expanded="false">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
@@ -42,17 +48,19 @@
                         <li class="nav-item"><a class="nav-link text-black" asp-controller="Home" asp-action="OmOss">Om oss</a></li>
                         <li class="nav-item"><a class="nav-link text-black" asp-controller="Products" asp-action="Index">Produkter</a></li>
 
-                        @* === YORDANOS L�NKAR === *@
                         <li class="nav-item">
                             <a class="nav-link text-black" asp-area="" asp-controller="Forum" asp-action="Index">Forum</a>
                         </li>
 
-                        @* === SLUT YORDANOS L�NKAR === *@
-
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-danger fw-bold" href="#" data-bs-toggle="dropdown">ADMIN</a>
+                                <button class="nav-link dropdown-toggle text-danger fw-bold btn btn-link text-decoration-none"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    ADMIN
+                                </button>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Users">Kundregister</a></li>
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Index">Dashboard</a></li>
@@ -64,22 +72,35 @@
                     <ul class="navbar-nav align-items-center flex-row flex-nowrap mt-3 mt-lg-0">
                         <li class="nav-item me-2">
                             <div id="searchWrapper" class="search-wrapper">
-                                <button id="searchOpenBtn" class="nav-icon btn border-0 shadow-none" type="button" title="Sök">
-                                    <i class="bi bi-search"></i>
+                                <button id="searchOpenBtn"
+                                        class="nav-icon btn border-0 shadow-none"
+                                        type="button"
+                                        title="Sök"
+                                        aria-label="Öppna sökfält">
+                                    <i class="bi bi-search" aria-hidden="true"></i>
                                 </button>
 
                                 <div id="searchField" class="search-field">
-                                    <input type="text" id="searchInput" placeholder="Vad letar du efter?" />
-                                    <button id="searchCloseBtn" class="btn border-0 p-0" type="button">
-                                        <i class="bi bi-x-lg"></i>
+                                    <input type="text"
+                                           id="searchInput"
+                                           placeholder="Vad letar du efter?"
+                                           aria-label="Sök efter produkter" />
+                                    <button id="searchCloseBtn"
+                                            class="btn border-0 p-0"
+                                            type="button"
+                                            aria-label="Stäng sökfält">
+                                        <i class="bi bi-x-lg" aria-hidden="true"></i>
                                     </button>
                                 </div>
                             </div>
                         </li>
 
                         <li class="nav-item me-2 position-relative">
-                            <a class="nav-icon text-black" asp-controller="Cart" asp-action="Index" title="Varukorg">
-                                <i class="bi bi-cart3"></i>
+                            <a class="nav-icon text-black"
+                               asp-controller="Cart"
+                               asp-action="Index"
+                               aria-label="Öppna varukorgen">
+                                <i class="bi bi-cart3" aria-hidden="true"></i>
                                 <span id="cartCount"
                                       class="cart-badge position-absolute top-0 start-100 translate-middle"
                                       style="display:none;">
@@ -106,36 +127,36 @@
         <div class="row g-4">
 
             <div class="col-6 col-lg-3 offset-lg-1 footer-col">
-                <h4>Information</h4>
+                <h3>Information</h3>
                 <ul>
                     <li><a class="nav-link text-black p-0" asp-controller="Home" asp-area="" asp-action="OmOss">Om oss</a></li>
-                    <li>Köpvillkor</li>
-                    <li>Kundtjänst</li>
-                    <li>FAQ</li>
+                    <li><span>Köpvillkor</span></li>
+                    <li><span>Kundtjänst</span></li>
+                    <li><span>FAQ</span></li>
                 </ul>
             </div>
 
             <div class="col-6 col-lg-2 footer-col">
-                <h4>Följ oss</h4>
+                <h3>Följ oss</h3>
                 <ul class="footer-social">
-                    <li><i class="bi bi-instagram"></i> Instagram</li>
-                    <li><i class="bi bi-facebook"></i> Facebook</li>
-                    <li><i class="bi bi-tiktok"></i> TikTok</li>
+                    <li><span><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</span></li>
+                    <li><span><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</span></li>
+                    <li><span><i class="bi bi-tiktok" aria-hidden="true"></i> TikTok</span></li>
                 </ul>
             </div>
 
             <div class="col-6 col-lg-2 footer-col">
-                <h4>Populära kategorier</h4>
+                <h3>Populära kategorier</h3>
                 <ul>
-                    <li>Nyheter</li>
-                    <li>Bästsäljare</li>
-                    <li>Toner</li>
-                    <li>Serum</li>
+                    <li><span>Nyheter</span></li>
+                    <li><span>Bästsäljare</span></li>
+                    <li><span>Toner</span></li>
+                    <li><span>Serum</span></li>
                 </ul>
             </div>
 
             <div class="col-12 col-lg-3 footer-col">
-                <h4>Få vårt nyhetsbrev</h4>
+                <h3>Få vårt nyhetsbrev</h3>
                 <p>Fyll i din e-post nedan för att ta del av nyheter och erbjudanden.</p>
 
                 <form>
@@ -167,7 +188,7 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     <script>
-        // S�k-logik och Cart-uppdatering
+        // Sk-logik och Cart-uppdatering
         document.addEventListener('DOMContentLoaded', function () {
             const wrapper = document.getElementById('searchWrapper');
             const openBtn = document.getElementById('searchOpenBtn');
