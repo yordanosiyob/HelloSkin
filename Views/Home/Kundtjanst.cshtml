@@ -1,0 +1,58 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Kundtjänst";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/kundtjanst.css" />
+}
+
+<div class="contact-wrap">
+    <h2>Kontakt</h2>
+    <p class="contact-intro">
+        Fråga oss gärna om råd om Hello Skin hudvårdsprodukter. Vi är stolta över våra produkter
+        och hjälper dig gärna att hitta rätt, vare sig du har torr hud, känslig hud, fet hud
+        eller någon annan hudtyp eller hudproblem.
+    </p>
+
+    <form asp-controller="Home" asp-action="Kundtjanst" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label for="namn">Förnamn och efternamn</label>
+            <input type="text" id="namn" name="namn" placeholder="Ditt namn" required />
+        </div>
+
+        <div class="form-group">
+            <label for="epost">E-postadress</label>
+            <input type="email" id="epost" name="epost" placeholder="din@epost.se" required />
+        </div>
+
+        <div class="form-group">
+            <label>Gäller din fråga våra produkter eller övrigt?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="amne" value="Produkter" checked /> Produkter</label>
+                <label><input type="radio" name="amne" value="Övrigt" /> Övrigt</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="meddelande">Ditt meddelande</label>
+            <textarea id="meddelande" name="meddelande" placeholder="Skriv ditt meddelande här..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Skicka meddelande</button>
+    </form>
+
+    <hr />
+
+    <div class="company-box">
+        <h3>Företagsinformation</h3>
+        <p>
+            Hello Skin<br />
+            Vänster vägen 1<br />
+            123 45 Höger<br />
+            Sverige
+        </p>
+    </div>
+</div>
