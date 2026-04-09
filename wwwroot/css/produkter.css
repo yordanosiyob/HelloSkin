@@ -73,4 +73,28 @@
         color: white;
         border-color: black;
     }
-   
+
+
+/* Favorit knappar (flyttade fr. Productcard) Haidar*/
+
+    .fav-btn {
+        background: white;
+    }
+
+    .fav-btn:hover {
+        background: #dc3545;
+        color: white !important;
+    }
+
+    .fav-btn:hover i {
+        color: white !important;
+        
+    }
+
+    .fav-btn.active {
+        background: #dc3545 !important;
+    }
+
+    .fav-btn.active i {
+        color: white !important;
+    }

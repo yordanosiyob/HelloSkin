@@ -356,3 +356,96 @@ img {
     padding: 2px 6px;
 }
 
+/* Navbar icons */
+.nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 70px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-decoration: none;
+}
+
+    .nav-icon i {
+        font-size: 1.6rem;
+        line-height: 1;
+    }
+
+    .nav-icon:hover {
+        background-color: #e6d6f5;
+    }
+
+
+/* Cookie-bannern */
+#cookieConsent {
+    background-color: var(--bs-primary);
+    border-top: 1px solid #eee;
+    color: #333;
+    padding: 1.5rem 0;
+}
+
+    #cookieConsent p {
+        font-family: var(--font-secondary);
+        font-weight: var(--fw-secondary-regular);
+        font-size: 0.95rem;
+        margin-bottom: 0;
+    }
+
+    #cookieConsent a {
+        color: #000;
+        text-decoration: underline;
+        font-weight: var(--fw-regular);
+    }
+
+    #cookieConsent .btn-cookie {
+        background-color: #000;
+        color: #fff;
+        border: none;
+        border-radius: 0;
+        padding: 8px 25px;
+        font-family: var(--font-secondary);
+        font-weight: var(--fw-bold);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+        #cookieConsent .btn-cookie:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+        /* Integritetspolicy (Cookievarning & Privacy) */
+        .privacy-content h1 {
+            font-family: var(--font-primary);
+            font-size: 3rem;
+            color: #333;
+        }
+
+        .privacy-content h3 {
+            font-family: var(--font-primary);
+            font-size: 1.8rem;
+            color: #555;
+            margin-top: 1.5rem;
+        }
+
+        .privacy-content p,
+        .privacy-content li {
+            font-family: var(--font-secondary);
+            font-weight: var(--fw-secondary-regular);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .privacy-content ul {
+            padding-left: 1.5rem;
+        }
+
+        .privacy-content strong {
+            color: #333;
+        }

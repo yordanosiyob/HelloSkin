@@ -6,52 +6,13 @@
 
 @if (showBanner)
 {
-    <style>
-        /* HÄR ÄNDRAR DU FÄRGERNA */
-        #cookieConsent {
-            background-color: #e7dcff; /* Bakgrundsfärg på hela rutan */
-            border-top: 1px solid #eee;
-            color: #333; /* Textfärg */
-            padding: 1.5rem 0;
-        }
-
-            #cookieConsent p {
-                font-family: 'Open Sans', sans-serif;
-                font-size: 0.95rem;
-                margin-bottom: 0;
-            }
-
-            #cookieConsent a {
-                color: #000;
-                text-decoration: underline;
-                font-weight: 600;
-            }
-
-            /* KNAPPEN */
-            #cookieConsent .btn-cookie {
-                background-color: #000000; /* Knappens färg (Svart som din logga) */
-                color: #ffffff; /* Textfärg på knappen */
-                border: none;
-                border-radius: 0; /* Kantiga knappar för en lyxigare känsla */
-                padding: 8px 25px;
-                font-family: 'Open Sans', sans-serif;
-                font-weight: bold;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                transition: all 0.3s ease;
-            }
-
-                #cookieConsent .btn-cookie:hover {
-                    background-color: #333; /* Färg när man håller musen över */
-                    color: #fff;
-                }
-    </style>
+    
 
     <div id="cookieConsent" class="fixed-bottom shadow-lg" style="z-index: 1050;">
         <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
             <p class="mb-3 mb-md-0">
                 Vi använder cookies för att ge dig den bästa upplevelsen på Hello Skin.
-                Genom att fortsätta godkänner du vår <a asp-controller="Home" asp-action="Privacy">Integritetspolicy</a>.
+                Genom att fortsätta godkänner du vår <a asp-area="" asp-controller="Home" asp-action="Privacy">Integritetspolicy</a>.
             </p>
             <button type="button" class="btn btn-cookie" data-cookie-string="@cookieString">
                 Acceptera
