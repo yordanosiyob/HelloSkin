@@ -14,21 +14,21 @@ namespace CustomUserManagement.Models
     {
 
         public int Id { get; set; }
-
+ 
         [Required]
 
         public string Name { get; set; } = string.Empty;
-
+ 
         public string? Description { get; set; }
-
+ 
         [DataType(DataType.Currency)]
 
         public decimal Price { get; set; }
-
+ 
         public int Stock { get; set; }
-
+ 
         public string? ImageUrl { get; set; }
-
+ 
         [NotMapped]
 
         public IFormFile? ImageFile { get; set; }
@@ -37,9 +37,9 @@ namespace CustomUserManagement.Models
 
         [ForeignKey(nameof(CategoryId))]
         public Category? Category { get; set; }
-
+ 
         public bool IsActive { get; set; } = true;
-
+ 
         [NotMapped]
 
         public bool IsFavorite { get; set; }
