@@ -4,43 +4,43 @@
     ViewData["Title"] = Model.Title;
 }
 
-<div class="container mt-4">
+<div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <a asp-action="Index" class="btn btn-secondary">Tillbaka till forum</a>
+        <h1>@Model.Title</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">Tillbaka till forum</a>
     </div>
-
-    <h2>@Model.Title</h2>
-    <p class="text-muted">
-        Skapad av <strong>@Model.User?.UserName</strong> — 
-        @Model.CreatedAt.ToShortDateString()
+    @Model.CreatedAt.ToShortDateString()       
+    <p class="font-secondary mt-2">@Model.Content</p>
+    <p class="text-muted font-secondary">
+        Skapad av <strong>@Model.User?.UserName</strong>
     </p>
-    <p>@Model.Content</p>
 
     @if (User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value == Model.UserId)
     {
         <div class="d-flex gap-2 mb-3">
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-sm">Redigera tråd</a>
-            <button type="button" class="btn btn-outline-danger btn-sm"
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">Redigera tråd</a>
+            <button type="button" class="btn btn-outline-secondary btn-sm"
                 onclick="showDeleteConfirm('thread', @Model.Id, null)">Ta bort tråd</button>
         </div>
     }
 
     <hr />
 
-    <h4>Kommentarer</h4>
+    <h2 class="mt-5">Kommentarer</h2>
 
     @if (ViewBag.Comments != null)
     {
         @foreach (var comment in ViewBag.Comments)
         {
-            <div class="card mb-3">
+            <div class="card mb-5">
                 <div class="card-body">
 
                     <div id="comment-view-@comment.Id">
-                        <p>@comment.Content</p>
-                        <p class="text-muted">
-                            <strong>@comment.User?.UserName</strong> — 
-                            @comment.CreatedAt.ToShortDateString()
+                        @comment.CreatedAt.ToShortDateString()
+                        <p class="font-secondary mt-2">@comment.Content</p>
+                        <p class="text-muted font-secondary">
+                            <strong>@comment.User?.UserName</strong>
+                            
                         </p>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-sm btn-outline-secondary"
@@ -59,7 +59,7 @@
                         <form asp-action="EditComment" method="post">
                             <input type="hidden" name="commentId" value="@comment.Id" />
                             <input type="hidden" name="threadId" value="@Model.Id" />
-                            <textarea name="content" class="form-control mb-2" rows="2">@comment.Content</textarea>
+                            <textarea name="content" class="form-control rounded-0 mb-2" rows="2">@comment.Content</textarea>
                             <div class="d-flex gap-2">
                                 <button type="submit" class="btn btn-sm btn-primary">Spara</button>
                                 <button type="button" class="btn btn-sm btn-secondary"
@@ -72,7 +72,7 @@
                         <form asp-action="AddComment" method="post">
                             <input type="hidden" name="threadId" value="@Model.Id" />
                             <input type="hidden" name="parentCommentId" value="@comment.Id" />
-                            <textarea name="content" class="form-control mb-2" rows="2" placeholder="Skriv ett svar..."></textarea>
+                            <textarea name="content" class="form-control rounded-0 mb-2" rows="2" placeholder="Skriv ett svar..."></textarea>
                             <button type="submit" class="btn btn-sm btn-primary">Skicka svar</button>
                         </form>
                     </div>
@@ -86,10 +86,11 @@
                                     <div class="card-body">
 
                                         <div id="reply-view-@reply.Id">
-                                            <p>@reply.Content</p>
-                                            <p class="text-muted">
-                                                <strong>@reply.User?.UserName</strong> — 
-                                                @reply.CreatedAt.ToShortDateString()
+                                            @reply.CreatedAt.ToShortDateString()
+                                            <p class="font-secondary mt-2">@reply.Content</p>
+                                            <p class="text-muted font-secondary">
+                                                <strong>@reply.User?.UserName</strong> 
+                                                
                                             </p>
                                             @if (User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value == reply.UserId)
                                             {
@@ -106,7 +107,7 @@
                                             <form asp-action="EditComment" method="post">
                                                 <input type="hidden" name="commentId" value="@reply.Id" />
                                                 <input type="hidden" name="threadId" value="@Model.Id" />
-                                                <textarea name="content" class="form-control mb-2" rows="2">@reply.Content</textarea>
+                                                <textarea name="content" class="form-control rounded-0 mb-2" rows="2">@reply.Content</textarea>
                                                 <div class="d-flex gap-2">
                                                     <button type="submit" class="btn btn-sm btn-primary">Spara</button>
                                                     <button type="button" class="btn btn-sm btn-secondary"
@@ -132,13 +133,13 @@
 
     @if (User.Identity!.IsAuthenticated)
     {
-        <div class="card mt-4">
+        <div class="card mt-4 mb-5">
             <div class="card-body">
                 <h5>Skriv en kommentar</h5>
                 <form asp-action="AddComment" method="post">
                     <input type="hidden" name="threadId" value="@Model.Id" />
                     <div class="mb-3">
-                        <textarea name="content" class="form-control" rows="3" placeholder="Skriv din kommentar..."></textarea>
+                        <textarea name="content" class="form-control rounded-0 font-secondary" rows="3" placeholder="Skriv din kommentar..."></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">Skicka</button>
                 </form>

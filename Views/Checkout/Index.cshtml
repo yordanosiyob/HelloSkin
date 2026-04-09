@@ -4,12 +4,17 @@
 }
 
 <div class="container mt-4 mt-lg-5 mb-5">
-    <h1 class="mb-4">Slutför ditt köp</h1>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+        <h1 class="mb-0">Slutför ditt köp</h1>
+        <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Tillbaka
+        </a>
+    </div> 
 
     <div class="row g-4 g-lg-0">
         <!-- FORMULÄR -->
         <div class="col-12 col-lg-5 mt-3">
-            <h2>Leveransuppgifter</h2>
+            <h2 class="h3">Leveransuppgifter</h2>
 
             <a class="btn btn-primary text-white w-100 btn-lg mt-1"
                asp-area="Identity"
@@ -27,37 +32,37 @@
 
                 <div class="mb-3 font-secondary">
                     <label asp-for="Email" class="form-label"></label>
-                    <input asp-for="Email" class="form-control" required />
+                    <input asp-for="Email" class="form-control rounded-0" required />
                     <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3 font-secondary">
                     <label asp-for="CustomerName" class="form-label"></label>
-                    <input asp-for="CustomerName" class="form-control" />
+                    <input asp-for="CustomerName" class="form-control rounded-0" />
                     <span asp-validation-for="CustomerName" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3 font-secondary">
                     <label asp-for="CustomerSurname" class="form-label"></label>
-                    <input asp-for="CustomerSurname" class="form-control" />
+                    <input asp-for="CustomerSurname" class="form-control rounded-0" />
                     <span asp-validation-for="CustomerSurname" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3 font-secondary">
                     <label asp-for="Address" class="form-label"></label>
-                    <input asp-for="Address" class="form-control" />
+                    <input asp-for="Address" class="form-control rounded-0" />
                     <span asp-validation-for="Address" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3 font-secondary">
                     <label asp-for="City" class="form-label"></label>
-                    <input asp-for="City" class="form-control" />
+                    <input asp-for="City" class="form-control rounded-0" />
                     <span asp-validation-for="City" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3 font-secondary">
                     <label asp-for="ZipCode" class="form-label"></label>
-                    <input asp-for="ZipCode" class="form-control" />
+                    <input asp-for="ZipCode" class="form-control rounded-0" />
                     <span asp-validation-for="ZipCode" class="text-danger"></span>
                 </div>
 
@@ -65,15 +70,13 @@
                     Bekräfta köp @Model.TotalAmount kr
                 </button>
 
-                <a asp-controller="Cart" asp-action="Index" class="btn btn-secondary w-100">
-                    Tillbaka
-                </a>
+                
             </form>
         </div>
 
         <!-- VARUKORG -->
         <div class="col-12 col-lg-6 mb-4 mt-3 offset-lg-1">
-            <h2>Din varukorg</h2>
+            <h2 class="h3">Din varukorg</h2>
 
             <!-- Mobil + tablet -->
             <div class="d-lg-none">

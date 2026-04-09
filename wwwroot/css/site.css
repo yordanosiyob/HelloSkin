@@ -32,6 +32,10 @@ h1, h2, h3, h4 {
 body {
     font-family: var(--font-primary);
     font-weight: var(--fw-regular);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
 }
 
 .font-secondary {
@@ -53,6 +57,10 @@ body {
 
 html {
     font-size: 16px;
+}
+
+.btn {
+    letter-spacing: 1px;
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
@@ -159,7 +167,19 @@ img {
 .btn:focus-visible {
     outline: none !important;
     box-shadow: none !important;
-}  
+}
+
+.btn-outline-secondary {
+    border: 1px solid black;
+    background-color: white;
+    color: black;
+}
+
+    .btn-outline-secondary:hover {
+        border: 1px solid black;
+        background-color: var(--bs-primary);
+        color: black;
+    }
 
 /*Begränsar storlek på mindre skärmar*/
 .logo-img {
@@ -199,17 +219,29 @@ img {
         background-color: #e7dcff;
     }
 
+  
+.navbar,
+.navbar .nav-link,
+.navbar .navbar-brand,
+.navbar .dropdown-item {
+    font-family: var(--font-primary);
+}
 
 
 
 
 /*Footer*/
 
+.main-content {
+    flex: 1;
+}
+
 .footer-section {
+    flex-shrink: 0;
     background-color: #e7dcff;
     padding: 60px 40px;
     font-size: 16px;
-    color: black;   
+    color: black;
 }
 
     .footer-section ul li,

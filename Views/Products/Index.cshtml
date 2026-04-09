@@ -1,26 +1,25 @@
 ﻿@model IEnumerable<CustomUserManagement.Models.Product>
 
 @{
-    ViewData["Title"] = "Produkter";
+    ViewData["Title"] = !string.IsNullOrEmpty(ViewBag.Query as string) ? "Sökresultat" : "Produkter";
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/produkter.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
 }
 
-<div class="container py-4 mt-6">
+<div class="container py-4 mt-lg-6">
     <div class="d-flex justify-content-between align-items-center mb-4">
         @if (!string.IsNullOrEmpty(ViewBag.Query as string))
         {
             <div>
-                <h1 class="h3 m-0 mb-1">Sökresultat</h1>
-                <small class="text-muted">@ViewBag.TotalResults träffar för "@ViewBag.Query"</small>
+                <h1 class="m-0 mb-1">Sökresultat</h1>
+                <p class="text-muted mb-0">@ViewBag.TotalResults träffar för "@ViewBag.Query"</p>
             </div>
         }
         else
         {
-            <h1 class="h3 m-0">Produkter</h1>
+            <h1 class="m-0">Produkter</h1>
         }
 
         @if (User.IsInRole("Admin"))
@@ -40,16 +39,23 @@
     <div class="row mb-4">
         <div class="col-md-6">
             <form asp-action="Search" method="get" class="d-flex">
-                <input type="text" name="query" value="@ViewBag.Query" class="form-control rounded-0 me-2" placeholder="Sök serum, toner..." />
-                @* Behåll vald kategori och sortering vid ny sökning *@
+                <label for="query" class="visually-hidden">Sök produkter</label>
+                <input type="text"
+                       id="query"
+                       name="query"
+                       value="@ViewBag.Query"
+                       class="form-control rounded-0 me-2"
+                       placeholder="Sök serum, toner..." />
+
                 <input type="hidden" name="category" value="@ViewBag.Category" />
                 <input type="hidden" name="sortOrder" value="@ViewBag.CurrentSort" />
-                <button type="submit" class="btn btn-primary shadow-sm">Sök</button>
+
+                <button type="submit" class="btn btn-primary shadow-sm">SÖK</button>
             </form>
         </div>
     </div>
 
-    <div class="category-buttons mb-4">
+    <nav class="category-buttons mb-4" aria-label="Produktkategorier">
         <a asp-action="Index"
            class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">
             Alla
@@ -63,7 +69,7 @@
                 @cat.Name
             </a>
         }
-    </div>
+    </nav>
 
     @if (!Model.Any())
     {
@@ -87,7 +93,10 @@
                 <input type="hidden" name="category" value="@ViewBag.Category" />
 
                 <label for="sortOrder" class="me-2 text-muted small text-uppercase fw-bold">Sortera:</label>
-                <select name="sortOrder" id="sortOrder" class="form-select form-select-sm border-0 bg-light w-auto font-secondary" onchange="this.form.submit()">
+                <select name="sortOrder"
+                        id="sortOrder"
+                        class="form-select form-select-sm border-0 bg-light w-auto font-secondary"
+                        onchange="this.form.submit()">
                     <option value="">Namn (A-Ö)</option>
                     <option value="newest" selected="@(ViewBag.CurrentSort == "newest")">Nyheter</option>
                     <option value="price_asc" selected="@(ViewBag.CurrentSort == "price_asc")">Pris: Lågt till högt</option>
@@ -96,12 +105,14 @@
             </form>
         </div>
 
-        <div class="row g-4 mb-6">
-            @foreach (var item in Model)
-            {
-                <partial name="_ProductCard" model="item" />
-            }
-        </div>
+        <section aria-label="Produktlista">
+            <div class="row g-4 mb-6">
+                @foreach (var item in Model)
+                {
+                    <partial name="_ProductCard" model="item" />
+                }
+            </div>
+        </section>
     }
 </div>
 
@@ -109,17 +120,25 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll(".product-card").forEach(card => {
-                card.addEventListener("click", (e) => {
+                card.addEventListener("click", e => {
                     if (e.target.closest("a, button")) return;
+
                     const url = card.dataset.url;
-                    if (url) window.location.href = url;
+                    if (url) {
+                        window.location.href = url;
+                    }
                 });
 
-                card.addEventListener("keydown", (e) => {
+                card.addEventListener("keydown", e => {
+                    if (e.target.closest("a, button")) return;
+
                     if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
+
                         const url = card.dataset.url;
-                        if (url) window.location.href = url;
+                        if (url) {
+                            window.location.href = url;
+                        }
                     }
                 });
             });

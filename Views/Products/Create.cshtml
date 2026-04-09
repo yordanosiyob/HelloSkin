@@ -16,7 +16,7 @@
                 <div class="form-group mb-4">
                     <label asp-for="Name" class="control-label">Namn</label>
                     <input asp-for="Name" class="form-control font-secondary rounded-0" />
-                    <span asp-validation-for="Name" class="text-danger"></span>
+                    <span asp-validation-for="Name" class="text-danger">*Obligatoriskt</span>
                 </div>
 
                 <div class="form-group mb-4">
@@ -28,13 +28,13 @@
                 <div class="form-group mb-4">
                     <label asp-for="Price" class="control-label">Pris</label>
                     <input asp-for="Price" class="form-control font-secondary rounded-0" type="number" step="0.01" />
-                    <span asp-validation-for="Price" class="text-danger"></span>
+                    <span asp-validation-for="Price" class="text-danger">*Obligatoriskt</span>
                 </div>
 
                 <div class="form-group mb-4">
                     <label asp-for="Stock" class="control-label">Lagerstatus</label>
                     <input asp-for="Stock" class="form-control font-secondary rounded-0" />
-                    <span asp-validation-for="Stock" class="text-danger"></span>
+                    <span asp-validation-for="Stock" class="text-danger">*Obligatoriskt</span>
                 </div>
 
                 <div class="form-group mb-4">
@@ -48,7 +48,7 @@
                     <select asp-for="CategoryId" class="form-control rounded-0" asp-items="ViewBag.CategoryId">
                         <option value="">Välj kategori</option>
                     </select>
-                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    <span asp-validation-for="CategoryId" class="text-danger">*Obligatoriskt</span>
                 </div>
 
                 <div class="form-group form-check mb-4">

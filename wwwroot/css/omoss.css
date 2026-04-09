@@ -13,16 +13,6 @@
     text-align: center;
 }
 
-p {
-    font-family: var(--font-secondary);
-    font-weight: var(--fw-secondary-regular);
-}
-
-li {
-    font-family: var(--font-secondary);
-    font-weight: var(--fw-secondary-bold);
-}
-
 .section-purple {
     background: #e7dcff;
   
