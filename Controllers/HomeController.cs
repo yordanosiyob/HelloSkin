@@ -77,6 +77,16 @@ namespace CustomUserManagement.Controllers
         {
             return View();
         }
+        // 🔥 KÖPVILLKOR
+        public IActionResult Kopvillkor()
+        {
+            return View();
+        }
+        // 🔥 FAQ
+        public IActionResult FAQ()
+        {
+            return View();
+        }
     }
 
 }
