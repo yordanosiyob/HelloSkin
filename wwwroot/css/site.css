@@ -238,7 +238,16 @@ img {
     font-family: var(--font-primary);
 }
 
+.navbar-nav.flex-row > .nav-item {
+    display: flex;
+    align-items: stretch;
+}
 
+    .navbar-nav.flex-row > .nav-item > .nav-link {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
 
 
 /*Footer*/
@@ -492,3 +501,22 @@ img {
         .privacy-content strong {
             color: #333;
         }
+
+@media (max-width: 991px) {
+    .navbar {
+        min-height: 70px; 
+    }
+
+    .navbar-brand img {
+        height: 50px; 
+    }
+
+    .navbar-toggler {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/*få kvar i lager*/
+.stock-warning {
+    color: #cc7000;
+}
