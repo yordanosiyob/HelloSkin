@@ -23,8 +23,6 @@
                         <li><a href="/Admin/Admin">Nyckeltal</a></li>
                         <li><a href="/Admin/Admin/Orders">Orderhistorik</a></li>
                         <li><a href="/Admin/Admin/Users">Kunder</a></li>
-                        <li><a href="#">Produktkatalog</a></li>
-                        <li><a href="#">Inställningar</a></li>
                     </ul>
             </div>
         </div>
@@ -52,7 +50,8 @@
                     <td>@user.Address</td>
                     <td>@user.City</td>
                     <td>
-                        <a class="category-btn">Info</a>
+                        <a asp-area="Admin" asp-controller="Admin" asp-action="UserDetails" asp-route-id="@user.Id" 
+                        class="category-btn">Info</a>
                     </td>
                 </tr>
             }

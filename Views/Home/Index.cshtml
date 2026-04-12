@@ -1,18 +1,19 @@
 ﻿@model CustomUserManagement.Models.ViewModels.HomeIndexViewModel
 
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Hello Skin – Hudvård för torr och känslig hud";
 }
+
 @section Styles {
     <link rel="stylesheet" href="~/css/startsida.css" />
     <link rel="stylesheet" href="~/css/produkter.css" />
 }
 
-<header class="hero">
+<section class="hero">
     <div class="container">
         <div class="hero-overlay">
             <h1 class="display-3 fw-bold-custom">
-                Torr och känslig vinterhud?
+                Vill du hitta din perfekta hudvårdsrutin?
             </h1>
 
             <p class="lead font-secondary">
@@ -25,183 +26,165 @@
                aria-label="Gå till produkter">
                 Shoppa nu!
             </a>
-
         </div>
     </div>
-</header>
+</section>
 
-<main>
-    <section class="container py-5 text-center">
-        <h2 class="fw-bold-custom mb-3">Nyheter</h2>
-        <div class="row g-4">
-            @foreach (var p in Model.LatestProducts)
-            {
-                <partial name="_ProductCard" model="p" />
-            }
+<section class="container py-5">
+    <h2 class="fw-bold-custom mb-3">Nya produkter</h2>
+    <div class="row g-4">
+        @foreach (var p in Model.LatestProducts)
+        {
+            <partial name="_ProductCard" model="p" />
+        }
+    </div>
+</section>
+
+<div class="py-5">
+    <!-- SEKTION 1 -->
+    <section class="pt-5">
+        <div class="row align-items-center g-0 bg-light">
+            <div class="col-md-6">
+                <img src="/images/section2.jpeg" class="img-fluid w-100" alt="Hudkräm i burk">
+            </div>
+
+            <div class="col-md-6 d-flex align-items-center justify-content-center px-5 py-5 py-md-0">
+                <div class="content-block text-start">
+                    <h2 class="fw-bold-custom mb-3">Naturliga ingredienser</h2>
+                    <p class="mb-4 font-secondary">
+                        Våra produkter är noggrant utvalda med fokus
+                        på kvalitet och hållbarhet.
+                    </p>
+                    <a href="#" class="btn btn-primary fw-light-custom text-uppercase">Upptäck mer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKTION 2 -->
+    <section>
+        <div class="row align-items-center g-0 bg-light">
+            <div class="col-md-6 order-md-1 order-2 d-flex align-items-center justify-content-center px-5 pt-5 pt-md-0 pb-5 pb-lg-0">
+                <div class="content-block text-start">
+                    <h2 class="fw-bold-custom mb-3">Hitta rätt hudvård</h2>
+                    <p class="mb-4 font-secondary">
+                        Vi guidar dig genom rätt produkter för din hudtyp.
+                        Upptäck rutiner som verkligen fungerar.
+                    </p>
+                    <a href="#" class="btn btn-primary fw-light-custom text-uppercase">Gå till hudanalys</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 order-md-2 order-1">
+                <img src="/images/22.jpeg" class="img-fluid w-100" alt="Kvinna som rengör ansiktet">
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="container mt-lg-10 mb-lg-10">
+    <div class="pb-5 text-center">
+        <h2 class="fw-bold-custom mb-0 mb-lg-3">Lär dig mer om hudvård</h2>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="#" class="card-link">
+                <div class="bg-primary p-4 py-5 h-100 card-hover">
+                    <h3 class="fw-bold-custom mb-3 text-center fs-4">
+                        AHA-syror
+                    </h3>
+                    <p class="mb-4 font-secondary text-center">
+                        AHA-syrornas viktigaste funktioner är att binda fukt,
+                        exfoliera och bidra till ökad cellförnyelse.
+                    </p>
+                </div>
+            </a>
         </div>
 
-    </section>
-    <section class="py-5">
-        <!-- SEKTION 1 -->
-        <section class="pt-5">
-            <div class="row align-items-center g-0 bg-light">
-
-                <!-- Bild -->
-                <div class="col-md-6">
-                    <img src="/images/section2.jpeg" class="img-fluid w-100" alt="Hudvård">
-                </div>
-
-                <!-- Text -->
-                <div class="col-md-6 d-flex align-items-center justify-content-center px-5 py-5 py-md-0">
-                    <div class="content-block text-start">
-                        <h2 class="fw-bold-custom mb-3">Naturliga ingredienser</h2>
-                        <p class="mb-4 font-secondary ">
-                            Våra produkter är noggrant utvalda med fokus
-                            på kvalitet och hållbarhet.
-                        </p>
-                        <a href="#" class="btn btn-primary fw-light-custom text-uppercase">Upptäck mer</a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- SEKTION 2  -->
-        <section>
-            <div class="row align-items-center g-0 bg-light">
-
-                <!-- Text -->
-                <div class="col-md-6 order-md-1 order-2 d-flex align-items-center justify-content-center px-5 pt-5 pt-md-0 pb-5 pb-lg-0">
-                    <div class="content-block text-start">
-                        <h2 class="fw-bold-custom mb-3">Hitta rätt hudvård</h2>
-                        <p class="mb-4 font-secondary">
-                            Vi guidar dig genom rätt produkter för din hudtyp.
-                            Upptäck rutiner som verkligen fungerar.
-                        </p>
-                        <a href="#" class="btn btn-primary fw-light-custom text-uppercase">Gå till hudanalys</a>
-                    </div>
-                </div>
-
-                <!-- Bild -->
-                <div class="col-md-6 order-md-2 order-1">
-                    <img src="/images/22.jpeg" class="img-fluid w-100" alt="Ingredienser">
-                </div>
-
-            </div>
-        </section>
-        </section>
-    <section class="container mt-lg-10 mb-lg-10">
-            <div class="pb-5 text-center">
-                <h2 class="fw-bold-custom mb-0 mb-lg-3">Lär dig mer om hudvård</h2>
-            </div>
-
-            <div class="row g-4">
-
-                <!-- Kort 1 -->
-                <div class="col-md-4">
-                    <a href="#" class="card-link">
-                        <div class="bg-primary p-4 py-5 h-100 card-hover">
-                            <h3 class="fw-bold-custom mb-3 text-center fs-4">
-                                Aha-syror
-                            </h3>
-                            <p class="mb-4 font-secondary text-center">
-                                AHA-syrornas viktigaste funktioner är att binda fukt,
-                                exfoliera och bidra till ökad cellförnyelse.
-                            </p>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Kort 2 -->
-                <div class="col-md-4">
-                    <a href="#" class="card-link">
-                        <div class="bg-primary p-4 py-5 h-100 card-hover">
-                            <h3 class="fw-bold-custom mb-3 text-center fs-4">
-                                Sund och vacker hud med fukt
-                            </h3>
-                            <p class="mb-4 font-secondary text-center">
-                                ALLA hudtyper och hudtillstånd mår bra av fukt.
-                                Fukt i huden bidrar till lyster, spänst och en frisk hudbarriär.
-                            </p>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Kort 3 -->
-                <div class="col-md-4">
-                    <a href="#" class="card-link">
-                        <div class="bg-primary p-4 py-5 h-100 card-hover">
-                            <h3 class="fw-bold-custom mb-3 text-center fs-4">
-                                Dagkräm med SPF
-                            </h3>
-                            <p class="mb-4 font-secondary text-center">
-                                Ett enkelt sätt att få in solskyddet i din dagliga
-                                hudvårdsrutin är genom en dagkräm med SPF.
-                            </p>
-                        </div>
-                    </a>
-                </div>
-
-            </div>
-
-            <div class="text-center mb-5">
-                <a href="#" class="btn btn-primary btn-lg mt-4 text-uppercase">
-                    Fler artiklar
-                </a>
-            </div>
-        </section>
-
-        <section class="cover-image">
-            <div class="container">
-                <div class="cover-content">
-                    <h2 class="display-3 fw-bold-custom">
-                        Tre vetenskapliga anledningar att välja Hello Skin
-                    </h2>
-
-                    <p class="lead font-secondary">
-                        Hello Skins recept på hudvård som verkligen fungerar bygger främst
-                        på tre vetenskapliga ben: AHA-syror, A-vitamin och mikroinkapsling.
-                        Två särskilt aktiva ingredienser och en unik teknologi som håller alla
-                        ingredienser färska och maximalt verksamma hela vägen till din hud.
+        <div class="col-md-4">
+            <a href="#" class="card-link">
+                <div class="bg-primary p-4 py-5 h-100 card-hover">
+                    <h3 class="fw-bold-custom mb-3 text-center fs-4">
+                        Sund och vacker hud med fukt
+                    </h3>
+                    <p class="mb-4 font-secondary text-center">
+                        ALLA hudtyper och hudtillstånd mår bra av fukt.
+                        Fukt i huden bidrar till lyster, spänst och en frisk hudbarriär.
                     </p>
-
-                    <a href="#" class="btn btn-primary btn-lg mt-3 text-uppercase">
-                        Läs mer om varumärket!
-                    </a>
                 </div>
-            </div>
-        </section>
+            </a>
+        </div>
 
-</main>
+        <div class="col-md-4">
+            <a href="#" class="card-link">
+                <div class="bg-primary p-4 py-5 h-100 card-hover">
+                    <h3 class="fw-bold-custom mb-3 text-center fs-4">
+                        Dagkräm med SPF
+                    </h3>
+                    <p class="mb-4 font-secondary text-center">
+                        Ett enkelt sätt att få in solskyddet i din dagliga
+                        hudvårdsrutin är genom en dagkräm med SPF.
+                    </p>
+                </div>
+            </a>
+        </div>
+    </div>
 
+    <div class="text-center mb-5">
+        <a href="#" class="btn btn-primary btn-lg mt-4 text-uppercase">
+            Fler artiklar
+        </a>
+    </div>
+</section>
+
+<section class="cover-image">
+    <div class="container">
+        <div class="cover-content">
+            <h2 class="display-3 fw-bold-custom">
+                Tre vetenskapliga anledningar att välja Hello Skin
+            </h2>
+
+            <p class="lead font-secondary">
+                Hello Skins recept på hudvård som verkligen fungerar bygger främst
+                på tre vetenskapliga ben: AHA-syror, A-vitamin och mikroinkapsling.
+                Två särskilt aktiva ingredienser och en unik teknologi som håller alla
+                ingredienser färska och maximalt verksamma hela vägen till din hud.
+            </p>
+
+            <a href="#" class="btn btn-primary btn-lg mt-3 text-uppercase">
+                Läs mer om varumärket!
+            </a>
+        </div>
+    </div>
+</section>
 
 @section Scripts {
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll(".product-card").forEach(card => {
-
-                card.addEventListener("click", (e) => {
-                    // Klick på knappar/länkar ska inte navigera till Details
+                card.addEventListener("click", e => {
                     if (e.target.closest("a, button")) return;
 
                     const url = card.dataset.url;
-                    if (url) window.location.href = url;
+                    if (url) {
+                        window.location.href = url;
+                    }
                 });
 
-                card.addEventListener("keydown", (e) => {
-            // FIX: If the focus is on a link or button, don't interfere!
-            if (e.target.closest("a, button")) return;
+                card.addEventListener("keydown", e => {
+                    if (e.target.closest("a, button")) return;
 
-            if (e.key === "Enter" || e.key === " ") {
-                // Only prevent default if we are actually redirecting the whole card
-                e.preventDefault();
-                const url = card.dataset.url;
-                if (url) window.location.href = url;
-            }
-             });
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
 
-           });
+                        const url = card.dataset.url;
+                        if (url) {
+                            window.location.href = url;
+                        }
+                    }
+                });
+            });
         });
     </script>
 }

@@ -4,46 +4,43 @@
     ViewData["Title"] = Model.Title;
 }
 
-<div class="container mt-4">
+<div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <a asp-action="Index" class="btn btn-secondary">Tillbaka till forum</a>
+        <h1>@Model.Title</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">Tillbaka till forum</a>
     </div>
-
-    <h2>@Model.Title</h2>
-    <p class="text-muted">
-        Skapad av <strong>@Model.User?.UserName</strong> — 
-        @Model.CreatedAt.ToShortDateString()
+    @Model.CreatedAt.ToShortDateString()       
+    <p class="font-secondary mt-2">@Model.Content</p>
+    <p class="text-muted font-secondary">
+        Skapad av <strong>@Model.User?.UserName</strong>
     </p>
-    <p>@Model.Content</p>
 
     @if (User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value == Model.UserId)
     {
         <div class="d-flex gap-2 mb-3">
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-sm">Redigera tråd</a>
-            <form asp-action="DeleteThread" method="post">
-                <input type="hidden" name="threadId" value="@Model.Id" />
-                <button type="submit" class="btn btn-outline-danger btn-sm"
-                    onclick="return confirm('Är du säker på att du vill ta bort tråden?')">Ta bort tråd</button>
-            </form>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">Redigera tråd</a>
+            <button type="button" class="btn btn-outline-secondary btn-sm"
+                onclick="showDeleteConfirm('thread', @Model.Id, null)">Ta bort tråd</button>
         </div>
     }
 
     <hr />
 
-    <h4>Kommentarer</h4>
+    <h2 class="mt-5">Kommentarer</h2>
 
     @if (ViewBag.Comments != null)
     {
         @foreach (var comment in ViewBag.Comments)
         {
-            <div class="card mb-3">
+            <div class="card mb-5">
                 <div class="card-body">
 
                     <div id="comment-view-@comment.Id">
-                        <p>@comment.Content</p>
-                        <p class="text-muted">
-                            <strong>@comment.User?.UserName</strong> — 
-                            @comment.CreatedAt.ToShortDateString()
+                        @comment.CreatedAt.ToShortDateString()
+                        <p class="font-secondary mt-2">@comment.Content</p>
+                        <p class="text-muted font-secondary">
+                            <strong>@comment.User?.UserName</strong>
+                            
                         </p>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-sm btn-outline-secondary"
@@ -52,12 +49,8 @@
                             {
                                 <button type="button" class="btn btn-sm btn-outline-secondary"
                                     onclick="document.getElementById('edit-comment-@comment.Id').style.display='block';document.getElementById('comment-view-@comment.Id').style.display='none'">Redigera</button>
-                                <form asp-action="DeleteComment" method="post">
-                                    <input type="hidden" name="commentId" value="@comment.Id" />
-                                    <input type="hidden" name="threadId" value="@Model.Id" />
-                                    <button type="submit" class="btn btn-sm btn-outline-danger"
-                                        onclick="return confirm('Är du säker?')">Ta bort</button>
-                                </form>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                    onclick="showDeleteConfirm('comment', @comment.Id, @Model.Id)">Ta bort</button>
                             }
                         </div>
                     </div>
@@ -66,7 +59,7 @@
                         <form asp-action="EditComment" method="post">
                             <input type="hidden" name="commentId" value="@comment.Id" />
                             <input type="hidden" name="threadId" value="@Model.Id" />
-                            <textarea name="content" class="form-control mb-2" rows="2">@comment.Content</textarea>
+                            <textarea name="content" class="form-control rounded-0 mb-2" rows="2">@comment.Content</textarea>
                             <div class="d-flex gap-2">
                                 <button type="submit" class="btn btn-sm btn-primary">Spara</button>
                                 <button type="button" class="btn btn-sm btn-secondary"
@@ -79,7 +72,7 @@
                         <form asp-action="AddComment" method="post">
                             <input type="hidden" name="threadId" value="@Model.Id" />
                             <input type="hidden" name="parentCommentId" value="@comment.Id" />
-                            <textarea name="content" class="form-control mb-2" rows="2" placeholder="Skriv ett svar..."></textarea>
+                            <textarea name="content" class="form-control rounded-0 mb-2" rows="2" placeholder="Skriv ett svar..."></textarea>
                             <button type="submit" class="btn btn-sm btn-primary">Skicka svar</button>
                         </form>
                     </div>
@@ -93,22 +86,19 @@
                                     <div class="card-body">
 
                                         <div id="reply-view-@reply.Id">
-                                            <p>@reply.Content</p>
-                                            <p class="text-muted">
-                                                <strong>@reply.User?.UserName</strong> — 
-                                                @reply.CreatedAt.ToShortDateString()
+                                            @reply.CreatedAt.ToShortDateString()
+                                            <p class="font-secondary mt-2">@reply.Content</p>
+                                            <p class="text-muted font-secondary">
+                                                <strong>@reply.User?.UserName</strong> 
+                                                
                                             </p>
                                             @if (User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value == reply.UserId)
                                             {
                                                 <div class="d-flex gap-2">
                                                     <button type="button" class="btn btn-sm btn-outline-secondary"
                                                         onclick="document.getElementById('edit-reply-@reply.Id').style.display='block';document.getElementById('reply-view-@reply.Id').style.display='none'">Redigera</button>
-                                                    <form asp-action="DeleteComment" method="post">
-                                                        <input type="hidden" name="commentId" value="@reply.Id" />
-                                                        <input type="hidden" name="threadId" value="@Model.Id" />
-                                                        <button type="submit" class="btn btn-sm btn-outline-danger"
-                                                            onclick="return confirm('Är du säker?')">Ta bort</button>
-                                                    </form>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                                        onclick="showDeleteConfirm('comment', @reply.Id, @Model.Id)">Ta bort</button>
                                                 </div>
                                             }
                                         </div>
@@ -117,7 +107,7 @@
                                             <form asp-action="EditComment" method="post">
                                                 <input type="hidden" name="commentId" value="@reply.Id" />
                                                 <input type="hidden" name="threadId" value="@Model.Id" />
-                                                <textarea name="content" class="form-control mb-2" rows="2">@reply.Content</textarea>
+                                                <textarea name="content" class="form-control rounded-0 mb-2" rows="2">@reply.Content</textarea>
                                                 <div class="d-flex gap-2">
                                                     <button type="submit" class="btn btn-sm btn-primary">Spara</button>
                                                     <button type="button" class="btn btn-sm btn-secondary"
@@ -143,13 +133,13 @@
 
     @if (User.Identity!.IsAuthenticated)
     {
-        <div class="card mt-4">
+        <div class="card mt-4 mb-5">
             <div class="card-body">
                 <h5>Skriv en kommentar</h5>
                 <form asp-action="AddComment" method="post">
                     <input type="hidden" name="threadId" value="@Model.Id" />
                     <div class="mb-3">
-                        <textarea name="content" class="form-control" rows="3" placeholder="Skriv din kommentar..."></textarea>
+                        <textarea name="content" class="form-control rounded-0 font-secondary" rows="3" placeholder="Skriv din kommentar..."></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">Skicka</button>
                 </form>
@@ -158,11 +148,63 @@
     }
 </div>
 
+@* Bekräftelse av borttagning *@
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-0">
+            <div class="modal-header bg-primary text-black rounded-0">
+                <h2 class="h5 modal-title mb-0">Bekräftelse av borttagning</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-exclamation-triangle-fill fs-1 text-warning mb-3"></i>
+                <p class="mb-0" id="deleteModalText">Är du säker?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Nej, behåll</button>
+                <form id="deleteForm" method="post">
+                    <input type="hidden" id="deleteId" name="" />
+                    <input type="hidden" id="deleteThreadId" name="" />
+                    <button type="submit" class="btn btn-primary">Ja, ta bort</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ===  SLUT BEKRÄFTELSE AV BORTTAGNING  === *@
+
 @section Scripts {
     <script>
         function showReplyForm(commentId) {
             const form = document.getElementById(`reply-form-${commentId}`);
             form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function showDeleteConfirm(type, id, threadId) {
+            const form = document.getElementById('deleteForm');
+            const deleteId = document.getElementById('deleteId');
+            const deleteThreadId = document.getElementById('deleteThreadId');
+            const modalText = document.getElementById('deleteModalText');
+
+            if (type === 'thread') {
+                form.action = '/Forum/DeleteThread';
+                deleteId.name = 'threadId';
+                deleteId.value = id;
+                deleteThreadId.name = '';
+                deleteThreadId.value = '';
+                modalText.textContent = 'Är du säker på att du vill ta bort tråden?';
+            } else {
+                form.action = '/Forum/DeleteComment';
+                deleteId.name = 'commentId';
+                deleteId.value = id;
+                deleteThreadId.name = 'threadId';
+                deleteThreadId.value = threadId;
+                modalText.textContent = 'Är du säker på att du vill ta bort kommentaren?';
+            }
+
+            const modal = new bootstrap.Modal(document.getElementById('confirmDeleteModal'));
+            modal.show();
         }
     </script>
 }

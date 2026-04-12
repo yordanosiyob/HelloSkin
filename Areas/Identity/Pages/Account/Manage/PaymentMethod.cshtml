@@ -1,0 +1,30 @@
+@page
+@using CustomUserManagement.Areas.Identity.Pages.Account.Manage
+@model PaymentMethodModel
+@{
+    ViewData["Title"] = "Betalningsmetod";
+    ViewData["ActivePage"] = ManageNavPages.PaymentMethod;
+}
+
+<h3>@ViewData["Title"]</h3>
+
+<div class="row">
+    <div class="col-md-8"
+        <form id="change-password-form" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>    
+             <div class="form-floating mb-3">
+                <input asp-for="CardNumber" class="form-control rounded-0" />
+                <label asp-for="CardNumber" class="form-label">Kortnummer</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="ExpiryDate" class="form-control rounded-0" />
+                <label asp-for="ExpiryDate" class="form-label">Utgångdatum</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="CVC" class="form-control rounded-0" />
+                <label asp-for="CVC" class="form-label">CVC</label>
+            </div>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">Spara</button>
+        </form>
+ </div>
+</div>

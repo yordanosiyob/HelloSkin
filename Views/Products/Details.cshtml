@@ -3,31 +3,12 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/produkter.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/produktdetaljer.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 }
 
-@functions {
-    public string GetAntiForgeryToken()
-    {
-        var httpContext = ViewContext?.HttpContext;
-        if (httpContext == null) return "";
-
-        var token = httpContext.Request.Cookies["XSRF-TOKEN"];
-        if (!string.IsNullOrEmpty(token)) return token;
-
-        var newToken = System.Guid.NewGuid().ToString();
-        httpContext.Response.Cookies.Append("XSRF-TOKEN", newToken, new CookieOptions
-        {
-            HttpOnly = false,
-            Secure = httpContext.Request.IsHttps
-        });
-        return newToken;
-    }
-}
-
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = $"{Model.Name} – Produktdetaljer";
     var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 }
 
@@ -43,7 +24,7 @@
         <div class="col-md-4">
             <div class="product-image bg-light rounded-0 position-relative">
                 <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? Url.Content("~/images/placeholder.png") : Model.ImageUrl)"
-                     class="img-fluid rounded"
+                     class="img-fluid rounded-0"
                      alt="@Model.Name" />
 
                 @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
@@ -57,8 +38,8 @@
 
         <!-- Text höger - OFÖRÄNDRAD -->
         <div class="col-md-6 mb-lg-5 mb-3">
-            <h1 class="display-5 fw-bold mb-4">@Model.Name</h1>
-            <h3 class="font-secondary mb-4">@Model.Price kr</h3>
+            <h1 class="fw-bold mb-4">@Model.Name</h1>
+            <p class="font-secondary h3 mb-4">@Model.Price kr</p>
             <p class="font-secondary mb-2">@Model.Description</p>
 
             @if (!User.IsInRole("Admin"))
@@ -96,21 +77,22 @@
     </div>
 
     @* === RECENSIONSFUNKTION (tillagd av Yordanos) === *@
-    <hr class="mt-5" />
-    <h4>Recensioner</h4>
+    <section class="mt-5" aria-labelledby="reviews-heading">
+        <hr class="mt-5" />
+        <h2 id="reviews-heading">Recensioner</h2>
 
-    @if (TempData["error"] != null)
-    {
-        <div class="alert alert-danger">@TempData["error"]</div>
-    }
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger">@TempData["error"]</div>
+}
 
-    @if (ViewBag.Reviews != null && ViewBag.Reviews.Count > 0)
-    {
-        double snitt = 0;
-        foreach (var r in ViewBag.Reviews) snitt += r.Rating;
-        snitt = snitt / ViewBag.Reviews.Count;
+@if (ViewBag.Reviews != null && ViewBag.Reviews.Count > 0)
+{
+    double snitt = 0;
+    foreach (var r in ViewBag.Reviews) snitt += r.Rating;
+    snitt = snitt / ViewBag.Reviews.Count;
 
-        <p class="text-muted">Snittbetyg: <strong>@snitt.ToString("0.0") / 5</strong> (@ViewBag.Reviews.Count recensioner)</p>
+    <p class="text-muted font-secondary">Snittbetyg: <strong>@snitt.ToString("0") / 5</strong> (@ViewBag.Reviews.Count recensioner)</p>
 
         foreach (var review in ViewBag.Reviews)
         {
@@ -124,8 +106,8 @@
                             }
                             <span class="ms-2 text-muted">@review.Rating / 5</span>
                         </div>
-                        <p>@review.Content</p>
-                        <p class="text-muted">
+                        <p class="font-secondary">@review.Content</p>
+                        <p class="text-muted font-secondary">
                             <strong>@review.User?.UserName</strong> — 
                             @review.CreatedAt.ToShortDateString()
                         </p>
@@ -135,9 +117,10 @@
                                 <button type="button" class="btn btn-sm btn-outline-secondary"
                                     onclick="document.getElementById('edit-review-@review.Id').style.display='block';document.getElementById('review-view-@review.Id').style.display='none'">Redigera</button>
                                 <form asp-controller="Products" asp-action="DeleteReview" method="post">
+                                        @Html.AntiForgeryToken()
                                     <input type="hidden" name="reviewId" value="@review.Id" />
                                     <input type="hidden" name="productId" value="@Model.Id" />
-                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    <button type="submit" class="btn btn-sm btn-primary"
                                         onclick="return confirm('Är du säker?')">Ta bort</button>
                                 </form>
                             </div>
@@ -146,18 +129,25 @@
 
                     <div id="edit-review-@review.Id" style="display:none;" class="mt-3">
                         <form asp-controller="Products" asp-action="EditReview" method="post">
+                                @Html.AntiForgeryToken()
                             <input type="hidden" name="reviewId" value="@review.Id" />
                             <input type="hidden" name="productId" value="@Model.Id" />
                             <div class="mb-2">
                                 <label class="form-label">Betyg</label>
-                                <select name="rating" class="form-select">
+                                <select name="rating" class="form-select rounded-0 font-secondary">
                                     @for (int i = 1; i <= 5; i++)
                                     {
                                         <option value="@i" selected="@(review.Rating == i ? "selected" : null)">@i stjärnor</option>
                                     }
                                 </select>
                             </div>
-                            <textarea name="content" class="form-control mb-2" rows="2">@review.Content</textarea>
+                                <div class="mb-2">
+                                    <label for="content-@review.Id" class="form-label">Redigera recension</label>
+                                    <textarea id="content-@review.Id"
+                                      name="content"
+                                      class="form-control font-secondary rounded-0 mb-2"
+                                      rows="2">@review.Content</textarea>
+                                </div>
                             <div class="d-flex gap-2">
                                 <button type="submit" class="btn btn-sm btn-primary">Spara</button>
                                 <button type="button" class="btn btn-sm btn-secondary"
@@ -171,7 +161,7 @@
     }
     else
     {
-        <p>Inga recensioner ännu.</p>
+        <p class="font-secondary">Inga recensioner ännu.</p>
     }
 
     @if (User.Identity!.IsAuthenticated)
@@ -181,22 +171,28 @@
         {
             <div class="card mt-4">
                 <div class="card-body">
-                    <h5>Skriv en recension</h5>
+                    <h3>Skriv en recension</h3>
                     <form asp-controller="Products" asp-action="AddReview" method="post">
+                            @Html.AntiForgeryToken()
                         <input type="hidden" name="productId" value="@Model.Id" />
                         <div class="mb-3">
                             <label class="form-label">Betyg</label>
-                            <select name="rating" class="form-select">
-                                <option value="1">1 stjärna</option>
-                                <option value="2">2 stjärnor</option>
-                                <option value="3">3 stjärnor</option>
-                                <option value="4">4 stjärnor</option>
-                                <option value="5">5 stjärnor</option>
+                            <select name="rating" class="form-select rounded-0 font-secondary">
+                                <option value="1" class="font-secondary">1 stjärna</option>
+                                <option value="2" class="font-secondary">2 stjärnor</option>
+                                <option value="3" class="font-secondary">3 stjärnor</option>
+                                <option value="4" class="font-secondary">4 stjärnor</option>
+                                <option value="5" class="font-secondary">5 stjärnor</option>
                             </select>
                         </div>
-                        <div class="mb-3">
-                            <textarea name="content" class="form-control" rows="3" placeholder="Skriv din recension..."></textarea>
-                        </div>
+                            <div class="mb-3">
+                                <label for="content" class="form-label">Din recension</label>
+                                <textarea id="content"
+                                  name="content"
+                                  class="form-control rounded-0 font-secondary"
+                                  rows="3"
+                                  placeholder="Skriv din recension..."></textarea>
+                            </div>
                         <button type="submit" class="btn btn-primary">Skicka recension</button>
                     </form>
                 </div>
@@ -204,239 +200,74 @@
         }
         else
         {
-            <p class="text-muted mt-3">Du har redan recenserat den här produkten.</p>
+            <p class="text-muted mt-3 font-secondary">Du har redan recenserat den här produkten.</p>
         }
     }
+</section>
     @* === SLUT RECENSIONSFUNKTION (Yordanos) === *@
-
-    @* === KOMMENTARSFUNKTION (tillagd av Yordanos) === *@
-    <hr class="mt-5" />
-    <h4>Kommentarer</h4>
-
-    @if (ViewBag.Comments != null)
-    {
-        foreach (var comment in ViewBag.Comments)
-        {
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div id="comment-view-@comment.Id">
-                        <p>@comment.Content</p>
-                        <p class="text-muted">
-                            <strong>@comment.User?.UserName</strong> — 
-                            @comment.CreatedAt.ToShortDateString()
-                        </p>
-                        <div class="d-flex gap-2">
-                            <button type="button" class="btn btn-sm btn-outline-secondary"
-                                onclick="document.getElementById('reply-form-@comment.Id').style.display='block'">Svara</button>
-                            @if (currentUserId == comment.UserId)
-                            {
-                                <button type="button" class="btn btn-sm btn-outline-secondary"
-                                    onclick="document.getElementById('edit-form-@comment.Id').style.display='block';document.getElementById('comment-view-@comment.Id').style.display='none'">Redigera</button>
-                                <form asp-controller="Products" asp-action="DeleteComment" method="post">
-                                    <input type="hidden" name="commentId" value="@comment.Id" />
-                                    <input type="hidden" name="productId" value="@Model.Id" />
-                                    <button type="submit" class="btn btn-sm btn-outline-danger"
-                                        onclick="return confirm('Är du säker?')">Ta bort</button>
-                                </form>
-                            }
-                        </div>
-                    </div>
-
-                    <div id="edit-form-@comment.Id" style="display:none;" class="mt-3">
-                        <form asp-controller="Products" asp-action="EditComment" method="post">
-                            <input type="hidden" name="commentId" value="@comment.Id" />
-                            <input type="hidden" name="productId" value="@Model.Id" />
-                            <textarea name="content" class="form-control mb-2" rows="2">@comment.Content</textarea>
-                            <div class="d-flex gap-2">
-                                <button type="submit" class="btn btn-sm btn-primary">Spara</button>
-                                <button type="button" class="btn btn-sm btn-secondary"
-                                    onclick="document.getElementById('edit-form-@comment.Id').style.display='none';document.getElementById('comment-view-@comment.Id').style.display='block'">Avbryt</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <div id="reply-form-@comment.Id" style="display:none;" class="mt-3">
-                        <form asp-controller="Products" asp-action="AddComment" method="post">
-                            <input type="hidden" name="productId" value="@Model.Id" />
-                            <input type="hidden" name="parentCommentId" value="@comment.Id" />
-                            <textarea name="content" class="form-control mb-2" rows="2" placeholder="Skriv ett svar..."></textarea>
-                            <button type="submit" class="btn btn-sm btn-primary">Skicka svar</button>
-                        </form>
-                    </div>
-
-                    @if (comment.Replies != null && comment.Replies.Count > 0)
-                    {
-                        <div class="ms-4 mt-3">
-                            @foreach (var reply in comment.Replies)
-                            {
-                                <div class="card mb-2">
-                                    <div class="card-body">
-                                        <div id="reply-view-@reply.Id">
-                                            <p>@reply.Content</p>
-                                            <p class="text-muted">
-                                                <strong>@reply.User?.UserName</strong> — 
-                                                @reply.CreatedAt.ToShortDateString()
-                                            </p>
-                                            @if (currentUserId == reply.UserId)
-                                            {
-                                                <div class="d-flex gap-2">
-                                                    <button type="button" class="btn btn-sm btn-outline-secondary"
-                                                        onclick="document.getElementById('edit-reply-form-@reply.Id').style.display='block';document.getElementById('reply-view-@reply.Id').style.display='none'">Redigera</button>
-                                                    <form asp-controller="Products" asp-action="DeleteComment" method="post">
-                                                        <input type="hidden" name="commentId" value="@reply.Id" />
-                                                        <input type="hidden" name="productId" value="@Model.Id" />
-                                                        <button type="submit" class="btn btn-sm btn-outline-danger"
-                                                            onclick="return confirm('Är du säker?')">Ta bort</button>
-                                                    </form>
-                                                </div>
-                                            }
-                                        </div>
-
-                                        <div id="edit-reply-form-@reply.Id" style="display:none;" class="mt-3">
-                                            <form asp-controller="Products" asp-action="EditComment" method="post">
-                                                <input type="hidden" name="commentId" value="@reply.Id" />
-                                                <input type="hidden" name="productId" value="@Model.Id" />
-                                                <textarea name="content" class="form-control mb-2" rows="2">@reply.Content</textarea>
-                                                <div class="d-flex gap-2">
-                                                    <button type="submit" class="btn btn-sm btn-primary">Spara</button>
-                                                    <button type="button" class="btn btn-sm btn-secondary"
-                                                        onclick="document.getElementById('edit-reply-form-@reply.Id').style.display='none';document.getElementById('reply-view-@reply.Id').style.display='block'">Avbryt</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    }
-                </div>
-            </div>
-        }
-    }
-    else
-    {
-        <p>Inga kommentarer ännu.</p>
-    }
-
-    @if (User.Identity!.IsAuthenticated)
-    {
-        <div class="card mt-4">
-            <div class="card-body">
-                <h5>Skriv en kommentar</h5>
-                <form asp-controller="Products" asp-action="AddComment" method="post">
-                    <input type="hidden" name="productId" value="@Model.Id" />
-                    <div class="mb-3">
-                        <textarea name="content" class="form-control" rows="3" placeholder="Skriv din kommentar..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Skicka</button>
-                </form>
-            </div>
-        </div>
-    }
-    @* === SLUT KOMMENTARSFUNKTION (Yordanos) === *@
-
 </div>
 
-<!-- ANTI-FORGERY TOKEN -->
-<input type="hidden" name="__RequestVerificationToken" value="@GetAntiForgeryToken()" />
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const favoriteBtn = document.getElementById('favoriteBtn');
+            if (!favoriteBtn) return;
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const favoriteBtn = document.getElementById('favoriteBtn');
-        if (!favoriteBtn) return;
+            const productId = parseInt(favoriteBtn.dataset.productId);
+            const icon = favoriteBtn.querySelector('i');
+            const token = document.querySelector('[name="__RequestVerificationToken"]').value;
 
-        const productId = parseInt(favoriteBtn.dataset.productId);
-        const icon = favoriteBtn.querySelector('i');
-        const token = document.querySelector('[name="__RequestVerificationToken"]').value;
-
-        fetch(`/Account/CheckFavorite?productId=${productId}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-                'RequestVerificationToken': token
-            },
-            body: ''
-        })
-        .then(r => r.json())
-        .then(d => {
-            if (d.isFavorite) {
-                favoriteBtn.classList.add('active');
-                icon.className = 'fas fa-heart';
-            }
-        })
-        .catch(console.error);
-
-        favoriteBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            icon.className = 'fas fa-spinner fa-spin';
-
-            fetch('/Account/ToggleFavorite', {
+            fetch(`/Account/CheckFavorite?productId=${productId}`, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
+                    'Content-Type': 'application/x-www-form-urlencoded',
                     'RequestVerificationToken': token
                 },
-                body: JSON.stringify({ productId })
+                body: ''
             })
-            .then(r => {
-                if (!r.ok) throw new Error(r.status);
-                return r.json();
-            })
-            .then(data => {
-                if (data.success) {
-                    if (data.isFavorite) {
-                        favoriteBtn.classList.add('active');
-                        icon.className = 'fas fa-heart';
-                    } else {
-                        favoriteBtn.classList.remove('active');
-                        icon.className = 'far fa-heart';
-                    }
+            .then(r => r.json())
+            .then(d => {
+                if (d.isFavorite) {
+                    favoriteBtn.classList.add('active');
+                    icon.className = 'fas fa-heart';
                 }
             })
-            .catch(err => {
-                console.error(err);
-                icon.className = 'far fa-heart';
+            .catch(console.error);
+
+            favoriteBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                icon.className = 'fas fa-spinner fa-spin';
+
+                fetch('/Account/ToggleFavorite', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': token
+                    },
+                    body: JSON.stringify({ productId })
+                })
+                .then(r => {
+                    if (!r.ok) throw new Error(r.status);
+                    return r.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        if (data.isFavorite) {
+                            favoriteBtn.classList.add('active');
+                            icon.className = 'fas fa-heart';
+                        } else {
+                            favoriteBtn.classList.remove('active');
+                            icon.className = 'far fa-heart';
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    icon.className = 'far fa-heart';
+                });
             });
         });
-    });
-</script>
+    </script>
+}
 
-<style>
-    .product-image {
-        position: relative;
-        overflow: hidden;
-    }
-
-    .btn-favorite-overlay {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.9);
-        border: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        z-index: 10;
-    }
-
-        .btn-favorite-overlay:hover {
-            background: white;
-            transform: scale(1.1);
-        }
-
-        .btn-favorite-overlay.active {
-            background: #dc3545;
-            color: white;
-        }
-
-            .btn-favorite-overlay.active:hover {
-                background: #c82333;
-            }
-</style>

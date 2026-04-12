@@ -5,10 +5,10 @@
     var kategorier = ViewBag.Kategorier as List<string>;
 }
 
-<div class="container mt-4">
+<div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Redigera tråd</h2>
-        <a asp-action="Thread" asp-route-id="@Model.Id" class="btn btn-secondary">Tillbaka</a>
+        <h1>Redigera tråd</h1>
+        <a asp-action="Thread" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Tillbaka</a>
     </div>
 
     <div class="card">
@@ -17,7 +17,7 @@
                 <input type="hidden" name="id" value="@Model.Id" />
                 <div class="mb-3">
                     <label class="form-label">Kategori</label>
-                    <select name="category" class="form-select">
+                    <select name="category" class="form-select rounded-0 font-secondary">
                         @if (kategorier != null)
                         {
                             @foreach (var kat in kategorier)
@@ -29,11 +29,11 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Titel</label>
-                    <input type="text" name="title" class="form-control" value="@Model.Title" />
+                    <input type="text" name="title" class="form-control rounded-0 font-secondary" value="@Model.Title" />
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Innehåll</label>
-                    <textarea name="content" class="form-control" rows="6">@Model.Content</textarea>
+                    <textarea name="content" class="form-control rounded-0 font-secondary" rows="6">@Model.Content</textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Spara</button>
             </form>

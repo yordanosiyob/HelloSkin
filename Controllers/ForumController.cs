@@ -30,6 +30,7 @@ namespace CustomUserManagement.Controllers
         {
             var query = _context.ForumThreads
                 .Include(t => t.User)
+                .Where(t => t.IsPublished)
                 .AsQueryable();
 
             if (!string.IsNullOrEmpty(kategori))
@@ -56,6 +57,20 @@ namespace CustomUserManagement.Controllers
             return View(threads);
         }
 
+        // GET: /Forum/Drafts
+        [Authorize]
+        public async Task<IActionResult> Drafts()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var drafts = await _context.ForumThreads
+                .Where(t => t.UserId == userId && !t.IsPublished)
+                .OrderByDescending(t => t.CreatedAt)
+                .ToListAsync();
+
+            return View(drafts);
+        }
+
         // GET: /Forum/Create
         [Authorize]
         public IActionResult Create()
@@ -68,7 +83,7 @@ namespace CustomUserManagement.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(string title, string content, string category)
+        public async Task<IActionResult> Create(string title, string content, string category, bool publish = false)
         {
             if (string.IsNullOrEmpty(title) || string.IsNullOrEmpty(content))
             {
@@ -84,13 +99,17 @@ namespace CustomUserManagement.Controllers
                 Title = title,
                 Content = content,
                 Category = string.IsNullOrEmpty(category) ? "Allmänt" : category,
+                IsPublished = publish,
                 UserId = userId!
             };
 
             _context.ForumThreads.Add(thread);
             await _context.SaveChangesAsync();
 
-            return RedirectToAction(nameof(Index));
+            if (publish)
+                return RedirectToAction(nameof(Index));
+            else
+                return RedirectToAction(nameof(Drafts));
         }
 
         // GET: /Forum/Thread/1
@@ -197,7 +216,7 @@ namespace CustomUserManagement.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, string title, string content, string category)
+        public async Task<IActionResult> Edit(int id, string title, string content, string category, bool publish = false)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var thread = await _context.ForumThreads.FindAsync(id);
@@ -208,10 +227,15 @@ namespace CustomUserManagement.Controllers
             thread.Title = title;
             thread.Content = content;
             thread.Category = string.IsNullOrEmpty(category) ? "Allmänt" : category;
+            thread.IsPublished = publish;
+            thread.UpdatedAt = DateTime.Now;
 
             await _context.SaveChangesAsync();
 
-            return RedirectToAction(nameof(Thread), new { id });
+            if (publish)
+                return RedirectToAction(nameof(Thread), new { id });
+            else
+                return RedirectToAction(nameof(Drafts));
         }
 
         // POST: /Forum/DeleteThread
@@ -225,6 +249,11 @@ namespace CustomUserManagement.Controllers
 
             if (thread == null) return NotFound();
             if (thread.UserId != userId) return Forbid();
+
+            var comments = await _context.ForumComments
+                .Where(c => c.ThreadId == threadId)
+                .ToListAsync();
+            _context.ForumComments.RemoveRange(comments);
 
             _context.ForumThreads.Remove(thread);
             await _context.SaveChangesAsync();

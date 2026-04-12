@@ -3,10 +3,10 @@
     var kategorier = ViewBag.Kategorier as List<string>;
 }
 
-<div class="container mt-4">
+<div class="container mt-5 mb-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Skapa ny tråd</h2>
-        <a asp-action="Index" class="btn btn-secondary">Tillbaka till forum</a>
+        <h1>Skapa ny tråd</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">Tillbaka till forum</a>
     </div>
 
     <div class="card">
@@ -15,7 +15,7 @@
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="mb-3">
                     <label class="form-label">Kategori</label>
-                    <select name="category" class="form-select">
+                    <select name="category" class="form-select rounded-0 font-secondary">
                         @if (kategorier != null)
                         {
                             @foreach (var kat in kategorier)
@@ -27,14 +27,14 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Titel</label>
-                    <input type="text" name="title" class="form-control" placeholder="Skriv en titel..." />
+                    <input type="text" name="title" class="form-control rounded-0 font-secondary" placeholder="Skriv en titel..." />
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Innehåll</label>
-                    <textarea name="content" class="form-control" rows="6" placeholder="Skriv ditt inlägg..."></textarea>
+                    <textarea name="content" class="form-control rounded-0 font-secondary" rows="6" placeholder="Skriv ditt inlägg..."></textarea>
                 </div>
                 <div class="d-flex gap-2">
-                    <button type="submit" name="publish" value="false" class="btn btn-secondary">Spara utkast</button>
+                    <button type="submit" name="publish" value="false" class="btn btn-outline-secondary">Spara utkast</button>
                     <button type="submit" name="publish" value="true" class="btn btn-primary">Publicera tråd</button>
                 </div>
             </form>

@@ -59,7 +59,31 @@ namespace CustomUserManagement.Areas.Admin.Controllers
             return View(orders);
         }
 
+        public async Task<IActionResult> UserDetails(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+                return NotFound();
 
+            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Id == id);
+
+            if (user == null)
+                return NotFound();
+
+            var orders = await _context.Orders
+                .Where(o => o.UserId == id)
+                .Include(o => o.OrderItems)
+                .OrderByDescending(o => o.OrderDate)
+                .ToListAsync();
+
+            var model = new AdminUserDetailsViewModel
+            {
+                User = user,
+                Orders = orders
+            };
+
+            return View(model);
+
+        }
     }
 
 }
