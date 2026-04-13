@@ -67,6 +67,11 @@
                                     @thread.Title
                                 </a>
                             </h2>
+                            <img src="@(string.IsNullOrWhiteSpace(Model.User.ImageUrl)
+                                                                          ? Url.Content("~/images/profileplaceholder.png")
+                                                                          : Url.Content(Model.User.ImageUrl))"
+                         alt="Profilbild"
+                         class="profilepic" />
 
                             <p class="card-text text-muted font-secondary mb-1">
                                 Skapad av <strong>@thread.UserName</strong>                               
