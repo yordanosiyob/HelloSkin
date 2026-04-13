@@ -76,10 +76,10 @@
         </div>
     </div>
 
-    @* === RECENSIONSFUNKTION (tillagd av Yordanos) === *@
-    <section class="mt-5" aria-labelledby="reviews-heading">
-        <hr class="mt-5" />
-        <h2 id="reviews-heading">Recensioner</h2>
+   @* === RECENSIONSFUNKTION (tillagd av Yordanos) === *@
+<section class="mt-5" aria-labelledby="reviews-heading">
+    <hr class="mt-5" />
+    <h2 id="reviews-heading">Recensioner</h2>
 
 @if (TempData["error"] != null)
 {
@@ -116,13 +116,13 @@
                             <div class="d-flex gap-2">
                                 <button type="button" class="btn btn-sm btn-outline-secondary"
                                     onclick="document.getElementById('edit-review-@review.Id').style.display='block';document.getElementById('review-view-@review.Id').style.display='none'">Redigera</button>
-                                <form asp-controller="Products" asp-action="DeleteReview" method="post">
-                                        @Html.AntiForgeryToken()
-                                    <input type="hidden" name="reviewId" value="@review.Id" />
-                                    <input type="hidden" name="productId" value="@Model.Id" />
-                                    <button type="submit" class="btn btn-sm btn-primary"
-                                        onclick="return confirm('Är du säker?')">Ta bort</button>
-                                </form>
+
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmDeleteModal"
+                                    onclick="document.getElementById('deleteReviewId').value='@review.Id';document.getElementById('deleteProductId').value='@Model.Id'">
+                                    Ta bort
+                                </button>
                             </div>
                         }
                     </div>
@@ -204,7 +204,36 @@
         }
     }
 </section>
-    @* === SLUT RECENSIONSFUNKTION (Yordanos) === *@
+
+@* === BEKRÄFTELSE AV BORTTAGNING (modal) === *@
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-0">
+            <div class="modal-header bg-primary text-black rounded-0">
+                <h2 class="h5 modal-title mb-0">Bekräftelse av borttagning</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-exclamation-triangle-fill fs-1 text-warning mb-3"></i>
+                <p class="mb-0">Är du säker på att du vill ta bort recensionen?</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Nej, behåll</button>
+                <form id="deleteForm" asp-controller="Products" asp-action="DeleteReview" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="deleteReviewId" name="reviewId" />
+                    <input type="hidden" id="deleteProductId" name="productId" />
+                    <button type="submit" class="btn btn-primary">Ja, ta bort</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@* === SLUT BEKRÄFTELSE AV BORTTAGNING === *@
+
+@* === SLUT RECENSIONSFUNKTION (Yordanos) === *@
+</div>
+
 </div>
 
 @section Scripts {
