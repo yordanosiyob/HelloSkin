@@ -190,6 +190,19 @@ img {
 
 /*Meny*/
 
+.navbar {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+    .navbar > .container-fluid {
+        align-items: stretch;
+    }
+
+.navbar-collapse {
+    align-items: stretch;
+}
+
 .navbar-nav {
     align-items: stretch;
 }
@@ -199,20 +212,18 @@ img {
         align-items: stretch;
     }
 
-.navbar {
-    padding-top: 0;
-    padding-bottom: 0;
-}
+    .navbar-nav .nav-link {
+        text-transform: uppercase;
+        transition: background-color 0.2s ease;
+        display: flex;
+        align-items: center;
+        padding: 0 1rem;
+    }
 
-.navbar-nav .nav-link {
-    text-transform: uppercase;
-    transition: background-color 0.2s ease;
-    display: flex;
-    align-items: center;
-    height: 100%;
-    padding: 1rem 1rem;
-    font-size: 1.2rem;
-}
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background-color: #e7dcff;
+        }
 
     .navbar-nav .nav-link:hover,
     .navbar-nav .nav-link.active {
@@ -227,7 +238,16 @@ img {
     font-family: var(--font-primary);
 }
 
+.navbar-nav.flex-row > .nav-item {
+    display: flex;
+    align-items: stretch;
+}
 
+    .navbar-nav.flex-row > .nav-item > .nav-link {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
 
 
 /*Footer*/
@@ -481,3 +501,22 @@ img {
         .privacy-content strong {
             color: #333;
         }
+
+@media (max-width: 991px) {
+    .navbar {
+        min-height: 70px; 
+    }
+
+    .navbar-brand img {
+        height: 50px; 
+    }
+
+    .navbar-toggler {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/*få kvar i lager*/
+.stock-warning {
+    color: #cc7000;
+}
