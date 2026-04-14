@@ -104,7 +104,7 @@
 
                         <div class="col-12 col-md-2 text-start text-md-end font-secondary">
                             <div class="d-md-none text-muted small text-uppercase mb-2">Pris</div>
-                            <strong>@rowTotal.ToString("C")</strong>
+                            <strong>@rowTotal.ToString("C", new System.Globalization.CultureInfo("sv-SE"))</strong>
                         </div>
 
                     </div>
@@ -116,7 +116,7 @@
                     </div>
                     <div class="col-12 col-md-2 text-start text-md-end font-secondary">
                         <h5 class="fw-bold mb-0">
-                            @Model.Sum(x => x.Quantity * (x.Product?.Price ?? 0)).ToString("C")
+                            @Model.Sum(x => x.Quantity * (x.Product?.Price ?? 0)).ToString("C", new System.Globalization.CultureInfo("sv-SE"))
                         </h5>
                     </div>
                 </div>

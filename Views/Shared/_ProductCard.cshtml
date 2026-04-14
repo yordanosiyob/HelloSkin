@@ -76,7 +76,7 @@
                         else if (Model.Stock <= 3)
                         {
                             stockText = "Få kvar i lager";
-                            stockClass = "badge bg-warning text-dark";
+                            stockClass = "stock-warning";
                         }
                         else
                         {
@@ -93,10 +93,13 @@
                     {
                         if (Model.Stock > 0)
                         {
-                            <a class="btn btn-primary"
+                            <a class="btn btn-primary add-to-cart-btn"
                                asp-controller="Cart"
                                asp-action="AddToCart"
-                               asp-route-productId="@Model.Id">
+                               asp-route-productId="@Model.Id"
+                               data-name="@Model.Name"
+                               data-price="@Model.Price.ToString("0") kr"
+                               data-image="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/placeholder.png" : Model.ImageUrl)" onclick="event.stopPropagation();">
                                 KÖP NU
                             </a>
                         }

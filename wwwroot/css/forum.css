@@ -34,3 +34,15 @@
     }
 
 
+.profilepic-wrapper {
+    width: 75px;
+    max-width: 75px;
+    height: auto; 
+}
+
+.profilepic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
