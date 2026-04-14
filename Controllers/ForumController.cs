@@ -114,6 +114,7 @@ namespace CustomUserManagement.Controllers
         }
 
         // GET: /Forum/Thread/1
+        [Authorize]
         public async Task<IActionResult> Thread(int id)
         {
             var thread = await _context.ForumThreads
