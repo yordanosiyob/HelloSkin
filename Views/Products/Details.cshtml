@@ -12,6 +12,8 @@
     var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 }
 
+
+
 <div class="container mb-6">
     <div class="row mb-3 mt-lg-10 mt-5">
         <div class="col">
@@ -46,10 +48,13 @@
             {
                 if (Model.Stock > 0)
                 {
-                    <a class="btn btn-primary mt-4 mb-4 w-100"
+                    <a class="btn btn-primary mt-4 mb-4 w-100 add-to-cart-btn"
                        asp-controller="Cart"
                        asp-action="AddToCart"
-                       asp-route-productId="@Model.Id">
+                        asp-route-productId="@Model.Id"
+                        data-name="@Model.Name"
+                        data-price="@Model.Price.ToString("0") kr"
+                        data-image="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/placeholder.png" : Model.ImageUrl)" onclick="event.stopPropagation();">
                         KÖP NU
                     </a>
                 }
@@ -235,6 +240,22 @@
 </div>
 
 </div>
+
+   <!-- popup // -->
+    <div id="cartToast" class="cart-toast">
+        <div class="cart-toast-content">
+            <img id="cartToastImage" src="" alt="" class="cart-toast-img" />
+
+            <div class="cart-toast-info">
+                <strong id="cartToastName"></strong>
+                <div class="cart-toast-price" id="cartToastPrice"></div>
+                <small class="text-success">
+                    <i class="bi bi-check-circle"></i> Tillagd i varukorgen
+                </small>
+            </div>
+        </div>
+    </div> 
+
 
 @section Scripts {
     <script>
