@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CustomUserManagement.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/produkter.css" asp-append-version="true"/>
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
@@ -65,7 +66,7 @@
                                 </button>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Users">Kundregister</a></li>
-                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Index">Nyckeltal</a></li>
                                 </ul>
                             </li>
                         }

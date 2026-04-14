@@ -36,6 +36,24 @@
         }
     </div>
 
+    <!-- popup // -->
+    <div id="cartToast" class="cart-toast">
+        <div class="cart-toast-content">
+            <img id="cartToastImage" src="" alt="" class="cart-toast-img" />
+
+            <div class="cart-toast-info">
+                <strong id="cartToastName"></strong>
+                <div class="cart-toast-price" id="cartToastPrice"></div>
+                <small class="text-success">
+                    <i class="bi bi-check-circle"></i> Tillagd i varukorgen
+                </small>
+            </div>
+        </div>
+    </div> 
+
+    
+
+
     <div class="row mb-4">
         <div class="col-md-6">
             <form asp-action="Search" method="get" class="d-flex">
