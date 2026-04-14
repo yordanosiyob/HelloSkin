@@ -1,5 +1,5 @@
 @section Styles {
-    <link rel="stylesheet" href="~/css/forum.css" />
+    <link rel="stylesheet" asp-append-version="true" href="~/css/forum.css" />
    }
 
 @model IEnumerable<dynamic>
@@ -54,12 +54,23 @@
         {
             <div class="card mb-4">
                 <div class="card-body bg-light">
-                    <div class="d-flex justify-content-between align-items-start">
+                    <div class="d-flex align-items-start gap-3">
 
+                        <!-- Bild -->
+                        <div class="profilepic-wrapper position-relative flex-shrink-0">
+                            <img src="@(string.IsNullOrWhiteSpace(thread.ImageUrl)
+                                             ? Url.Content("~/images/profileplaceholder.png")
+                                             : Url.Content(thread.ImageUrl))"
+                         alt="Profilbild"
+                         class="profilepic" />
+                </div>
+
+                        <!-- Text -->
                         <div>
-                            <p class="card-text text-muted font-secondary mb-2">                                
+                            <p class="card-text text-muted font-secondary mb-2">
                                 @thread.CreatedAt.ToShortDateString()
                             </p>
+
                             <h2 class="mb-2 h3">
                                 <a asp-action="Thread"
                                    asp-route-id="@thread.Id"
@@ -69,26 +80,15 @@
                             </h2>
 
                             <p class="card-text text-muted font-secondary mb-1">
-                                Skapad av <strong>@thread.UserName</strong>                               
+                                Skapad av <strong>@thread.UserName</strong>
                             </p>
                         </div>
 
-                        <!-- RESPONSIV badge-container -->
-                        <div class="d-flex flex-column align-items-end">
-
-                            <div class="py-2 font-secondary mb-1">
-                                @thread.CommentCount kommentarer
-                            </div>
-
-                            <div class="badge bg-primary text-dark py-2 rounded-0">
-                                @thread.Category
-                            </div>
-
-                        </div>
+                    </div>
 
                     </div>
                 </div>
-            </div>
+         
         }
     }
 </div>

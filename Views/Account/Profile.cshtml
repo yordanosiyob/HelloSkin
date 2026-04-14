@@ -3,16 +3,12 @@
     ViewData["Title"] = "Mina sidor";
 }
 
-<link rel="stylesheet" href="~/css/account.css">
+<link rel="stylesheet" asp-append-version="true" href="~/css/account.css" />
 
-<div class="container mt-4 mb-5">
-    <div class="mb-4 mt-4">
-        <h1 class="h2">
-            Välkommen <strong>@(string.IsNullOrEmpty(Model.User.FirstName) ? Model.User.Email : Model.User.FirstName)</strong>!
-        </h1>
-    </div>
+<div class="container mt-5 mb-5">
+    
 
-    <div class="row mt-5">
+    <div class="row mt-2">
         <div class="col-md-4">
             <div class="account-sidebar bg-primary p-5 p-md-4">
                 <h2 class="h4 text-uppercase">Översikt</h2>
@@ -30,12 +26,44 @@
             </div>
         </div>
 
-        <div class="col-md-8 col-lg-6 mt-4 mt-lg-0 mt-md-0">
+        <div class="col-md-8 col-lg-6 mt-lg-0 mt-md-0">
             <div>
-                <h2 class="h3">Dina kontaktuppgifter</h2>
+                <div class="d-flex align-items-center gap-3 mb-5 mt-3 mt-lg-0">
 
-                <form asp-action="Profile" method="post">
-                    @Html.AntiForgeryToken()
+                    <div class="profilepic-wrapper position-relative">
+                        <img src="@(string.IsNullOrWhiteSpace(Model.User.ImageUrl)
+                                         ? Url.Content("~/images/profileplaceholder.png")
+                                         : Url.Content(Model.User.ImageUrl))"
+                             alt="Profilbild"
+                             class="profilepic" />
+
+                        <!-- Delete knapp -->
+                        @if (!string.IsNullOrWhiteSpace(Model.User.ImageUrl))
+                        {
+                            <form asp-action="DeleteProfileImage" method="post" class="delete-btn">
+                                @Html.AntiForgeryToken()
+                                <button type="submit"
+                                        class="btn btn-primary delete-circle d-flex align-items-center justify-content-center p-0">
+                                    ✕
+                                </button>
+                            </form>
+                        }
+                    </div>
+
+                    <h1 class="mb-0">
+                        Välkommen
+                        <strong>
+                            @(string.IsNullOrEmpty(Model.User.FirstName)
+                                                        ? Model.User.Email
+                                                        : Model.User.FirstName)
+                        </strong>!
+                    </h1>
+                </div>
+                
+                <h2 class="h3 mt-5">Dina kontaktuppgifter</h2>
+
+                <form asp-action="Profile" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()                   
 
                     <div class="mb-3">
                         <label asp-for="User.FirstName">Förnamn</label>
@@ -84,9 +112,46 @@
                         <span asp-validation-for="User.BirthDate" class="text-danger"></span>
                     </div>
 
+                    <div class="mb-3">
+                        <label class="form-label ">Profilbild</label>
+
+                        <!-- Knappar -->
+                        <div class="d-flex align-items-center gap-2">
+                            <input asp-for="User.ImageFile"
+                                   type="file"
+                                   id="fileInput"
+                                   class="d-none"
+                                   accept=".jpg,.jpeg,.png" />
+
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-secondary"
+                                    onclick="document.getElementById('fileInput').click()">
+                                Välj bild
+                            </button>
+                        </div>
+
+                        <!-- Filnamn under -->
+                        <div class="mt-1">
+                            <span id="fileName" class="small text-muted">
+                                Ingen fil vald
+                            </span>
+                        </div>
+
+
+                    </div>
+
                     <button type="submit" class="btn btn-primary mt-3">Spara uppgifter</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.getElementById("fileInput").addEventListener("change", function () {
+            const fileName = this.files.length > 0 ? this.files[0].name : "Ingen fil vald";
+            document.getElementById("fileName").textContent = fileName;
+        });
+    </script>
+}
