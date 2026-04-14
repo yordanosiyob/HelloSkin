@@ -89,6 +89,9 @@ namespace CustomUserManagement.Controllers
             {
                 ModelState.AddModelError("", "Fyll i både titel och innehåll.");
                 ViewBag.Kategorier = Kategorier;
+                ViewBag.Title = title;
+                ViewBag.Content = content;
+                ViewBag.Category = category;
                 return View();
             }
 
