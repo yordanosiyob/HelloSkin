@@ -28,7 +28,10 @@ namespace CustomUserManagement.Controllers
         {
             await _cartService.AddToCartAsync(productId, quantity);
             TempData["success"] = "Produkt tillagd i korgen!";
-            return RedirectToAction("Index", "Products");
+            var referer = Request.Headers["Referer"].ToString();
+            return !string.IsNullOrEmpty(referer)
+                ? Redirect(referer)
+                : RedirectToAction("Index", "Products");
         }
 
         // POST: /Cart/AddToCart (AJAX-kompatibel)
