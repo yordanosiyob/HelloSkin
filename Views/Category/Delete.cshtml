@@ -1,0 +1,20 @@
+﻿@model CustomUserManagement.Models.Category
+
+@{
+    ViewData["Title"] = "Ta bort kategori";
+}
+
+<div class="container mt-5">
+    <h2>Ta bort kategori</h2>
+
+    <div class="alert alert-danger">
+        Är du säker på att du vill ta bort kategorin <strong>@Model.Name</strong>?
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">Ja, ta bort</button>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-secondary">Avbryt</a>
+    </form>
+</div>
