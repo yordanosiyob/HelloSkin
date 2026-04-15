@@ -74,10 +74,14 @@
     </div>
 
     <div class="category-buttons mb-4">
-        <a asp-action="Search"
-           class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">
-            Alla
-        </a>
+        <div class="d-inline-flex align-items-center me-2 mb-2">
+            <a asp-action="Search"
+               asp-route-query="@ViewBag.Query"
+               asp-route-sortOrder="@ViewBag.CurrentSort"
+               class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">
+                Alla
+            </a>
+        </div>
 
         @foreach (var cat in ViewBag.Categories)
         {
