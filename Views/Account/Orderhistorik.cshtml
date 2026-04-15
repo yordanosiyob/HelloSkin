@@ -6,14 +6,9 @@
 
 <link rel="stylesheet" href="~/css/account.css" asp-append-version="true">
 
-<div class="container mt-4 mb-2 mb-lg-5">
-    <div class="mb-4 mt-4">
-        <h1 class="h2">
-            Välkommen <strong>@(string.IsNullOrEmpty(Model.User.FirstName) ? Model.User.Email : Model.User.FirstName)</strong>!
-        </h1>
-    </div>
+<div class="container mt-5 mb-5">   
 
-    <div class="row mt-2 mt-md-5">
+    <div class="row mt-2">
         <div class="col-md-4">
             <div class="account-sidebar bg-primary p-5 p-md-4">
                 <h2 class="h4 text-uppercase">Översikt</h2>

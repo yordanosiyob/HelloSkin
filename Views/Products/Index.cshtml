@@ -36,6 +36,24 @@
         }
     </div>
 
+    <!-- popup // -->
+    <div id="cartToast" class="cart-toast">
+        <div class="cart-toast-content">
+            <img id="cartToastImage" src="" alt="" class="cart-toast-img" />
+
+            <div class="cart-toast-info">
+                <strong id="cartToastName"></strong>
+                <div class="cart-toast-price" id="cartToastPrice"></div>
+                <small class="text-success">
+                    <i class="bi bi-check-circle"></i> Tillagd i varukorgen
+                </small>
+            </div>
+        </div>
+    </div> 
+
+    
+
+
     <div class="row mb-4">
         <div class="col-md-6">
             <form asp-action="Search" method="get" class="d-flex">
@@ -55,21 +73,35 @@
         </div>
     </div>
 
-    <nav class="category-buttons mb-4" aria-label="Produktkategorier">
-        <a asp-action="Index"
+    <div class="category-buttons mb-4">
+        <a asp-action="Search"
            class="category-btn @(ViewBag.SelectedCategory == null ? "active" : "")">
             Alla
         </a>
 
         @foreach (var cat in ViewBag.Categories)
         {
-            <a asp-action="Index"
-               asp-route-category="@cat.Name"
-               class="category-btn @(ViewBag.SelectedCategory == cat.Name ? "active" : "")">
-                @cat.Name
-            </a>
+            <div class="d-inline-flex align-items-center me-2 mb-2">
+                <a asp-action="Search"
+                   asp-route-category="@cat.Name"
+                   asp-route-query="@ViewBag.Query"
+                   asp-route-sortOrder="@ViewBag.CurrentSort"
+                   class="category-btn @(ViewBag.SelectedCategory == cat.Name ? "active" : "")">
+                    @cat.Name
+                </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Category"
+                       asp-action="Delete"
+                       asp-route-id="@cat.Id"
+                       class="btn btn-sm btn-danger ms-1">
+                        ✕
+                    </a>
+                }
+            </div>
         }
-    </nav>
+    </div>
 
     @if (!Model.Any())
     {

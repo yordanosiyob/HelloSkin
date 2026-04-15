@@ -46,6 +46,7 @@ namespace CustomUserManagement.Controllers
                     t.UserId,
                     t.Category,
                     UserName = t.User!.UserName,
+                    ImageUrl = t.User.ImageUrl,
                     CommentCount = _context.ForumComments.Count(c => c.ThreadId == t.Id)
                 })
                 .OrderByDescending(t => t.CreatedAt)
