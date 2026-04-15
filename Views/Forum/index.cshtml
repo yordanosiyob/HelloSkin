@@ -1,6 +1,6 @@
 @section Styles {
     <link rel="stylesheet" asp-append-version="true" href="~/css/forum.css" />
-   }
+}
 
 @model IEnumerable<dynamic>
 
@@ -46,7 +46,6 @@ else
             </div>
         </div>
 
-        @* Kategoriknappar *@
         <div class="mb-4 d-flex flex-wrap gap-2">
             <a asp-action="Index" class="category-btn @(valdKategori == null ? "active" : "")">Alla</a>
             @if (kategorier != null)
@@ -64,43 +63,55 @@ else
 
         @if (!Model.Any())
         {
-            <div class="card mb-4">
-                <div class="card-body bg-light">
-                    <div class="d-flex align-items-start gap-3">
+            <p class="font-secondary">Inga trådar finns @(valdKategori != null ? $"i kategorin \"{valdKategori}\"" : "ännu").</p>
+        }
+        else
+        {
+            @foreach (var thread in Model)
+            {
+                <div class="card mb-4">
+                    <div class="card-body bg-light">
+                        <div class="d-flex justify-content-between align-items-start">
 
-                        <!-- Bild -->
-                        <div class="profilepic-wrapper position-relative flex-shrink-0">
-                            <img src="@(string.IsNullOrWhiteSpace(thread.ImageUrl)
-                                             ? Url.Content("~/images/profileplaceholder.png")
-                                             : Url.Content(thread.ImageUrl))"
-                         alt="Profilbild"
-                         class="profilepic" />
-                </div>
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="profilepic-wrapper position-relative flex-shrink-0">
+                                    <img src="@(string.IsNullOrWhiteSpace(thread.ImageUrl)
+                                                ? Url.Content("~/images/profileplaceholder.png")
+                                                : Url.Content(thread.ImageUrl))"
+                                         alt="Profilbild"
+                                         class="profilepic" />
+                                </div>
 
-                        <!-- Text -->
-                        <div>
-                            <p class="card-text text-muted font-secondary mb-2">
-                                @thread.CreatedAt.ToShortDateString()
-                            </p>
+                                <div>
+                                    <p class="card-text text-muted font-secondary mb-2">
+                                        @thread.CreatedAt.ToShortDateString()
+                                    </p>
+                                    <h2 class="mb-2 h3">
+                                        <a asp-action="Thread"
+                                           asp-route-id="@thread.Id"
+                                           class="text-decoration-none text-dark">
+                                            @thread.Title
+                                        </a>
+                                    </h2>
+                                    <p class="card-text text-muted font-secondary mb-1">
+                                        Skapad av <strong>@thread.UserName</strong>
+                                    </p>
+                                </div>
+                            </div>
 
-                            <h2 class="mb-2 h3">
-                                <a asp-action="Thread"
-                                   asp-route-id="@thread.Id"
-                                   class="text-decoration-none text-dark">
-                                    @thread.Title
-                                </a>
-                            </h2>
+                            <div class="d-flex flex-column align-items-end">
+                                <div class="py-2 font-secondary mb-1">
+                                    @thread.CommentCount kommentarer
+                                </div>
+                                <div class="badge bg-primary text-dark py-2 rounded-0">
+                                    @thread.Category
+                                </div>
+                            </div>
 
-                            <p class="card-text text-muted font-secondary mb-1">
-                                Skapad av <strong>@thread.UserName</strong>
-                            </p>
                         </div>
-
-                    </div>
-
                     </div>
                 </div>
-         
+            }
         }
     </div>
 }
