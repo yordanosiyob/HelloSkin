@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Hosting;
 using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Models;
 using System.Security.Claims;
@@ -14,16 +13,39 @@ namespace CustomUserManagement.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ApplicationContext _context;
-        private readonly IWebHostEnvironment _environment;
 
         public AccountController(
             UserManager<ApplicationUser> userManager,
-            ApplicationContext context,
-            IWebHostEnvironment environment)
+            ApplicationContext context)
         {
             _userManager = userManager;
             _context = context;
-            _environment = environment;
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> ProfileImage(string userId)
+        {
+            var placeholderPath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot",
+                "images",
+                "profileplaceholder.png");
+
+            if (string.IsNullOrWhiteSpace(userId))
+                return PhysicalFile(placeholderPath, "image/png");
+
+            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user == null ||
+                user.ProfileImageData == null ||
+                user.ProfileImageData.Length == 0 ||
+                string.IsNullOrWhiteSpace(user.ProfileImageContentType))
+            {
+                return PhysicalFile(placeholderPath, "image/png");
+            }
+
+            return File(user.ProfileImageData, user.ProfileImageContentType);
         }
 
         [HttpGet]
@@ -45,21 +67,10 @@ namespace CustomUserManagement.Controllers
             if (user == null)
                 return RedirectToAction("Login", "Account");
 
-            if (!string.IsNullOrWhiteSpace(user.ImageUrl))
-            {
-                var filePath = Path.Combine(
-                    _environment.WebRootPath,
-                    user.ImageUrl.TrimStart('/').Replace("/", Path.DirectorySeparatorChar.ToString())
-                );
+            user.ProfileImageData = null;
+            user.ProfileImageContentType = null;
 
-                if (System.IO.File.Exists(filePath))
-                {
-                    System.IO.File.Delete(filePath);
-                }
-
-                user.ImageUrl = null;
-                await _userManager.UpdateAsync(user);
-            }
+            await _userManager.UpdateAsync(user);
 
             return RedirectToAction("Profile");
         }
@@ -83,22 +94,22 @@ namespace CustomUserManagement.Controllers
             user.ZipCode = model.User.ZipCode;
             user.BirthDate = model.User.BirthDate;
 
-            if (model.User.ImageFile != null)
+            if (model.User.ImageFile != null && model.User.ImageFile.Length > 0)
             {
-                var uploadsFolder = Path.Combine(_environment.WebRootPath, "images", "users");
+                var allowedTypes = new[] { "image/jpeg", "image/png" };
 
-                if (!Directory.Exists(uploadsFolder))
-                    Directory.CreateDirectory(uploadsFolder);
-
-                var fileName = Guid.NewGuid().ToString() + Path.GetExtension(model.User.ImageFile.FileName);
-                var filePath = Path.Combine(uploadsFolder, fileName);
-
-                using (var stream = new FileStream(filePath, FileMode.Create))
+                if (!allowedTypes.Contains(model.User.ImageFile.ContentType))
                 {
-                    await model.User.ImageFile.CopyToAsync(stream);
+                    ModelState.AddModelError("User.ImageFile", "Endast JPG och PNG är tillåtna.");
+                    return View(model);
                 }
 
-                user.ImageUrl = "/images/users/" + fileName;
+                using var memoryStream = new MemoryStream();
+                await model.User.ImageFile.CopyToAsync(memoryStream);
+
+                // Skriver över gammal bild automatiskt
+                user.ProfileImageData = memoryStream.ToArray();
+                user.ProfileImageContentType = model.User.ImageFile.ContentType;
             }
 
             var result = await _userManager.UpdateAsync(user);
@@ -209,12 +220,12 @@ namespace CustomUserManagement.Controllers
             var userEmailPart = user.Email?.Split('@')[0] ?? "";
 
             var userOrders = allOrders.Where(o =>
-                (o.CustomerName != null && (
+                o.CustomerName != null && (
                     o.CustomerName.Contains(user.FirstName ?? "") ||
                     o.CustomerName.Contains(user.LastName ?? "") ||
                     o.CustomerName.Contains(userNamePart) ||
                     o.CustomerName.Contains(userEmailPart)
-                ))
+                )
             ).ToList();
 
             var model = new OrderHistoryViewModel

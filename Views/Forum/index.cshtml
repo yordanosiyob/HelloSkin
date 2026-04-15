@@ -48,6 +48,7 @@ else
 
         <div class="mb-4 d-flex flex-wrap gap-2">
             <a asp-action="Index" class="category-btn @(valdKategori == null ? "active" : "")">Alla</a>
+
             @if (kategorier != null)
             {
                 @foreach (var kat in kategorier)
@@ -63,6 +64,9 @@ else
 
         @if (!Model.Any())
         {
+            <p class="font-secondary">
+                Inga trådar finns @(valdKategori != null ? $"i kategorin \"{valdKategori}\"" : "ännu").
+            </p>
             <p class="font-secondary">Inga trådar finns @(valdKategori != null ? $"i kategorin \"{valdKategori}\"" : "ännu").</p>
         }
         else
@@ -75,17 +79,16 @@ else
 
                             <div class="d-flex align-items-start gap-3">
                                 <div class="profilepic-wrapper position-relative flex-shrink-0">
-                                    <img src="@(string.IsNullOrWhiteSpace(thread.ImageUrl)
-                                                ? Url.Content("~/images/profileplaceholder.png")
-                                                : Url.Content(thread.ImageUrl))"
+                                    <img src="@Url.Action("ProfileImage", "Account", new { userId = thread.UserId, v = thread.UserId })"
                                          alt="Profilbild"
                                          class="profilepic" />
-                                </div>
+                    </div>
 
                                 <div>
                                     <p class="card-text text-muted font-secondary mb-2">
                                         @thread.CreatedAt.ToShortDateString()
                                     </p>
+
                                     <h2 class="mb-2 h3">
                                         <a asp-action="Thread"
                                            asp-route-id="@thread.Id"
@@ -93,6 +96,7 @@ else
                                             @thread.Title
                                         </a>
                                     </h2>
+
                                     <p class="card-text text-muted font-secondary mb-1">
                                         Skapad av <strong>@thread.UserName</strong>
                                     </p>
@@ -103,6 +107,7 @@ else
                                 <div class="py-2 font-secondary mb-1">
                                     @thread.CommentCount kommentarer
                                 </div>
+
                                 <div class="badge bg-primary text-dark py-2 rounded-0">
                                     @thread.Category
                                 </div>
@@ -111,7 +116,7 @@ else
                         </div>
                     </div>
                 </div>
-            }
+        }
         }
     </div>
 }

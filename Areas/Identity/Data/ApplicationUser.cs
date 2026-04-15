@@ -21,7 +21,8 @@ namespace CustomUserManagement.Areas.Identity.Data
         public string? CardNumber { get; set; }     
         public string? ExpiryDate { get; set; }
         public string? CVC { get; set; }
-        public string? ImageUrl { get; set; }
+        public byte[]? ProfileImageData { get; set; }
+        public string? ProfileImageContentType { get; set; }
 
         [NotMapped]
         public IFormFile? ImageFile { get; set; }
