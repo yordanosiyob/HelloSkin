@@ -31,14 +31,11 @@
                 <div class="d-flex align-items-center gap-3 mb-5 mt-3 mt-lg-0">
 
                     <div class="profilepic-wrapper position-relative">
-                        <img src="@(string.IsNullOrWhiteSpace(Model.User.ImageUrl)
-                                         ? Url.Content("~/images/profileplaceholder.png")
-                                         : Url.Content(Model.User.ImageUrl))"
+                        <img src="@Url.Action("ProfileImage", "Account", new { userId = Model.User.Id, v = Model.User.ConcurrencyStamp })"
                              alt="Profilbild"
                              class="profilepic" />
 
-                        <!-- Delete knapp -->
-                        @if (!string.IsNullOrWhiteSpace(Model.User.ImageUrl))
+                        @if (Model.User.ProfileImageData != null)
                         {
                             <form asp-action="DeleteProfileImage" method="post" class="delete-btn">
                                 @Html.AntiForgeryToken()

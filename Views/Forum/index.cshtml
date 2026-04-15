@@ -78,11 +78,9 @@ else
 
                             <div class="d-flex align-items-start gap-3">
                                 <div class="profilepic-wrapper position-relative flex-shrink-0">
-                                    <img src="@(string.IsNullOrWhiteSpace(thread.ImageUrl)
-                                                                                 ? Url.Content("~/images/profileplaceholder.png")
-                                                                                 : Url.Content(thread.ImageUrl))"
-                             alt="Profilbild"
-                             class="profilepic" />
+                                    <img src="@Url.Action("ProfileImage", "Account", new { userId = thread.UserId, v = thread.UserId })"
+                                         alt="Profilbild"
+                                         class="profilepic" />
                     </div>
 
                                 <div>
