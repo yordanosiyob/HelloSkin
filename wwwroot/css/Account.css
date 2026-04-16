@@ -131,4 +131,34 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+
+
+.profilepic-wrapper {
+    width: 125px;
+    height: 125px;
+    border-radius: 0 0 50% 0;
+    overflow: hidden;
+}
+
+.profilepic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.delete-btn {
+    position: absolute;
+    bottom: -2px;
+    left: -2px;
+}
+
+.delete-circle {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 0;
+    line-height: 1;
 }

@@ -1,13 +1,15 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Identity;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Identity;
 
 namespace CustomUserManagement.Areas.Identity.Data
 {
     public class ApplicationUser : IdentityUser
     {
+        
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
 
@@ -18,7 +20,12 @@ namespace CustomUserManagement.Areas.Identity.Data
         
         public string? CardNumber { get; set; }     
         public string? ExpiryDate { get; set; }
-        public string? CVC { get; set; } 
+        public string? CVC { get; set; }
+        public byte[]? ProfileImageData { get; set; }
+        public string? ProfileImageContentType { get; set; }
+
+        [NotMapped]
+        public IFormFile? ImageFile { get; set; }
 
     }
 }

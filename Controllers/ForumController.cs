@@ -37,19 +37,19 @@ namespace CustomUserManagement.Controllers
                 query = query.Where(t => t.Category == kategori);
 
             var threads = await query
-                .Select(t => new
-                {
-                    t.Id,
-                    t.Title,
-                    t.Content,
-                    t.CreatedAt,
-                    t.UserId,
-                    t.Category,
-                    UserName = t.User!.UserName,
-                    CommentCount = _context.ForumComments.Count(c => c.ThreadId == t.Id)
-                })
-                .OrderByDescending(t => t.CreatedAt)
-                .ToListAsync();
+    .Select(t => new
+    {
+        t.Id,
+        t.Title,
+        t.Content,
+        t.CreatedAt,
+        t.UserId,
+        t.Category,
+        UserName = t.User!.UserName,
+        CommentCount = _context.ForumComments.Count(c => c.ThreadId == t.Id)
+    })
+    .OrderByDescending(t => t.CreatedAt)
+    .ToListAsync();
 
             ViewBag.Kategorier = Kategorier;
             ViewBag.ValdKategori = kategori;
@@ -89,6 +89,9 @@ namespace CustomUserManagement.Controllers
             {
                 ModelState.AddModelError("", "Fyll i både titel och innehåll.");
                 ViewBag.Kategorier = Kategorier;
+                ViewBag.Title = title;
+                ViewBag.Content = content;
+                ViewBag.Category = category;
                 return View();
             }
 
@@ -113,6 +116,7 @@ namespace CustomUserManagement.Controllers
         }
 
         // GET: /Forum/Thread/1
+        [Authorize]
         public async Task<IActionResult> Thread(int id)
         {
             var thread = await _context.ForumThreads

@@ -31,8 +31,8 @@ namespace CustomUserManagement.Controllers
             TempData["success"] = "Produkt tillagd i korgen!";
             var referer = Request.Headers["Referer"].ToString();
             return !string.IsNullOrEmpty(referer)
-            ? Redirect(referer)
-            : RedirectToAction("Index", "Products");
+                ? Redirect(referer)
+                : RedirectToAction("Index", "Products");
         }
 
         // POST: /Cart/AddToCart (AJAX-kompatibel)

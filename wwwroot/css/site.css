@@ -229,7 +229,12 @@ img {
     .navbar-nav .nav-link.active {
         background-color: #e7dcff;
     }
-
+    /* Endast på desktop Flyttat HEM lite åt höger! */
+    @media (min-width: 992px) {
+    .navbar-nav .nav-item:first-child {
+        margin-left: 1rem;
+    }
+}
   
 .navbar,
 .navbar .nav-link,

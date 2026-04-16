@@ -3,16 +3,10 @@
     ViewData["Title"] = "Mina favoriter";
 }
 
-<link rel="stylesheet" href="~/css/account.css">
+<link rel="stylesheet" href="~/css/account.css" asp-append-version="true">
 
-<div class="container mt-4 mb-5">
-    <div class="mb-4 mt-4">
-        <h1 class="h2">
-            Välkommen <strong>@(string.IsNullOrEmpty(Model.User.FirstName) ? Model.User.Email : Model.User.FirstName)</strong>!
-        </h1>
-    </div>
-
-    <div class="row mt-5">
+<div class="container mt-5 mb-5">
+    <div class="row mt-2">
         <div class="col-md-4">
             <div class="account-sidebar bg-primary p-5 p-md-4">
                 <h2 class="h4 text-uppercase">Översikt</h2>
@@ -75,7 +69,7 @@
                                         <p class="font-secondary">@(product.Description?.Length > 100 ? product.Description.Substring(0, 100) + "..." : product.Description)</p>
                                         <div class="d-flex justify-content-between align-items-center mt-auto">
                                             <span class="h5">@product.Price kr</span>
-                                            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-primary btn-sm">Visa</a>
+                                            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-primary btn-sm">Se produkt</a>
                                         </div>
                                     </div>
                                 </div>

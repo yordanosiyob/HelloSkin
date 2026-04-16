@@ -18,19 +18,19 @@
                 <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
                 <div class="form-floating mb-3 mt-4">
-                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="namn@exempel.com" />
+                    <input asp-for="Input.Email" class="form-control rounded-0" autocomplete="username" aria-required="true" placeholder="namn@exempel.com" />
                     <label asp-for="Input.Email">E-post</label>
                     <span asp-validation-for="Input.Email" class="text-danger"></span>
                 </div>
 
                 <div class="form-floating mb-3">
-                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="lösenord" />
+                    <input asp-for="Input.Password" class="form-control rounded-0" autocomplete="new-password" aria-required="true" placeholder="lösenord" />
                     <label asp-for="Input.Password">Lösenord</label>
                     <span asp-validation-for="Input.Password" class="text-danger"></span>
                 </div>
 
                 <div class="form-floating mb-3">
-                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="lösenord" />
+                    <input asp-for="Input.ConfirmPassword" class="form-control rounded-0" autocomplete="new-password" aria-required="true" placeholder="lösenord" />
                     <label asp-for="Input.ConfirmPassword">Bekräfta lösenord</label>
                     <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
                 </div>

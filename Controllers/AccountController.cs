@@ -14,10 +14,38 @@ namespace CustomUserManagement.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ApplicationContext _context;
 
-        public AccountController(UserManager<ApplicationUser> userManager, ApplicationContext context)
+        public AccountController(
+            UserManager<ApplicationUser> userManager,
+            ApplicationContext context)
         {
             _userManager = userManager;
             _context = context;
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> ProfileImage(string userId)
+        {
+            var placeholderPath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot",
+                "images",
+                "profileplaceholder.png");
+
+            if (string.IsNullOrWhiteSpace(userId))
+                return PhysicalFile(placeholderPath, "image/png");
+
+            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user == null ||
+                user.ProfileImageData == null ||
+                user.ProfileImageData.Length == 0 ||
+                string.IsNullOrWhiteSpace(user.ProfileImageContentType))
+            {
+                return PhysicalFile(placeholderPath, "image/png");
+            }
+
+            return File(user.ProfileImageData, user.ProfileImageContentType);
         }
 
         [HttpGet]
@@ -32,6 +60,23 @@ namespace CustomUserManagement.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteProfileImage()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+                return RedirectToAction("Login", "Account");
+
+            user.ProfileImageData = null;
+            user.ProfileImageContentType = null;
+
+            await _userManager.UpdateAsync(user);
+
+            return RedirectToAction("Profile");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Profile(ProfileViewModel model)
         {
             if (!ModelState.IsValid)
@@ -49,16 +94,34 @@ namespace CustomUserManagement.Controllers
             user.ZipCode = model.User.ZipCode;
             user.BirthDate = model.User.BirthDate;
 
+            if (model.User.ImageFile != null && model.User.ImageFile.Length > 0)
+            {
+                var allowedTypes = new[] { "image/jpeg", "image/png" };
+
+                if (!allowedTypes.Contains(model.User.ImageFile.ContentType))
+                {
+                    ModelState.AddModelError("User.ImageFile", "Endast JPG och PNG är tillåtna.");
+                    return View(model);
+                }
+
+                using var memoryStream = new MemoryStream();
+                await model.User.ImageFile.CopyToAsync(memoryStream);
+
+                // Skriver över gammal bild automatiskt
+                user.ProfileImageData = memoryStream.ToArray();
+                user.ProfileImageContentType = model.User.ImageFile.ContentType;
+            }
+
             var result = await _userManager.UpdateAsync(user);
             if (!result.Succeeded)
             {
                 ModelState.AddModelError("", "Kunde inte uppdatera profilen");
                 return View(model);
             }
+
             return RedirectToAction("Profile");
         }
 
-        // 🔥 CHECK FAVORIT STATUS
         [Authorize]
         [HttpPost]
         public async Task<IActionResult> CheckFavorite(int productId)
@@ -71,13 +134,12 @@ namespace CustomUserManagement.Controllers
 
             return Json(new { isFavorite });
         }
+
         public class ToggleFavoriteRequest
         {
             public int ProductId { get; set; }
         }
 
-
-        // 🔥 FAVORITER SIDAN - CS8602 FIXAD!
         [HttpGet]
         public async Task<IActionResult> Favoriter()
         {
@@ -106,7 +168,6 @@ namespace CustomUserManagement.Controllers
             return View(model);
         }
 
-        // 🔥 TOGGLE FAVORIT - NULL-SÄKER!
         [HttpPost]
         public async Task<IActionResult> ToggleFavorite([FromBody] ToggleFavoriteRequest? request)
         {
@@ -117,7 +178,6 @@ namespace CustomUserManagement.Controllers
             await using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
-                // Rad 122 FIX - LINQ med null-check
                 var existing = await _context.Favorites
                     .Where(f => f.ProductId == request.ProductId && f.UserId == userId)
                     .FirstOrDefaultAsync();
@@ -125,8 +185,7 @@ namespace CustomUserManagement.Controllers
                 bool isNowFavorite;
                 if (existing != null)
                 {
-                    
-                    _context.Favorites.Remove(existing!);
+                    _context.Favorites.Remove(existing);
                     isNowFavorite = false;
                 }
                 else
@@ -146,8 +205,6 @@ namespace CustomUserManagement.Controllers
             }
         }
 
-
-
         [HttpGet]
         public async Task<IActionResult> Orderhistorik()
         {
@@ -163,12 +220,12 @@ namespace CustomUserManagement.Controllers
             var userEmailPart = user.Email?.Split('@')[0] ?? "";
 
             var userOrders = allOrders.Where(o =>
-                (o.CustomerName != null && (
+                o.CustomerName != null && (
                     o.CustomerName.Contains(user.FirstName ?? "") ||
                     o.CustomerName.Contains(user.LastName ?? "") ||
                     o.CustomerName.Contains(userNamePart) ||
                     o.CustomerName.Contains(userEmailPart)
-                ))
+                )
             ).ToList();
 
             var model = new OrderHistoryViewModel
@@ -182,6 +239,4 @@ namespace CustomUserManagement.Controllers
         public IActionResult Community() => View();
         public IActionResult Settings() => View();
     }
-
-    
 }
