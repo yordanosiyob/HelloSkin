@@ -104,6 +104,33 @@
         border-color: black;
     }
 
+    .users-page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .users-page .table{
+        width: 100%;
+    }
+
+    .users-page .table-responsive {
+        overflow-x: auto;
+    }
+
+   .account-content {
+    min-width: 0;
+   }
+   
+   .users-page table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.users-page td,
+.users-page th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 
 
 .profilepic-wrapper {
