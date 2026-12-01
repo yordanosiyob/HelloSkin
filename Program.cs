@@ -74,7 +74,22 @@ app.MapRazorPages();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationContext>();
-    await db.Database.EnsureCreatedAsync();
+
+    // Gratisdatabasen pausas när den inte används och tar en stund att vakna,
+    // så vi försöker ansluta flera gånger innan appen ger upp.
+    for (var attempt = 1; ; attempt++)
+    {
+        try
+        {
+            await db.Database.EnsureCreatedAsync();
+            break;
+        }
+        catch (Exception) when (attempt < 6)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(10));
+        }
+    }
+
     await DbInitializer.SeedRolesAndUsersAsync(scope.ServiceProvider);
 }
 
