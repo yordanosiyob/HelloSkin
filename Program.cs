@@ -2,6 +2,8 @@ using CustomUserManagement.Areas.Identity.Data;
 using CustomUserManagement.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -87,7 +89,7 @@ try
         try
         {
             app.Logger.LogInformation("Förbereder databasen, försök {Attempt}", attempt);
-            await db.Database.EnsureCreatedAsync();
+            await CreateTablesIfNeededAsync(db, app.Logger);
             break;
         }
         catch (Exception) when (attempt < 6)
@@ -105,3 +107,48 @@ catch (Exception ex)
 }
 
 await app.WaitForShutdownAsync();
+
+// Skapar alla tabeller. Om en tidigare start bara hann skapa en del av dem
+// rensas schemat först, så att databasen alltid blir komplett.
+static async Task CreateTablesIfNeededAsync(ApplicationContext db, ILogger logger)
+{
+    const string schema = "CstUserMngt";
+
+    var expected = db.Model.GetEntityTypes()
+        .Select(e => e.GetTableName())
+        .Where(name => name != null)
+        .Distinct()
+        .ToList();
+
+    var existing = await db.Database
+        .SqlQueryRaw<string>(
+            "SELECT t.name AS Value FROM sys.tables t JOIN sys.schemas s ON t.schema_id = s.schema_id WHERE s.name = {0}",
+            schema)
+        .ToListAsync();
+
+    if (expected.All(name => existing.Contains(name!)))
+    {
+        logger.LogInformation("Alla tabeller finns redan");
+        return;
+    }
+
+    if (existing.Count > 0)
+    {
+        logger.LogWarning("Databasen är ofullständig, skapar om tabellerna");
+        await db.Database.ExecuteSqlRawAsync(@"
+            DECLARE @sql nvarchar(max) = N'';
+            SELECT @sql += N'ALTER TABLE ' + QUOTENAME(s.name) + N'.' + QUOTENAME(t.name) + N' DROP CONSTRAINT ' + QUOTENAME(f.name) + N';'
+            FROM sys.foreign_keys f
+            JOIN sys.tables t ON f.parent_object_id = t.object_id
+            JOIN sys.schemas s ON t.schema_id = s.schema_id
+            WHERE s.name = 'CstUserMngt';
+            SELECT @sql += N'DROP TABLE ' + QUOTENAME(s.name) + N'.' + QUOTENAME(t.name) + N';'
+            FROM sys.tables t
+            JOIN sys.schemas s ON t.schema_id = s.schema_id
+            WHERE s.name = 'CstUserMngt';
+            EXEC sp_executesql @sql;");
+    }
+
+    await db.GetService<IRelationalDatabaseCreator>().CreateTablesAsync();
+    logger.LogInformation("Tabellerna är skapade");
+}
