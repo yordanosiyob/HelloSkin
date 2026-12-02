@@ -2,25 +2,44 @@
 
 Full-stack e-commerce platform with an integrated community portal, developed as a team project by five students.
 
+**Live demo:** https://helloskin-yordanos-app-dqa0h8fch0gpcxam.swedencentral-01.azurewebsites.net
+
+## Screenshots
+
+**Home page**
+![Home page](home.png)
+
+**Product catalogue**
+![Product catalogue](products.png)
+
+**Product page with reviews**
+![Product page with reviews](product-detail.png)
+
+**Community forum with nested replies**
+![Community forum with nested replies](forum.png)
+
+**Admin dashboard (role-based access)**
+![Admin dashboard](admin.png)
+
 ## Features
-- Product catalogue with categories, reviews and favourites
+- Product catalogue with categories, search, sorting, reviews and favourites
 - Shopping cart and checkout with order history
 - User accounts with profiles, profile pictures and the ability to follow other users
 - Community forum with threads, comments and nested replies
-- Admin area for managing products, orders and users
+- Admin area for managing products, categories, orders and users
 - Role-based access (Admin / Customer) with ASP.NET Core Identity
 
 ## Tech stack
-- C# / .NET 9, ASP.NET Core MVC
+- C# / .NET 10, ASP.NET Core MVC
 - Entity Framework Core
-- SQL Server
+- SQL Server (Azure SQL Database)
 - Razor Views, HTML, CSS, JavaScript
-- Azure App Service
+- Azure App Service, CI/CD with GitHub Actions
 
 ## Getting started
 
 ### Prerequisites
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - SQL Server (e.g. SQL Server Express, LocalDB or Docker)
 
 ### Setup
@@ -36,16 +55,12 @@ Full-stack e-commerce platform with an integrated community portal, developed as
    dotnet user-secrets set "SeedUsers:AdminPassword" "<password>"
    dotnet user-secrets set "SeedUsers:CustomerPassword" "<password>"
    ```
-3. Apply the database migrations:
-   ```bash
-   dotnet ef database update
-   ```
-4. Run the application:
+3. Run the application:
    ```bash
    dotnet run
    ```
 
-On first run, the application seeds the Admin and Customer roles along with two test accounts (`admin@ehandel.se` and `kund@ehandel.se`).
+On startup, the application creates the database tables if they do not exist and seeds the Admin and Customer roles along with two test accounts (`admin@ehandel.se` and `kund@ehandel.se`).
 
 ## My role
 Full-stack developer and co-Scrum Master in a team of five, with primary responsibility for the backend of the community features.
@@ -67,6 +82,14 @@ Full-stack developer and co-Scrum Master in a team of five, with primary respons
 **Team and process**
 - Shared the Scrum Master role: led daily stand-ups, sprint planning and follow-ups in Jira
 - Coordinated merges and pull requests across team members' branches
+
+## Deployment (individual work)
+After the course, I deployed my own copy of the application to Azure:
+- Set up Azure App Service and Azure SQL Database, with secrets managed through environment variables
+- Built a CI/CD pipeline with GitHub Actions that publishes the app on every push to `master`
+- Upgraded the project from .NET 9 to .NET 10
+- Made startup resilient to the serverless database waking from pause, and automated table creation and seeding
+- Fixed a bug where uploaded product images were never saved, caused by the image field missing from model binding
 
 ## Team
 Developed in a team of five.
