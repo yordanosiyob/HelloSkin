@@ -71,16 +71,22 @@ app.MapControllerRoute(
 
 app.MapRazorPages();
 
-using (var scope = app.Services.CreateScope())
+// Starta webbservern direkt, så att Azure ser att appen lever,
+// och förbered databasen efteråt. Går något fel loggas det istället för att appen kraschar.
+await app.StartAsync();
+
+try
 {
+    using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<ApplicationContext>();
 
     // Gratisdatabasen pausas när den inte används och tar en stund att vakna,
-    // så vi försöker ansluta flera gånger innan appen ger upp.
+    // så vi försöker ansluta flera gånger.
     for (var attempt = 1; ; attempt++)
     {
         try
         {
+            app.Logger.LogInformation("Förbereder databasen, försök {Attempt}", attempt);
             await db.Database.EnsureCreatedAsync();
             break;
         }
@@ -91,6 +97,11 @@ using (var scope = app.Services.CreateScope())
     }
 
     await DbInitializer.SeedRolesAndUsersAsync(scope.ServiceProvider);
+    app.Logger.LogInformation("Databasen är klar");
+}
+catch (Exception ex)
+{
+    app.Logger.LogError(ex, "Det gick inte att förbereda databasen");
 }
 
-app.Run();
+await app.WaitForShutdownAsync();
