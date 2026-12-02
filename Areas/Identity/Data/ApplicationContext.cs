@@ -1,4 +1,4 @@
-﻿using CustomUserManagement.Areas.Identity.Data;
+using CustomUserManagement.Areas.Identity.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +34,16 @@ public class ApplicationContext : IdentityDbContext<ApplicationUser>
             entity.ToTable("Favorites");
             entity.HasKey(f => f.Id);
             entity.HasIndex(f => new { f.UserId, f.ProductId }).IsUnique();
+        });
+
+        // SQL Server tillåter inte flera cascade-vägar till samma tabell.
+        // En kommentar raderas redan via sin tråd, så kopplingen till användaren får inte också vara cascade.
+        builder.Entity<ForumComment>(entity =>
+        {
+            entity.HasOne(c => c.User)
+                .WithMany()
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.NoAction);
         });
     }
 
